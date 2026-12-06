@@ -1,0 +1,174 @@
+# Project Charter - VindeX (Tareas, Eventos y Hábitos)
+
+## 1. Información general
+
+VindeX es una aplicación multiplataforma, desarrollada de forma individual en 3 semanas, que reúne tareas pendientes, eventos con recordatorio y registro de hábitos en un solo lugar.
+
+| Campo | Detalle |
+| --- | --- |
+| Nombre del proyecto | VindeX |
+| Tipo de aplicación | PWA (Progressive Web App) instalable en Android, iOS y escritorio |
+| Autor y gerente del proyecto | [Tu nombre completo] |
+| Materia y profesor | [Materia] · [Nombre del profesor] |
+| Institución | [Universidad] |
+| Fecha de inicio | 5 de diciembre de 2026 |
+| Fecha de presentación | [Por confirmar con el profesor; estimada a 3 semanas del inicio] |
+| Repositorio | [luisg002/VindeX](https://github.com/luisg002/VindeX) |
+| Modelo de proceso | Ciclo de vida de software (análisis, diseño, implementación, pruebas, entrega) |
+
+## 2. Justificación y antecedentes
+
+Muchas personas llevan sus pendientes, citas y hábitos en herramientas separadas (notas, calendario, alarmas), lo que provoca olvidos y pérdida de seguimiento. VindeX resuelve esto con una sola aplicación sencilla, disponible en celular y computadora, sin costo ni instalación desde una tienda.
+
+El proyecto también cumple un fin académico: aplicar de principio a fin el ciclo de vida del software en una aplicación real, con control de versiones en GitHub y documentación de cada fase.
+
+**Problema que atiende:** la información de organización personal está dispersa y no hay una herramienta simple que combine tareas, eventos y hábitos con recordatorios.
+
+## 3. Objetivos
+
+**Objetivo general:** desarrollar y presentar, en 3 semanas, una aplicación multiplataforma (PWA) que permita gestionar tareas, eventos y hábitos con recordatorios, siguiendo las fases del ciclo de vida del software.
+
+**Objetivos específicos:**
+
+1. Documentar los requerimientos funcionales y no funcionales de la aplicación al final de la semana 1.
+2. Diseñar la estructura de datos y las pantallas principales (celular y escritorio) antes de iniciar la codificación.
+3. Implementar los módulos de tareas, hábitos con rachas y eventos, guardando los datos en el dispositivo.
+4. Permitir la instalación de la app en al menos un celular y una computadora, y que funcione sin conexión.
+5. Probar cada módulo con casos de prueba documentados y corregir los errores encontrados.
+6. Publicar la aplicación en GitHub Pages y entregar un README, la documentación y una demostración en vivo.
+
+## 4. Alcance
+
+El proyecto cubre una aplicación de uso personal, sin cuentas de usuario ni servidor, con los datos guardados en el propio dispositivo.
+
+**Incluido en el alcance:**
+
+- Módulo de tareas: crear, editar, completar y eliminar, con fecha límite y prioridad.
+- Módulo de eventos: crear eventos con fecha, hora y notas, y recibir un recordatorio.
+- Módulo de hábitos: registro diario y cálculo de rachas.
+- Pantalla de inicio con el resumen del día.
+- Instalación como app (PWA) y funcionamiento sin conexión.
+- Publicación en GitHub Pages y documentación del ciclo de vida.
+
+**Fuera del alcance:**
+
+- Cuentas de usuario, inicio de sesión y sincronización entre dispositivos.
+- Base de datos en servidor y copias de seguridad en la nube.
+- Publicación en tiendas de aplicaciones (Google Play, App Store).
+- Alarmas garantizadas con la app completamente cerrada en todos los dispositivos.
+- Compartir tareas o eventos con otras personas.
+
+## 5. Requerimientos de alto nivel y entregables
+
+Los requerimientos se detallarán en el documento de análisis de requerimientos; aquí se resumen los principales.
+
+| ID | Tipo | Requerimiento |
+| --- | --- | --- |
+| RF-01 | Funcional | El usuario puede crear, editar, completar y eliminar tareas con fecha límite y prioridad. |
+| RF-02 | Funcional | El usuario puede programar eventos con fecha, hora y notas. |
+| RF-03 | Funcional | La app muestra un recordatorio de tareas y eventos próximos. |
+| RF-04 | Funcional | El usuario puede registrar hábitos a diario y ver su racha de días seguidos. |
+| RF-05 | Funcional | La pantalla de inicio resume tareas del día, eventos próximos y hábitos pendientes. |
+| RNF-01 | No funcional | La app funciona en Android, iOS y navegadores de escritorio. |
+| RNF-02 | No funcional | La app se puede instalar y usar sin conexión. |
+| RNF-03 | No funcional | La interfaz es sencilla y se adapta a pantallas de celular y de computadora. |
+| RNF-04 | No funcional | Los datos se conservan en el dispositivo al cerrar la app. |
+
+**Entregables**
+
+| Entregable | Fase del ciclo de vida |
+| --- | --- |
+| Project Charter (este documento) | Inicio |
+| Documento de análisis de requerimientos | Análisis |
+| Diseño de datos y bocetos de pantallas | Diseño |
+| Código fuente en GitHub | Implementación |
+| Plan y resultados de pruebas | Pruebas |
+| App publicada en GitHub Pages, README y presentación | Entrega |
+
+## 6. Cronograma e hitos
+
+El proyecto recorre las cinco fases del ciclo de vida del software en 3 semanas y cierra con la presentación, estimada para el 26 de diciembre de 2026.
+
+| Fase | Inicio | Fin |
+| --- | --- | --- |
+| Análisis | 5 de diciembre | 8 de diciembre |
+| Diseño | 8 de diciembre | 11 de diciembre |
+| Implementación | 11 de diciembre | 19 de diciembre |
+| Pruebas | 19 de diciembre | 22 de diciembre |
+| Entrega y publicación | 22 de diciembre | 25 de diciembre |
+| Presentación (hito) | 26 de diciembre | |
+
+Las fechas son estimadas y se ajustan cuando el profesor confirme el día de la presentación. La implementación es la fase más larga, con 8 días.
+
+## 7. Interesados y roles
+
+Al ser un proyecto individual, la misma persona cubre varios roles durante el desarrollo.
+
+| Interesado | Rol en el proyecto | Interés principal |
+| --- | --- | --- |
+| [Tu nombre] | Gerente de proyecto, analista, diseñador, programador y tester | Terminar la app a tiempo y aprobar la materia |
+| [Nombre del profesor] | Patrocinador y evaluador | Que se apliquen correctamente las fases del ciclo de vida |
+| Compañeros de clase | Audiencia de la presentación | Ver una demostración clara y funcional |
+| Usuarios de prueba (amigos o familiares) | Probadores de la app | Que la app sea fácil de usar |
+
+## 8. Supuestos y restricciones
+
+**Supuestos:**
+
+- Se dispone de una computadora con navegador moderno, un celular para pruebas y acceso a internet.
+- Ya existe una cuenta de GitHub con un repositorio para el proyecto.
+- Se cuenta con conocimientos básicos de HTML, CSS, JavaScript, Python y SQL, y se aprenderá lo necesario durante el desarrollo.
+- El profesor aprueba una aplicación web instalable (PWA) como app multiplataforma.
+
+**Restricciones:**
+
+- **Tiempo:** 3 semanas hasta la presentación.
+- **Personal:** una sola persona realiza todo el trabajo.
+- **Costo:** sin presupuesto; solo herramientas gratuitas.
+- **Tecnología:** los datos se guardan en el dispositivo, sin servidor propio.
+- **Metodología:** el trabajo debe seguir y documentar las fases del ciclo de vida del software.
+
+## 9. Riesgos y plan de mitigación
+
+| Riesgo | Probabilidad | Impacto | Mitigación |
+| --- | --- | --- | --- |
+| Falta de experiencia técnica retrasa el desarrollo | Alta | Alto | Construir primero el módulo de tareas, aprender con ejemplos pequeños y pedir ayuda a tiempo |
+| El alcance crece más de lo previsto | Media | Alto | Priorizar tareas, hábitos, eventos y recordatorios, en ese orden; dejar extras como mejoras futuras |
+| Los recordatorios no suenan con la app cerrada en algunos dispositivos | Alta | Medio | Mostrar el resumen al abrir la app y usar notificaciones del navegador como mejora |
+| Pérdida de código o de avances | Baja | Alto | Hacer commits pequeños y frecuentes en GitHub |
+| Errores descubiertos tarde en las pruebas | Media | Medio | Probar cada módulo al terminarlo y reservar la semana 3 para correcciones |
+| Poco tiempo para ensayar la presentación | Media | Medio | Reservar los últimos días para ensayar la demostración y tener una versión de respaldo |
+
+## 10. Recursos, tecnologías y presupuesto
+
+El proyecto no requiere inversión: todas las herramientas son gratuitas, por lo que el presupuesto es de $0 MXN.
+
+| Recurso | Uso |
+| --- | --- |
+| HTML, CSS y JavaScript | Interfaz y lógica de la aplicación |
+| localStorage del navegador | Almacenamiento de tareas, eventos y hábitos en el dispositivo |
+| Manifest y service worker | Conversión a PWA e instalación sin conexión |
+| Visual Studio Code | Editor de código |
+| Git y GitHub | Control de versiones y repositorio |
+| GitHub Pages | Publicación gratuita de la app |
+| Celular y computadora propios | Pruebas en distintos dispositivos |
+| Claude | Asistente para aprender y resolver dudas durante el desarrollo |
+
+Tiempo estimado: 3 semanas de trabajo individual.
+
+## 11. Criterios de éxito y aprobación
+
+El proyecto se considera exitoso si, en la fecha de presentación, cumple lo siguiente:
+
+- Los tres módulos (tareas, eventos y hábitos) funcionan de principio a fin en una demostración en vivo.
+- La app se instala y abre en al menos un celular y una computadora.
+- Los datos permanecen guardados después de cerrar y volver a abrir la app.
+- Cada fase del ciclo de vida tiene su documento entregado.
+- El repositorio de GitHub tiene un historial de commits y un README claro.
+
+**Aprobación**
+
+| Rol | Nombre | Firma | Fecha |
+| --- | --- | --- | --- |
+| Gerente del proyecto | [Tu nombre] | | |
+| Patrocinador | [Nombre del profesor] | | |

@@ -1,1 +1,36 @@
 # VindeX
+
+Organizador personal multiplataforma (PWA) que reúne **tareas pendientes**, **eventos con recordatorio** y **hábitos con rachas** en un solo lugar. Proyecto universitario desarrollado en 3 semanas, siguiendo el ciclo de vida del software.
+
+## Estado del proyecto
+
+Fase actual: **análisis de requerimientos** (diciembre de 2026).
+
+| Fase | Estado |
+| --- | --- |
+| Inicio (Project Charter) | Hecho |
+| Análisis de requerimientos | En curso |
+| Diseño | Pendiente |
+| Implementación | Pendiente |
+| Pruebas | Pendiente |
+| Entrega y publicación | Pendiente |
+
+## Funciones planeadas
+
+- **Tareas:** crear, editar, completar y eliminar, con fecha límite y prioridad.
+- **Eventos:** programar eventos con fecha, hora y notas, con recordatorio.
+- **Hábitos:** registro diario y cálculo de rachas.
+- **Inicio:** resumen del día con tareas, eventos y hábitos pendientes.
+- **Multiplataforma:** instalable en Android, iOS y escritorio, y con funcionamiento sin conexión.
+
+## Tecnologías
+
+HTML, CSS y JavaScript, con los datos guardados en el navegador (`localStorage`). Se convierte en PWA con un manifest y un service worker, y se publica en GitHub Pages.
+
+## Documentación
+
+- [Project Charter](docs/Project-Charter.md)
+
+## Autor
+
+[Tu nombre completo]
