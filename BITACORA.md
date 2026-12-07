@@ -4,14 +4,15 @@ Registro cronológico de lo que se ha hecho en el proyecto, para redactar el rep
 
 ## Dónde te quedaste
 
-Última actualización: 7 de diciembre de 2026, 00:07.
+Última actualización: 7 de diciembre de 2026, 00:55.
 
 - **Fase actual:** diseño (la fase de análisis quedó cerrada).
 - **Ya está hecho:** Project Charter, análisis de requerimientos (versión 0.2, con RF-01 a RF-06 y RNF-01 a RNF-04), repositorio en GitHub y bitácora.
 - **Decisiones tomadas:** app PWA con HTML, CSS y JavaScript; datos en el navegador; eventos con varios avisos y opción de importante; hábitos solo diarios; reporte mensual de hábitos como función de menor prioridad; GitHub como versión oficial de los documentos.
-- **Pendiente de ti:** revisar los valores marcados como propuesta (porcentajes de los mensajes del reporte, tiempos de aviso de los eventos) y confirmarlos o cambiarlos.
+- **Diseño en curso:** boceto de la pantalla de Inicio (en revisión) y una mascota kitsune, con el nombre que le ponga el usuario y un fondo de pétalos de sakura. La mascota se registraría como RF-07 (funcional, prioridad baja) cuando se apruebe.
+- **Pendiente de ti:** revisar los valores marcados como propuesta (porcentajes de los mensajes del reporte, tiempos de aviso de los eventos), aprobar o ajustar el diseño del zorro y completar el boceto de Inicio.
 - **Fecha de presentación:** 26 de diciembre de 2026.
-- **Siguiente paso:** documento de diseño (`docs/Diseno.md`) con arquitectura, datos, pantallas y bocetos.
+- **Siguiente paso:** ajustar el boceto de Inicio, aprobar el diseño del zorro y escribir `docs/Diseno.md` con arquitectura, datos, pantallas y bocetos.
 
 ## Registro de cambios
 
@@ -36,6 +37,10 @@ Registro cronológico de lo que se ha hecho en el proyecto, para redactar el rep
 | 6 dic 2026 | 23:43 | Análisis | Se deciden tres cambios: varios avisos por evento (con evento importante), hábitos solo diarios y reporte mensual de hábitos con mensaje según el rendimiento. | Conversación con Claude |
 | 6 dic 2026 | 23:46 | Análisis | Se actualiza el análisis a la versión 0.2 (RF-03, RF-04, RF-05 y nuevo RF-06). El charter y el README se alinean con los cambios. Las preguntas abiertas pasan a ser un registro de decisiones. | Commit `846b281` |
 | 7 dic 2026 | 00:07 | Diseño | Se pide esta bitácora y se inicia la fase de diseño. | Este archivo |
+| 7 dic 2026 | 00:12 a 00:13 | Diseño | Se decide aprender a hacer bocetos de pantalla y usar una herramienta. Se recomienda Excalidraw. | Conversación con Claude |
+| 7 dic 2026 | 00:41 | Diseño | Se propone agregar una mascota interactiva con forma de kitsune. | Conversación con Claude |
+| 7 dic 2026 | 00:43 | Diseño | Se aclara que la mascota sería un requerimiento funcional (lo que la app hace) de prioridad baja. Se presenta la primera versión del diseño del zorro. | Conversación con Claude |
+| 7 dic 2026 | 00:55 | Diseño | Se comparte el boceto de la pantalla de Inicio. Se decide que el usuario le pone nombre a la mascota y que el fondo lleve pétalos de sakura. Se rediseña el zorro con cuello y más detalle (versión 2). | Conversación con Claude |
 
 ## Cómo usar esta bitácora en el reporte final
 
