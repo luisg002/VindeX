@@ -33,4 +33,4 @@ HTML, CSS y JavaScript, con los datos guardados en el navegador (`localStorage`)
 
 ## Autor
 
-[Tu nombre completo]
+Luis Gerardo Bañuelos Hurtado
