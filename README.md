@@ -4,13 +4,13 @@ Organizador personal multiplataforma (PWA) que reúne **tareas pendientes**, **e
 
 ## Estado del proyecto
 
-Fase actual: **análisis de requerimientos** (diciembre de 2026).
+Fase actual: **diseño** (diciembre de 2026).
 
 | Fase | Estado |
 | --- | --- |
 | Inicio (Project Charter) | Hecho |
-| Análisis de requerimientos | En curso |
-| Diseño | Pendiente |
+| Análisis de requerimientos | Hecho |
+| Diseño | En curso |
 | Implementación | Pendiente |
 | Pruebas | Pendiente |
 | Entrega y publicación | Pendiente |
@@ -30,7 +30,8 @@ HTML, CSS y JavaScript, con los datos guardados en el navegador (`localStorage`)
 ## Documentación
 
 - [Project Charter](docs/Project-Charter.md)
-- [Análisis de requerimientos](docs/Analisis-Requerimientos.md) (borrador)
+- [Análisis de requerimientos](docs/Analisis-Requerimientos.md)
+- [Bitácora del proyecto](BITACORA.md)
 
 ## Autor
 

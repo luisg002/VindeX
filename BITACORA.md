@@ -1,0 +1,50 @@
+# Bitácora del proyecto VindeX
+
+Registro cronológico de lo que se ha hecho en el proyecto, para redactar el reporte final. Las horas están en hora de Ciudad de México. Cada cambio nuevo se agrega aquí con su fecha y hora.
+
+## Dónde te quedaste
+
+Última actualización: 7 de diciembre de 2026, 00:07.
+
+- **Fase actual:** diseño (la fase de análisis quedó cerrada).
+- **Ya está hecho:** Project Charter, análisis de requerimientos (versión 0.2, con RF-01 a RF-06 y RNF-01 a RNF-04), repositorio en GitHub y bitácora.
+- **Decisiones tomadas:** app PWA con HTML, CSS y JavaScript; datos en el navegador; eventos con varios avisos y opción de importante; hábitos solo diarios; reporte mensual de hábitos como función de menor prioridad; GitHub como versión oficial de los documentos.
+- **Pendiente de ti:** revisar los valores marcados como propuesta (porcentajes de los mensajes del reporte, tiempos de aviso de los eventos) y confirmarlos o cambiarlos.
+- **Fecha de presentación:** 26 de diciembre de 2026.
+- **Siguiente paso:** documento de diseño (`docs/Diseno.md`) con arquitectura, datos, pantallas y bocetos.
+
+## Registro de cambios
+
+| Fecha | Hora | Fase | Qué se hizo | Constancia |
+| --- | --- | --- | --- | --- |
+| 5 dic 2026 | 18:36 | Planeación | Se plantea un proyecto de desarrollo de software para presentar en 3 semanas, sin idea definida. Se revisan ideas viables. | Conversación con Claude |
+| 5 dic 2026 | 18:40 | Planeación | Se aclara que es un trabajo universitario individual y que se tienen conocimientos básicos de HTML, CSS, JavaScript, Python y SQL. Se recomienda un proyecto sencillo con HTML, CSS y JavaScript. | Conversación con Claude |
+| 5 dic 2026 | 18:46 | Planeación | Se decide que sea una app multiplataforma. Se elige una PWA en lugar de Flutter, React Native o Electron, porque usa lo que ya se conoce. | Conversación con Claude |
+| 5 dic 2026 | 18:50 | Planeación | Se define la idea: recordar pendientes, programar eventos, y combinar lista de tareas con registro de hábitos. | Conversación con Claude |
+| 5 dic 2026 | 18:53 | Inicio | Se indica que todo debe seguir el ciclo de vida del software. Se empieza por el análisis de requerimientos y el Project Charter. | Conversación con Claude |
+| 5 dic 2026 | 18:53 a 19:21 | Inicio | Primer borrador del Project Charter (11 secciones), con cronograma, riesgos y criterios de éxito. | Documento en Claude |
+| 5 dic 2026 | 19:21 | Inicio | El proyecto recibe el nombre VindeX y se actualiza el charter. | Documento en Claude |
+| 5 dic 2026 | 19:23 | Inicio | Se sube una copia del charter a Google Docs. Después se decide usar GitHub como versión oficial. | Google Docs (ya no es la versión oficial) |
+| 5 dic 2026 | 19:33 | Inicio | Se crea el repositorio `luisg002/VindeX` en GitHub. | Commit `1289e35` |
+| 5 dic 2026 | 19:34 a 19:48 | Inicio | Se conecta la cuenta de GitHub a Claude y se accede al repositorio privado. | Conversación con Claude |
+| 5 dic 2026 | 19:49 | Inicio | Se suben el README inicial y `docs/Project-Charter.md`. | Commit `6b87ab4` |
+| 6 dic 2026 | 23:15 | Inicio | Luis Gerardo completa en el charter su nombre, la materia, el profesor, la universidad y la fecha de presentación (26 de diciembre). | Commit `42699ee` |
+| 6 dic 2026 | 23:16 | Inicio | Se actualiza el nombre del autor en el README. | Commit `404256c` |
+| 6 dic 2026 | 23:17 | Análisis | Primer borrador del análisis de requerimientos (versión 0.1): historias de usuario, requerimientos funcionales y no funcionales, reglas de negocio y datos. | Commit `5d814b3` |
+| 6 dic 2026 | 23:21 | Análisis | Se confirma que el profesor no pidió una plantilla específica y que la versión oficial de los documentos es la de GitHub. | Conversación con Claude |
+| 6 dic 2026 | 23:41 | Análisis | Se explica para qué sirven las preguntas abiertas del análisis. | Conversación con Claude |
+| 6 dic 2026 | 23:43 | Análisis | Se deciden tres cambios: varios avisos por evento (con evento importante), hábitos solo diarios y reporte mensual de hábitos con mensaje según el rendimiento. | Conversación con Claude |
+| 6 dic 2026 | 23:46 | Análisis | Se actualiza el análisis a la versión 0.2 (RF-03, RF-04, RF-05 y nuevo RF-06). El charter y el README se alinean con los cambios. Las preguntas abiertas pasan a ser un registro de decisiones. | Commit `846b281` |
+| 7 dic 2026 | 00:07 | Diseño | Se pide esta bitácora y se inicia la fase de diseño. | Este archivo |
+
+## Cómo usar esta bitácora en el reporte final
+
+| Sección del reporte | De dónde sale |
+| --- | --- |
+| Introducción y justificación | `docs/Project-Charter.md`, secciones 1 a 3 |
+| Alcance, riesgos y cronograma | `docs/Project-Charter.md`, secciones 4, 6 y 9 |
+| Análisis de requerimientos | `docs/Analisis-Requerimientos.md` |
+| Diseño | `docs/Diseno.md` (pendiente) |
+| Implementación | Código fuente y el historial de commits en GitHub |
+| Pruebas | Plan y resultados de pruebas (pendiente) |
+| Proceso seguido y decisiones | Esta bitácora |
