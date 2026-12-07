@@ -8,11 +8,11 @@ VindeX es una aplicación multiplataforma, desarrollada de forma individual en 3
 | --- | --- |
 | Nombre del proyecto | VindeX |
 | Tipo de aplicación | PWA (Progressive Web App) instalable en Android, iOS y escritorio |
-| Autor y gerente del proyecto | [Tu nombre completo] |
-| Materia y profesor | [Materia] · [Nombre del profesor] |
-| Institución | [Universidad] |
+| Autor y gerente del proyecto | Luis Gerardo Bañuelos Hurtado |
+| Materia y profesor | Desarrollo de Software · Juan Carlos Rosales|
+| Institución | Universidad Multitecnica Profesional de Manzanillo |
 | Fecha de inicio | 5 de diciembre de 2026 |
-| Fecha de presentación | [Por confirmar con el profesor; estimada a 3 semanas del inicio] |
+| Fecha de presentación | 26 Diciembre 2026 |
 | Repositorio | [luisg002/VindeX](https://github.com/luisg002/VindeX) |
 | Modelo de proceso | Ciclo de vida de software (análisis, diseño, implementación, pruebas, entrega) |
 
@@ -106,8 +106,8 @@ Al ser un proyecto individual, la misma persona cubre varios roles durante el de
 
 | Interesado | Rol en el proyecto | Interés principal |
 | --- | --- | --- |
-| [Tu nombre] | Gerente de proyecto, analista, diseñador, programador y tester | Terminar la app a tiempo y aprobar la materia |
-| [Nombre del profesor] | Patrocinador y evaluador | Que se apliquen correctamente las fases del ciclo de vida |
+| Luis Gerardo Bañuelos Hurtado| Gerente de proyecto, analista, diseñador, programador y tester | Terminar la app a tiempo y aprobar la materia |
+| Juan Carlos Rosales | Patrocinador y evaluador | Que se apliquen correctamente las fases del ciclo de vida |
 | Compañeros de clase | Audiencia de la presentación | Ver una demostración clara y funcional |
 | Usuarios de prueba (amigos o familiares) | Probadores de la app | Que la app sea fácil de usar |
 
@@ -170,5 +170,5 @@ El proyecto se considera exitoso si, en la fecha de presentación, cumple lo sig
 
 | Rol | Nombre | Firma | Fecha |
 | --- | --- | --- | --- |
-| Gerente del proyecto | [Tu nombre] | | |
-| Patrocinador | [Nombre del profesor] | | |
+| Gerente del proyecto | Luis Gerardo Bañuelos Hurtado | | |
+| Patrocinador | Juan Carlos Rosales | | |
