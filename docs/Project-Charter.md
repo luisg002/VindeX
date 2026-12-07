@@ -32,7 +32,7 @@ El proyecto también cumple un fin académico: aplicar de principio a fin el cic
 
 1. Documentar los requerimientos funcionales y no funcionales de la aplicación al final de la semana 1.
 2. Diseñar la estructura de datos y las pantallas principales (celular y escritorio) antes de iniciar la codificación.
-3. Implementar los módulos de tareas, hábitos con rachas y eventos, guardando los datos en el dispositivo.
+3. Implementar los módulos de tareas, eventos con avisos y hábitos con rachas y reporte mensual, guardando los datos en el dispositivo.
 4. Permitir la instalación de la app en al menos un celular y una computadora, y que funcione sin conexión.
 5. Probar cada módulo con casos de prueba documentados y corregir los errores encontrados.
 6. Publicar la aplicación en GitHub Pages y entregar un README, la documentación y una demostración en vivo.
@@ -44,8 +44,8 @@ El proyecto cubre una aplicación de uso personal, sin cuentas de usuario ni ser
 **Incluido en el alcance:**
 
 - Módulo de tareas: crear, editar, completar y eliminar, con fecha límite y prioridad.
-- Módulo de eventos: crear eventos con fecha, hora y notas, y recibir un recordatorio.
-- Módulo de hábitos: registro diario y cálculo de rachas.
+- Módulo de eventos: crear eventos con fecha, hora y notas, marcarlos como importantes y recibir varios avisos antes del evento.
+- Módulo de hábitos: registro diario, cálculo de rachas y reporte mensual con un mensaje según el rendimiento.
 - Pantalla de inicio con el resumen del día.
 - Instalación como app (PWA) y funcionamiento sin conexión.
 - Publicación en GitHub Pages y documentación del ciclo de vida.
@@ -65,10 +65,11 @@ Los requerimientos se detallarán en el documento de análisis de requerimientos
 | ID | Tipo | Requerimiento |
 | --- | --- | --- |
 | RF-01 | Funcional | El usuario puede crear, editar, completar y eliminar tareas con fecha límite y prioridad. |
-| RF-02 | Funcional | El usuario puede programar eventos con fecha, hora y notas. |
-| RF-03 | Funcional | La app muestra un recordatorio de tareas y eventos próximos. |
+| RF-02 | Funcional | El usuario puede programar eventos con fecha, hora y notas, y marcarlos como importantes. |
+| RF-03 | Funcional | La app avisa varias veces antes de cada evento y destaca las tareas que vencen. |
 | RF-04 | Funcional | El usuario puede registrar hábitos a diario y ver su racha de días seguidos. |
 | RF-05 | Funcional | La pantalla de inicio resume tareas del día, eventos próximos y hábitos pendientes. |
+| RF-06 | Funcional | El usuario consulta un reporte mensual de hábitos con un mensaje según su rendimiento (prioridad baja). |
 | RNF-01 | No funcional | La app funciona en Android, iOS y navegadores de escritorio. |
 | RNF-02 | No funcional | La app se puede instalar y usar sin conexión. |
 | RNF-03 | No funcional | La interfaz es sencilla y se adapta a pantallas de celular y de computadora. |
@@ -133,7 +134,7 @@ Al ser un proyecto individual, la misma persona cubre varios roles durante el de
 | Riesgo | Probabilidad | Impacto | Mitigación |
 | --- | --- | --- | --- |
 | Falta de experiencia técnica retrasa el desarrollo | Alta | Alto | Construir primero el módulo de tareas, aprender con ejemplos pequeños y pedir ayuda a tiempo |
-| El alcance crece más de lo previsto | Media | Alto | Priorizar tareas, hábitos, eventos y recordatorios, en ese orden; dejar extras como mejoras futuras |
+| El alcance crece más de lo previsto | Media | Alto | Priorizar tareas, hábitos, eventos y recordatorios, en ese orden; el reporte mensual de hábitos es lo primero que se recorta si falta tiempo |
 | Los recordatorios no suenan con la app cerrada en algunos dispositivos | Alta | Medio | Mostrar el resumen al abrir la app y usar notificaciones del navegador como mejora |
 | Pérdida de código o de avances | Baja | Alto | Hacer commits pequeños y frecuentes en GitHub |
 | Errores descubiertos tarde en las pruebas | Media | Medio | Probar cada módulo al terminarlo y reservar la semana 3 para correcciones |

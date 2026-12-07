@@ -18,8 +18,8 @@ Fase actual: **análisis de requerimientos** (diciembre de 2026).
 ## Funciones planeadas
 
 - **Tareas:** crear, editar, completar y eliminar, con fecha límite y prioridad.
-- **Eventos:** programar eventos con fecha, hora y notas, con recordatorio.
-- **Hábitos:** registro diario y cálculo de rachas.
+- **Eventos:** programar eventos con fecha, hora y notas, con varios avisos antes y opción de marcarlos como importantes.
+- **Hábitos:** registro diario, cálculo de rachas y reporte mensual con un mensaje según el rendimiento.
 - **Inicio:** resumen del día con tareas, eventos y hábitos pendientes.
 - **Multiplataforma:** instalable en Android, iOS y escritorio, y con funcionamiento sin conexión.
 
