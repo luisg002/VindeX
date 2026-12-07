@@ -30,6 +30,7 @@ HTML, CSS y JavaScript, con los datos guardados en el navegador (`localStorage`)
 ## Documentación
 
 - [Project Charter](docs/Project-Charter.md)
+- [Análisis de requerimientos](docs/Analisis-Requerimientos.md) (borrador)
 
 ## Autor
 
