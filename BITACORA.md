@@ -4,10 +4,10 @@ Registro cronológico de lo que se ha hecho en el proyecto, para redactar el rep
 
 ## Dónde te quedaste
 
-Última actualización: 7 de diciembre de 2026, 00:55.
+Última actualización: 7 de diciembre de 2026, 01:25.
 
 - **Fase actual:** diseño (la fase de análisis quedó cerrada).
-- **Ya está hecho:** Project Charter, análisis de requerimientos (versión 0.2, con RF-01 a RF-06 y RNF-01 a RNF-04), repositorio en GitHub y bitácora.
+- **Ya está hecho:** Project Charter, análisis de requerimientos (versión 0.3, con RF-01 a RF-06, RNF-01 a RNF-04 y reglas de privacidad RN-09 a RN-11), términos de uso y aviso de privacidad (borrador 0.1), repositorio en GitHub y bitácora.
 - **Decisiones tomadas:** app PWA con HTML, CSS y JavaScript; datos en el navegador; eventos con varios avisos y opción de importante; hábitos solo diarios; reporte mensual de hábitos como función de menor prioridad; GitHub como versión oficial de los documentos.
 - **Diseño en curso:** boceto de la pantalla de Inicio (en revisión) y una mascota kitsune, con el nombre que le ponga el usuario y un fondo de pétalos de sakura. La mascota se registraría como RF-07 (funcional, prioridad baja) cuando se apruebe.
 - **Pendiente de ti:** revisar los valores marcados como propuesta (porcentajes de los mensajes del reporte, tiempos de aviso de los eventos), aprobar o ajustar el diseño del zorro y completar el boceto de Inicio.
@@ -41,6 +41,8 @@ Registro cronológico de lo que se ha hecho en el proyecto, para redactar el rep
 | 7 dic 2026 | 00:41 | Diseño | Se propone agregar una mascota interactiva con forma de kitsune. | Conversación con Claude |
 | 7 dic 2026 | 00:43 | Diseño | Se aclara que la mascota sería un requerimiento funcional (lo que la app hace) de prioridad baja. Se presenta la primera versión del diseño del zorro. | Conversación con Claude |
 | 7 dic 2026 | 00:55 | Diseño | Se comparte el boceto de la pantalla de Inicio. Se decide que el usuario le pone nombre a la mascota y que el fondo lleve pétalos de sakura. Se rediseña el zorro con cuello y más detalle (versión 2). | Conversación con Claude |
+| 7 dic 2026 | 01:10 | Diseño | Se rechaza el zorro hecho con figuras: se quiere una sola ilustración animada. Se proponen tres caminos (animación lista en Lottie o Rive, ilustraciones generadas con animación en CSS, o hecha a mano). Se listan las 8 etapas del diseño visual y se avisa que un "Login" queda fuera del alcance del charter. | Conversación con Claude |
+| 7 dic 2026 | 01:25 | Diseño | Se decide hacer términos de uso y aviso de privacidad: la app guarda nombre, cumpleaños opcional, nombre de la mascota y los datos que cree el usuario, todo en el dispositivo. Se redacta `docs/Terminos-y-Privacidad.md`. El análisis pasa a la versión 0.3 con la entidad Perfil y las reglas RN-09 a RN-11. | Este archivo y `docs/Terminos-y-Privacidad.md` |
 
 ## Cómo usar esta bitácora en el reporte final
 
@@ -49,6 +51,7 @@ Registro cronológico de lo que se ha hecho en el proyecto, para redactar el rep
 | Introducción y justificación | `docs/Project-Charter.md`, secciones 1 a 3 |
 | Alcance, riesgos y cronograma | `docs/Project-Charter.md`, secciones 4, 6 y 9 |
 | Análisis de requerimientos | `docs/Analisis-Requerimientos.md` |
+| Privacidad y términos de uso | `docs/Terminos-y-Privacidad.md` |
 | Diseño | `docs/Diseno.md` (pendiente) |
 | Implementación | Código fuente y el historial de commits en GitHub |
 | Pruebas | Plan y resultados de pruebas (pendiente) |

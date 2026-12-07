@@ -1,6 +1,6 @@
 # Análisis de requerimientos - VindeX
 
-Versión 0.2 (borrador) · 6 de diciembre de 2026
+Versión 0.3 (borrador) · 7 de diciembre de 2026
 
 Este documento desarrolla los requerimientos resumidos en el [Project Charter](Project-Charter.md). Los identificadores RF y RNF son los mismos del charter. Los valores marcados como **propuesta** son decisiones iniciales que se pueden cambiar.
 
@@ -144,6 +144,9 @@ Criterios de aceptación:
 | RN-06 | El cumplimiento mensual es el total de días cumplidos de todos los hábitos entre el total de días posibles. Los días posibles de cada hábito se cuentan desde su fecha de creación y, en el mes actual, hasta hoy. |
 | RN-07 | El mensaje del reporte depende del cumplimiento mensual: 80% o más, felicitación; de 50% a 79%, ánimo; menos de 50%, apoyo (**propuesta**). |
 | RN-08 | Avisos predeterminados de un evento: 1 día y 1 hora antes. Evento importante: 3 días, 1 día y 1 hora antes (**propuesta**). |
+| RN-09 | La app solo guarda los datos del perfil (nombre, cumpleaños opcional y nombre de la mascota) y los que el usuario crea. No pide correo, contraseña, teléfono, ubicación ni datos de pago, y no envía datos fuera del dispositivo. |
+| RN-10 | Los datos se conservan hasta que el usuario los elimine. Debe existir una opción para borrar todos los datos. |
+| RN-11 | El usuario debe aceptar los [términos de uso y el aviso de privacidad](Terminos-y-Privacidad.md) antes de comenzar a usar la app. |
 
 ## 6. Requerimientos no funcionales
 
@@ -160,6 +163,7 @@ Modelo preliminar, guardado en el navegador (`localStorage`). El diseño detalla
 
 | Entidad | Atributos |
 | --- | --- |
+| Perfil | nombre, cumpleaños (día y mes; opcional), nombre de la mascota, términos aceptados (sí o no y fecha), ajustes (por ejemplo, pétalos activados) |
 | Tarea | id, título, descripción, fecha límite, prioridad, completada |
 | Evento | id, título, fecha, hora, notas, importante, avisos (lista de anticipaciones) |
 | Hábito | id, nombre, fecha de creación, fechas en que se cumplió |
@@ -186,5 +190,7 @@ Una PWA no garantiza notificaciones con la app completamente cerrada en todos lo
 | 6 de diciembre de 2026 | Hábitos | Solo diarios en esta versión. |
 | 6 de diciembre de 2026 | Avisos de eventos | Varios avisos por evento, con opción de marcarlos como importantes. |
 | 6 de diciembre de 2026 | Reporte mensual | Se incluye como RF-06, con la prioridad más baja. |
+| 7 de diciembre de 2026 | Pantalla inicial | No hay inicio de sesión (fuera del alcance del charter). Se usa una pantalla de Bienvenida con nombre, cumpleaños opcional, nombre de la mascota y aceptación de términos. |
+| 7 de diciembre de 2026 | Privacidad | Se redacta [Terminos-y-Privacidad.md](Terminos-y-Privacidad.md) y se agregan RN-09 a RN-11 y la entidad Perfil. La pantalla de Bienvenida y la mascota se formalizarán como requerimientos (RF-07 y siguientes) cuando se apruebe el diseño. |
 
 No hay preguntas abiertas por ahora.
