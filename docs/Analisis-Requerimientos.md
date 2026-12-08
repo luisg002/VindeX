@@ -198,6 +198,7 @@ Criterio de aceptación:
 Al final del desarrollo se agrega una mascota animada (un kitsune, zorro de la mitología japonesa) y pétalos que caen de fondo. Es opcional, de la prioridad más baja y no cambia el funcionamiento de los demás requerimientos.
 
 - Inicio: la mascota cambia de ánimo según el día (contenta, atenta si hay algo urgente o una racha en peligro, celebrando si cumpliste todos los hábitos de hoy, dormida si no hay nada pendiente) y se despierta al abrir la app. Al tocarla saluda y caen más pétalos.
+- Tareas, Eventos y reportes de cumplimiento: una versión pequeña de la mascota comenta lo que se ve en esa pantalla (tareas vencidas, eventos cercanos, cumplimiento del mes según los rangos de RN-07).
 - Hábitos: tiene una cola por cada día de la racha más larga, hasta nueve.
 - Bienvenida: escena de la mascota bajo un cerezo, con un nombre opcional para ella.
 - Ajustes: interruptores para la mascota y para los pétalos, y cambio de nombre.

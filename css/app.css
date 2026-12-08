@@ -21,6 +21,8 @@ a{color:var(--ink);font-weight:800}
 .burbuja{position:relative;flex:1;background:var(--crema);border:2px solid var(--lila-300);border-radius:18px;padding:10px 14px;box-shadow:0 4px 14px rgba(74,44,122,.12)}
 .burbuja strong{display:block;font-size:14px}
 .burbuja p{margin:2px 0 0;font-size:14px;line-height:1.35}
+.kitsune-mini .kitsune-btn img{width:92px;height:92px}
+.kitsune-mini{padding:2px 4px}
 .kitsune-escena{display:flex;justify-content:center}
 .kitsune-escena img{width:150px;height:150px}
 .zzz{position:absolute;right:6px;top:10px;font-weight:800;color:#8d6bd0;opacity:0;pointer-events:none;line-height:1}

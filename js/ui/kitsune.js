@@ -116,3 +116,15 @@ export function tarjetaColas(colas, nombre) {
     <div class="burbuja"><strong>${esc(nombre)} tiene ${n} ${n === 1 ? 'cola' : 'colas'}</strong><p>Cada día de racha le da una cola. Con 9, ¡nueve colas!</p></div>
   </section>`;
 }
+
+/** Versión pequeña para otras pantallas: el kitsune con un comentario sobre lo que se ve ahí. */
+export function tarjetaMini(animo, nombre, texto) {
+  return `<section class="kitsune-card kitsune-mini" aria-label="${esc(nombre)} comenta">
+    <span class="kitsune-btn"><img data-kitsune-mini="${animo}" src="${primerCuadro(animo)}" alt="" width="92" height="92"><span class="zzz" aria-hidden="true">z z z</span></span>
+    <div class="burbuja"><p>${esc(texto)}</p></div>
+  </section>`;
+}
+export function montarMini(raiz) {
+  const img = raiz.querySelector('[data-kitsune-mini]');
+  if (img) reproducir(img, img.dataset.kitsuneMini);
+}

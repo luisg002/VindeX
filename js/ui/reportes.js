@@ -1,6 +1,7 @@
 import { barra, petalos, ICONO } from './comun.js';
 import { MESES, ahoraClave, esc, partes, clave } from '../util.js';
 import { cumplimientoMes, mensajeCumplimiento, reporteTareasMes, reporteEventosMes, primerMesConDatos, textoFecha } from '../models.js';
+import { tarjetaMini, montarMini, nombreKitsune, kitsuneActivo } from './kitsune.js';
 import { itemEvento } from './eventos.js';
 import { itemTarea, enlazarTareas } from './comun.js';
 
@@ -37,8 +38,19 @@ function enlazar(raiz, ctx, extra) {
 const tile = (n, et) => `<div class="card" style="padding:14px 12px;text-align:center"><div style="font-size:28px;font-weight:800;line-height:1.1">${n}</div><div class="small" style="margin-top:2px">${et}</div></div>`;
 const vacio = (txt) => `<section class="card vacio"><p class="body muted" style="margin:0">${txt}</p></section>`;
 
-function marco(ctx, titulo, cuerpo, { hoy, min }) {
-  return `${petalos(ctx.estado.perfil.ajustes.adornos)}${barra(titulo, { atras: titulo === 'Reportes' ? '/inicio' : '/reportes' })}${selector(hoy, min)}${cuerpo}`;
+/** El kitsune reacciona al cumplimiento del mes (rangos de RN-07). */
+function miniMes(ctx, pct) {
+  const p = ctx.estado.perfil;
+  if (!kitsuneActivo(p)) return '';
+  const n = nombreKitsune(p);
+  if (pct === null) return tarjetaMini('dormido', n, 'Sin hábitos que medir este mes: me echo una siesta.');
+  if (pct >= 80) return tarjetaMini('celebrando', n, '¡Qué mes tan bueno! Estoy orgulloso de ti.');
+  if (pct >= 50) return tarjetaMini('contento', n, 'Vas bien. ¡Sigamos juntos!');
+  return tarjetaMini('atento', n, 'Aquí estoy contigo: retomemos el ritmo poco a poco.');
+}
+
+function marco(ctx, titulo, cuerpo, { hoy, min }, extra = '') {
+  return `${petalos(ctx.estado.perfil.ajustes.adornos)}${barra(titulo, { atras: titulo === 'Reportes' ? '/inicio' : '/reportes' })}${selector(hoy, min)}${extra}${cuerpo}`;
 }
 
 const CHEV = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
@@ -85,7 +97,7 @@ export function vistaGeneral(ctx) {
         <div class="row between" style="margin:12px 0 6px"><span class="label-up">Hábitos</span><strong style="font-size:14px">${h.pct === null ? '—' : h.pct + '%'}</strong></div>
         <div class="bar"><i style="width:${h.pct || 0}%"></i></div></div>`;
   }
-  return { titulo: 'Reporte general', html: marco(ctx, 'Reporte general', cuerpo, c), montar: (raiz) => enlazar(raiz, ctx) };
+  return { titulo: 'Reporte general', html: marco(ctx, 'Reporte general', cuerpo, c, miniMes(ctx, h.pct)), montar: (raiz) => { montarMini(raiz); enlazar(raiz, ctx); } };
 }
 
 export function vistaTareas(ctx) {
@@ -137,5 +149,5 @@ export function vistaHabitos(ctx) {
         <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p.pct}" aria-label="${esc(p.habito.nombre)}"><i style="width:${p.pct}%"></i></div></div>`).join('')}</div>
     <div class="row between card" style="padding:12px 16px"><span class="label-up">Mejor racha</span>
       <strong style="font-size:16px">${esc(r.mejorRacha.nombre || '—')}${r.mejorRacha.dias ? ` · ${r.mejorRacha.dias} ${r.mejorRacha.dias === 1 ? 'día' : 'días'}` : ''}</strong></div>`;
-  return { titulo: 'Reporte de hábitos', html: marco(ctx, 'Reporte de hábitos', cuerpo, c), montar: (raiz) => enlazar(raiz, ctx) };
+  return { titulo: 'Reporte de hábitos', html: marco(ctx, 'Reporte de hábitos', cuerpo, c, miniMes(ctx, r.pct)), montar: (raiz) => { montarMini(raiz); enlazar(raiz, ctx); } };
 }

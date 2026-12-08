@@ -2,9 +2,19 @@ import * as store from '../store.js';
 import { barra, petalos, itemTarea, enlazarTareas, ICONO } from './comun.js';
 import { MESES, clave, esc, partes } from '../util.js';
 import { agruparTareas, resumenTareas, marcasMes } from '../models.js';
+import { tarjetaMini, montarMini, nombreKitsune, kitsuneActivo } from './kitsune.js';
 import { htmlCalendario, enlazarCalendario } from './calendario.js';
 
 const vista_ = { a: null, m: null, sel: null }; // mes que se ve y día elegido
+
+function mini(e, g, nombre) {
+  const n = (k, uno, varios) => `${k} ${k === 1 ? uno : varios}`;
+  if (e.tareas.length && g.hechas.length === e.tareas.length) return tarjetaMini('celebrando', nombre, '¡Todas tus tareas están hechas! Qué orgullo.');
+  if (g.vencidas.length) return tarjetaMini('atento', nombre, `Tienes ${n(g.vencidas.length, 'tarea vencida', 'tareas vencidas')}. ¡Tú puedes con ellas!`);
+  if (g.porVencer.length) return tarjetaMini('atento', nombre, `${n(g.porVencer.length, 'tarea vence', 'tareas vencen')} en los próximos días.`);
+  if (!e.tareas.length) return tarjetaMini('dormido', nombre, 'Aún no hay tareas. Cuando crees una, te acompaño.');
+  return tarjetaMini('contento', nombre, 'Vas al día con tus tareas. ¡Sigue así!');
+}
 
 function pastel(r) {
   if (!r.total) return '<div class="vacio muted body" style="padding:8px 0">Aún no hay tareas para graficar.</div>';
@@ -49,6 +59,7 @@ export function vista(ctx) {
     titulo: 'Tareas',
     html: `${petalos(e.perfil.ajustes.adornos)}
       ${barra('Tareas')}
+      ${kitsuneActivo(e.perfil) ? mini(e, g, nombreKitsune(e.perfil)) : ''}
       <button type="button" class="btn btn-primary btn-block" data-ir="/tareas/nueva">${ICONO.mas}Nueva tarea</button>
       ${htmlCalendario(vista_, marcas, hoy)}
       ${cuerpo}
@@ -56,6 +67,7 @@ export function vista(ctx) {
       <section class="card"><label class="label-up" for="notas-rapidas" style="display:block;margin-bottom:8px">Notas rápidas</label>
         <textarea id="notas-rapidas" class="textarea" maxlength="2000" placeholder="Escribe algo para no olvidarlo">${esc(e.notas)}</textarea></section>`,
     montar(raiz) {
+      montarMini(raiz);
       enlazarTareas(raiz, ctx);
       enlazarCalendario(raiz, vista_, ctx);
       const notas = raiz.querySelector('#notas-rapidas');

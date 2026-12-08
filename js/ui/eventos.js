@@ -1,9 +1,17 @@
 import { barra, petalos, ICONO } from './comun.js';
 import { MESES, ahoraClave, esc, partes } from '../util.js';
 import { estadoEvento, ordenarEventos, marcasEventos, textoFecha } from '../models.js';
+import { tarjetaMini, montarMini, nombreKitsune, kitsuneActivo } from './kitsune.js';
 import { htmlCalendario, enlazarCalendario } from './calendario.js';
 
 const vista_ = { a: null, m: null, sel: null };
+
+function miniEventos(proximos, ahora, nombre) {
+  const pronto = proximos.filter((x) => estadoEvento(x, ahora) === 'pronto').length;
+  if (pronto) return tarjetaMini('atento', nombre, `${pronto === 1 ? 'Tienes 1 evento' : `Tienes ${pronto} eventos`} en los próximos 2 días. ¡Prepárate!`);
+  if (proximos.length) return tarjetaMini('contento', nombre, 'Todo tranquilo: tus eventos están lejos todavía.');
+  return tarjetaMini('dormido', nombre, 'No hay eventos por ahora. Aprovecho para descansar.');
+}
 
 export function itemEvento(ev, ahora) {
   const e = estadoEvento(ev, ahora);
@@ -48,10 +56,12 @@ export function vista(ctx) {
   return {
     titulo: 'Eventos',
     html: `${petalos(e.perfil.ajustes.adornos)}${barra('Eventos')}
+      ${kitsuneActivo(e.perfil) ? miniEventos(proximos, ahora, nombreKitsune(e.perfil)) : ''}
       <button type="button" class="btn btn-primary btn-block" data-ir="/eventos/nuevo">${ICONO.mas}Nuevo evento</button>
       ${htmlCalendario(vista_, marcasEventos(e.eventos, vista_.a, vista_.m), hoy)}
       ${cuerpo}`,
     montar(raiz) {
+      montarMini(raiz);
       enlazarCalendario(raiz, vista_, ctx);
       raiz.querySelectorAll('[data-editar-evento]').forEach((b) => b.addEventListener('click', () => ctx.ir(`/eventos/editar/${b.dataset.editarEvento}`)));
     }

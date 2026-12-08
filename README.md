@@ -24,7 +24,7 @@ Versión **1.0** de la documentación · fase actual: **implementación** (dicie
 - **Inicio:** resumen del día con tareas, eventos, hábitos pendientes y rachas en peligro.
 - **Perfil y privacidad:** pantalla de bienvenida, ajustes y borrado de todos los datos.
 - **Multiplataforma:** instalable en Android, iOS y escritorio, y con funcionamiento sin conexión.
-- **Extra de cierre:** mascota animada que reacciona a tu día, con una cola por día de racha, y pétalos que caen de fondo.
+- **Extra de cierre:** mascota animada que reacciona a tu día en Inicio, Tareas, Eventos y reportes, con una cola por día de racha, y pétalos que caen de fondo.
 
 ## Tecnologías
 
