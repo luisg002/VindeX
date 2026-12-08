@@ -4,7 +4,7 @@ Registro cronológico de lo que se ha hecho en el proyecto, para redactar el rep
 
 ## Dónde te quedaste
 
-Última actualización: 8 de diciembre de 2026, 03:30.
+Última actualización: 8 de diciembre de 2026, 03:31.
 
 - **Fase actual:** diseño (la fase de análisis quedó cerrada).
 - **Ya está hecho:** Project Charter, análisis de requerimientos (versión 0.3, con RF-01 a RF-06, RNF-01 a RNF-04 y reglas de privacidad RN-09 a RN-11), términos de uso y aviso de privacidad (borrador 0.1), repositorio en GitHub y bitácora.
@@ -47,6 +47,7 @@ Registro cronológico de lo que se ha hecho en el proyecto, para redactar el rep
 | 8 dic 2026 | 03:20 | Diseño | Se pide animar un zorro a partir de fotos en distintas poses. Se aclara que hacen falta poses con el mismo encuadre y una licencia de uso. | Conversación con Claude |
 | 8 dic 2026 | 03:21 a 03:25 | Diseño | Se comparte una hoja con cinco poses de zorro en línea. Se separan las poses, se les da color morado y se arma una vista previa animada con cinco estados y pétalos de sakura. Se advierte que la hoja parece de pago y no se sube al repositorio hasta confirmar la licencia. | Archivo `VindeX-kitsune-demo.html` (fuera del repositorio) |
 | 8 dic 2026 | 03:25 a 03:30 | Diseño | Se comparten los bocetos de Login, Página principal, Menú y Mascota. Se rediseñan con los colores del kitsune. Cambios propuestos: Login pasa a Bienvenida con casilla de términos, "Borrar cuenta" pasa a "Borrar mis datos" y el menú suma Inicio y Ajustes. | Lienzo de diseño en Claude |
+| 8 dic 2026 | 03:31 | Diseño | Se aprueba el rediseño con los colores del kitsune. Decisión: se sigue diseñando con la gama de colores actual y, al final, se aplica la paleta del kitsune (morado, lila y rosa). | Conversación con Claude |
 
 ## Cómo usar esta bitácora en el reporte final
 
