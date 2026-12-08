@@ -4,12 +4,13 @@ Registro cronológico de lo que se ha hecho en el proyecto, para redactar el rep
 
 ## Dónde te quedaste
 
-Última actualización: 8 de diciembre de 2026, 06:50 · documentación **v1.0** · implementación **etapa 1**.
+Última actualización: 8 de diciembre de 2026, 07:00 · documentación **v1.0** · implementación **etapa 2**.
 
 - **Fase actual:** implementación (empezó el 8 de diciembre, antes de lo planeado).
+- **Hábitos (etapa 2):** pantalla Hoy con avance y marcado, rachas por días de la semana (RN-03), racha en peligro (RN-12), cuatro plantillas, formulario completo con validaciones, edición y borrado, e Inicio con las rachas en peligro. 16 pruebas de reglas en verde.
 - **Ya funciona:** estructura del proyecto, almacenamiento en `localStorage`, rutas, menú lateral, Bienvenida (con términos y cumpleaños opcional), Tareas completas (crear, editar, completar, eliminar, calendario con marcas, filtro por día, resumen en pastel y notas rápidas), Inicio básico, Ajustes (perfil, avisos, adornos, instalar y "Borrar mis datos" con confirmación), Info y términos, y uso sin conexión (service worker). Pruebas: 9 pruebas de reglas de negocio con Node y un recorrido completo de la interfaz en un navegador, todo en verde.
-- **Falta:** Eventos con avisos (RF-02 y RF-03), Hábitos (RF-04), Inicio completo (RF-05), Reportes (RF-06), notificaciones, tipografía propia para uso sin conexión, probar en un celular real y publicar en GitHub Pages.
-- **Orden sugerido:** Hábitos (rachas) → Eventos y avisos → Inicio completo → Reportes → pruebas en celular → publicación.
+- **Falta:** Eventos con avisos (RF-02 y RF-03), Inicio con eventos (RF-05), Reportes (RF-06), notificaciones, tipografía propia para uso sin conexión, probar en un celular real y publicar en GitHub Pages.
+- **Orden sugerido:** Eventos y avisos → Inicio con eventos → Reportes → pruebas en celular → publicación.
 - **Pendiente de ti:** confirmar el alcance con el profesor, revisar los valores marcados como propuesta, activar GitHub Pages (Settings > Pages) y crear la etiqueta `v1.0`.
 - **Fecha de presentación:** 26 de diciembre de 2026.
 
@@ -53,6 +54,7 @@ Registro cronológico de lo que se ha hecho en el proyecto, para redactar el rep
 | 8 dic 2026 | 06:12 a 06:20 | Diseño | Lienzo completo con 18 pantallas más la del extra de cierre y una hoja de componentes: Bienvenida, Inicio, Menú, Tareas, Nueva tarea, Eventos, Nuevo evento, Hábitos, Escoger o crear hábito, Nuevo hábito, Reportes (índice, general, tareas, eventos, hábitos), Info, Ajustes y Borrar mis datos. Se reemplazan las imágenes de banco de imágenes por ilustraciones propias. Mejoras: botones de regreso, etiquetas de accesibilidad, mensajes de ánimo en el reporte de hábitos según el porcentaje y diálogo de confirmación para borrar los datos. | Lienzo de diseño en Claude |
 | 8 dic 2026 | 06:22 a 06:30 | Diseño | Se pide actualizar los documentos y subirlos como versión 1.0, dejando el extra de cierre como sorpresa. Se actualizan el análisis (v1.0, RF-07 a RF-10, RN-12 a RN-14, RNF-05 y RNF-06), el charter, los términos y la privacidad, y se reescribe `docs/Diseno.md`. Se agrega `docs/diseno/vindex.css`. Se corrige el conteo de pantallas (18 más la del extra, no 21). Se sube como versión 1.0. La etiqueta y el release `v1.0` los crea el autor desde GitHub, porque esta sesión no tiene permiso. | Commit de la versión 1.0 en `main` |
 | 8 dic 2026 | 06:32 a 06:50 | Implementación | Se inicia la implementación. Se crean `index.html`, estilos, `store.js`, `models.js`, rutas, menú, Bienvenida, Tareas con calendario, Ajustes, Info, manifest, íconos y service worker. Se escriben 9 pruebas de reglas de negocio y se prueba la interfaz completa en un navegador (validaciones, persistencia, escape de texto, borrado de datos y uso sin conexión). Hallazgo: el botón de instalar quedaba visible aunque tenía el atributo hidden; se corrigió. | Commits de la etapa 1 |
+| 8 dic 2026 | 06:50 a 07:00 | Implementación | Etapa 2: módulo de hábitos. Reglas de racha por días de la semana, racha en peligro, plantillas, validaciones, pantallas Hoy, Escoger y Nuevo o Editar, y rachas en peligro en Inicio. Se agregan 7 pruebas (16 en total) y un recorrido de la interfaz en navegador. | Commits de la etapa 2 |
 
 ## Cómo usar esta bitácora en el reporte final
 

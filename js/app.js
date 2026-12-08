@@ -7,6 +7,8 @@ import * as tareas from './ui/tareas.js';
 import * as tareaForm from './ui/tarea-form.js';
 import * as ajustes from './ui/ajustes.js';
 import * as info from './ui/info.js';
+import * as habitos from './ui/habitos.js';
+import * as habitoForm from './ui/habito-form.js';
 import * as pronto from './ui/pronto.js';
 
 const app = document.getElementById('app');
@@ -22,7 +24,11 @@ const RUTAS = [
   { re: /^\/tareas\/editar\/([\w-]+)$/, mod: tareaForm },
   { re: /^\/ajustes$/, mod: ajustes },
   { re: /^\/info$/, mod: info },
-  { re: /^\/(eventos|habitos|reportes)$/, mod: pronto }
+  { re: /^\/habitos$/, mod: habitos },
+  { re: /^\/habitos\/agregar$/, mod: { vista: habitos.vistaElegir } },
+  { re: /^\/habitos\/nuevo(?:\/([\w-]+))?$/, mod: { vista: habitoForm.vistaNuevo } },
+  { re: /^\/habitos\/editar\/([\w-]+)$/, mod: { vista: habitoForm.vistaEditar } },
+  { re: /^\/(eventos|reportes)$/, mod: pronto }
 ];
 
 const MENU = [

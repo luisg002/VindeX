@@ -1,5 +1,5 @@
 // Reglas de negocio puras (sin pantalla). Ver docs/Analisis-Requerimientos.md, sección 5.
-import { diasEntre, diasDelMes, partes, clave, MESES_CORTOS } from './util.js';
+import { diasEntre, diasDelMes, partes, clave, sumarDias, MESES_CORTOS } from './util.js';
 
 export const PRIORIDADES = ['baja', 'media', 'alta'];
 export const DIAS_POR_VENCER = 2; // RN-14
@@ -117,4 +117,92 @@ export function cumpleValido(dia, mes) {
   if (!dia || !mes) return false;
   const max = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][Number(mes) - 1];
   return Number(dia) >= 1 && Number(dia) <= max;
+}
+
+// ---------------------------------------------------------------- Hábitos (RF-04)
+
+export const NOMBRES_DIA = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+export const LETRAS_DIA = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
+
+/** Plantillas de hábitos (propuesta). Los días van de 0 (domingo) a 6 (sábado). */
+export const PLANTILLAS = [
+  { id: 'leer', nombre: 'Leer un libro', dias: [0, 1, 2, 3, 4, 5, 6], minutos: 20, hora: '20:00' },
+  { id: 'ejercicio', nombre: 'Hacer ejercicio', dias: [1, 3, 5], minutos: 45, hora: '07:00' },
+  { id: 'meditar', nombre: 'Meditar', dias: [0, 1, 2, 3, 4, 5, 6], minutos: 10, hora: '08:00' },
+  { id: 'estudiar', nombre: 'Estudiar', dias: [1, 2, 3, 4, 5], minutos: 60, hora: '17:00' }
+];
+
+const diaSemana = (k) => {
+  const { a, m, d } = partes(k);
+  return new Date(a, m - 1, d).getDay();
+};
+
+/** ¿Le toca al hábito en esa fecha? Respeta los días elegidos, el inicio y el fin. */
+export function tocaEn(h, fecha) {
+  if (h.inicio && fecha < h.inicio) return false;
+  if (h.fin && fecha > h.fin) return false;
+  return h.dias.includes(diaSemana(fecha));
+}
+
+export const cumplidoEn = (h, fecha) => h.cumplidos.includes(fecha);
+
+/**
+ * Racha (RN-03): días programados consecutivos cumplidos.
+ * Los días que no tocan no la rompen. Hoy sin cumplir todavía no la rompe.
+ */
+export function racha(h, hoy) {
+  let n = 0;
+  let k = hoy;
+  for (let i = 0; i < 800; i++) {
+    if (h.inicio && k < h.inicio) break;
+    if (tocaEn(h, k)) {
+      if (cumplidoEn(h, k)) n++;
+      else if (k !== hoy) break;
+    }
+    k = sumarDias(k, -1);
+  }
+  return n;
+}
+
+/** Racha en peligro (RN-12): hay racha, hoy toca y todavía no se marca. */
+export function rachaEnPeligro(h, hoy) {
+  return tocaEn(h, hoy) && !cumplidoEn(h, hoy) && racha(h, hoy) > 0;
+}
+
+export function habitosDeHoy(habitos, hoy) {
+  return habitos.filter((h) => tocaEn(h, hoy));
+}
+
+export function avanceHoy(habitos, hoy) {
+  const lista = habitosDeHoy(habitos, hoy);
+  return { hechos: lista.filter((h) => cumplidoEn(h, hoy)).length, total: lista.length };
+}
+
+export function textoRacha(h, hoy) {
+  const n = racha(h, hoy);
+  if (n === 0) return 'Sin racha. ¡Empieza hoy!';
+  return `Racha de ${n} ${n === 1 ? 'día' : 'días'}`;
+}
+
+/** Texto de los días elegidos: "Todos los días", "De lunes a viernes" o la lista. */
+export function textoDias(dias) {
+  const d = [...dias].sort((a, b) => a - b);
+  if (d.length === 7) return 'Todos los días';
+  if (d.join() === '1,2,3,4,5') return 'De lunes a viernes';
+  if (d.join() === '0,6') return 'Fines de semana';
+  const n = d.map((x) => NOMBRES_DIA[x]);
+  return n.length === 1 ? `Los ${n[0]}` : `${n.slice(0, -1).join(', ')} y ${n[n.length - 1]}`;
+}
+
+export function validarHabito(d) {
+  const e = {};
+  const nombre = (d.nombre || '').trim();
+  if (!nombre) e.nombre = 'Escribe el nombre del hábito.';
+  else if (nombre.length > 100) e.nombre = 'Máximo 100 caracteres.'; // RN-04
+  if (!d.dias || d.dias.length === 0) e.dias = 'Elige al menos un día.';
+  const min = Number(d.minutos);
+  if (d.minutos !== '' && d.minutos != null && (!Number.isInteger(min) || min < 1 || min > 600)) e.minutos = 'Entre 1 y 600 minutos.';
+  if (!d.inicio) e.inicio = 'Elige la fecha de inicio.';
+  if (d.inicio && d.fin && d.fin < d.inicio) e.fin = 'El fin no puede ser anterior al inicio.'; // RN-13
+  return e;
 }

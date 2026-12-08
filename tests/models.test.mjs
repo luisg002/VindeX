@@ -74,3 +74,64 @@ test('utilidades de fechas y texto', () => {
   assert.equal(clave(new Date(2026, 11, 8)), '2026-12-08');
   assert.equal(esc('<b>"hola" & \'x\'</b>'), '&lt;b&gt;&quot;hola&quot; &amp; &#39;x&#39;&lt;/b&gt;');
 });
+
+// ------------------------------------------------------------ Hábitos
+import { tocaEn, racha, rachaEnPeligro, avanceHoy, textoRacha, textoDias, validarHabito, PLANTILLAS } from '../js/models.js';
+const h = (o) => ({ id: 'h', nombre: 'x', dias: [0, 1, 2, 3, 4, 5, 6], hora: '20:00', minutos: 20, inicio: '2026-11-01', fin: '', aviso: true, notas: '', cumplidos: [], ...o });
+// 8 dic 2026 es martes. 7 = lunes, 6 = domingo, 5 = sábado, 4 = viernes, 3 = jueves.
+
+test('RN-03: la racha cuenta días programados consecutivos cumplidos', () => {
+  assert.equal(racha(h({ cumplidos: ['2026-12-07', '2026-12-06', '2026-12-05'] }), HOY), 3);
+  assert.equal(racha(h({ cumplidos: ['2026-12-08', '2026-12-07', '2026-12-06'] }), HOY), 3);
+  assert.equal(racha(h({ cumplidos: ['2026-12-07', '2026-12-05'] }), HOY), 1, 'un día programado sin cumplir la corta');
+  assert.equal(racha(h({}), HOY), 0);
+});
+
+test('hoy sin cumplir todavía no rompe la racha, pero un día pasado sí', () => {
+  assert.equal(racha(h({ cumplidos: ['2026-12-07'] }), HOY), 1);
+  assert.equal(racha(h({ cumplidos: ['2026-12-06'] }), HOY), 0);
+});
+
+test('los días en que no toca no rompen la racha (lunes, miércoles y viernes)', () => {
+  const ejercicio = h({ dias: [1, 3, 5], cumplidos: ['2026-12-07', '2026-12-04', '2026-12-02'] });
+  assert.equal(racha(ejercicio, HOY), 3); // lun 7, vie 4, mié 2
+  assert.equal(racha(h({ dias: [1, 3, 5], cumplidos: ['2026-12-07', '2026-12-02'] }), HOY), 1); // falta el viernes 4
+});
+
+test('la racha no cuenta antes del inicio y respeta el fin', () => {
+  assert.equal(racha(h({ inicio: '2026-12-06', cumplidos: ['2026-12-07', '2026-12-06', '2026-12-05'] }), HOY), 2);
+  assert.equal(tocaEn(h({ fin: '2026-12-07' }), HOY), false);
+  assert.equal(tocaEn(h({ inicio: '2026-12-09' }), HOY), false);
+  assert.equal(tocaEn(h({ dias: [1] }), HOY), false); // hoy es martes
+  assert.equal(tocaEn(h({ dias: [2] }), HOY), true);
+});
+
+test('RN-12: racha en peligro', () => {
+  assert.equal(rachaEnPeligro(h({ cumplidos: ['2026-12-07'] }), HOY), true);
+  assert.equal(rachaEnPeligro(h({ cumplidos: ['2026-12-07', '2026-12-08'] }), HOY), false);
+  assert.equal(rachaEnPeligro(h({}), HOY), false);
+  assert.equal(rachaEnPeligro(h({ dias: [1], cumplidos: ['2026-12-07'] }), HOY), false, 'hoy no toca');
+});
+
+test('avance del día y textos', () => {
+  const lista = [h({ id: '1', cumplidos: ['2026-12-08'] }), h({ id: '2' }), h({ id: '3', dias: [1] })];
+  assert.deepEqual(avanceHoy(lista, HOY), { hechos: 1, total: 2 });
+  assert.equal(textoRacha(h({ cumplidos: ['2026-12-07', '2026-12-06'] }), HOY), 'Racha de 2 días');
+  assert.equal(textoRacha(h({ cumplidos: ['2026-12-07'] }), HOY), 'Racha de 1 día');
+  assert.equal(textoRacha(h({}), HOY), 'Sin racha. ¡Empieza hoy!');
+  assert.equal(textoDias([0, 1, 2, 3, 4, 5, 6]), 'Todos los días');
+  assert.equal(textoDias([1, 2, 3, 4, 5]), 'De lunes a viernes');
+  assert.equal(textoDias([1, 3, 5]), 'lunes, miércoles y viernes');
+  assert.equal(textoDias([2]), 'Los martes');
+});
+
+test('validación de hábitos y plantillas', () => {
+  assert.ok(validarHabito(h({ nombre: ' ' })).nombre);
+  assert.ok(validarHabito(h({ dias: [] })).dias);
+  assert.ok(validarHabito(h({ minutos: '0' })).minutos);
+  assert.ok(validarHabito(h({ fin: '2026-10-01' })).fin);
+  assert.deepEqual(validarHabito(h({ minutos: '20' })), {});
+  assert.equal(PLANTILLAS.length, 4);
+  assert.deepEqual(PLANTILLAS.find((p) => p.id === 'ejercicio').dias, [1, 3, 5]);
+  assert.deepEqual(PLANTILLAS.find((p) => p.id === 'estudiar').dias, [1, 2, 3, 4, 5]);
+});

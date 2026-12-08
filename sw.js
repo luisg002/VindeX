@@ -1,11 +1,11 @@
 /* VindeX · service worker: guarda la app para usarla sin conexión */
-const VERSION = 'vindex-v1';
+const VERSION = 'vindex-v2';
 const ARCHIVOS = [
   './', './index.html', './manifest.json',
   './css/vindex.css', './css/app.css',
   './js/app.js', './js/store.js', './js/models.js', './js/util.js',
   './js/ui/comun.js', './js/ui/bienvenida.js', './js/ui/inicio.js', './js/ui/tareas.js',
-  './js/ui/tarea-form.js', './js/ui/ajustes.js', './js/ui/info.js', './js/ui/pronto.js',
+  './js/ui/tarea-form.js', './js/ui/habitos.js', './js/ui/habito-form.js', './js/ui/ajustes.js', './js/ui/info.js', './js/ui/pronto.js',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'
 ];
 
