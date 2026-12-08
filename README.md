@@ -4,14 +4,14 @@ Organizador personal multiplataforma (PWA) que reúne **tareas pendientes**, **e
 
 ## Estado del proyecto
 
-Versión **1.0** de la documentación · fase actual: **implementación** (diciembre de 2026).
+Versión **1.0** de la documentación · fase actual: **implementación** (diciembre de 2026). La app ya corre: Bienvenida, Tareas con calendario, Ajustes, Info y uso sin conexión. Faltan Eventos, Hábitos y Reportes.
 
 | Fase | Estado |
 | --- | --- |
 | Inicio (Project Charter) | Hecho |
 | Análisis de requerimientos | Hecho |
 | Diseño | Hecho |
-| Implementación | Siguiente |
+| Implementación | En curso (etapa 1 de 3: base, Bienvenida, Tareas, Ajustes) |
 | Pruebas | Pendiente |
 | Entrega y publicación | Pendiente |
 
@@ -29,6 +29,15 @@ Versión **1.0** de la documentación · fase actual: **implementación** (dicie
 ## Tecnologías
 
 HTML, CSS y JavaScript, con los datos guardados en el navegador (`localStorage`). Se convierte en PWA con un manifest y un service worker, y se publica en GitHub Pages.
+
+## Cómo probarla
+
+```
+python3 -m http.server 8080      # y abrir http://localhost:8080
+node --test tests/models.test.mjs   # pruebas de las reglas de negocio
+```
+
+Necesita servirse por http (no funciona abriendo el archivo directamente). Se publica en GitHub Pages.
 
 ## Documentación
 

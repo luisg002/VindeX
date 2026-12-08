@@ -4,16 +4,14 @@ Registro cronológico de lo que se ha hecho en el proyecto, para redactar el rep
 
 ## Dónde te quedaste
 
-Última actualización: 8 de diciembre de 2026, 06:30 · **Versión 1.0**.
+Última actualización: 8 de diciembre de 2026, 06:50 · documentación **v1.0** · implementación **etapa 1**.
 
-- **Fase actual:** diseño terminado. Sigue la implementación.
-- **Ya está hecho (v1.0):** Project Charter, análisis de requerimientos (RF-01 a RF-10, RNF-01 a RNF-06 y reglas RN-01 a RN-14), términos de uso y aviso de privacidad, `docs/Diseno.md` (pantallas, sistema visual, componentes, estructura técnica y datos), hoja de estilos `docs/diseno/vindex.css`, repositorio en GitHub y bitácora.
-- **Diseño:** 18 pantallas, la del extra de cierre y una hoja de componentes, hechas a partir de los 11 bocetos de Excalidraw del autor. Viven en un lienzo de diseño en Claude; en el repositorio queda el mapa de pantallas y la hoja de estilos.
-- **Decisiones tomadas:** app PWA con HTML, CSS y JavaScript; datos en el navegador; eventos con varios avisos; hábitos por días de la semana con plantillas; cuatro reportes mensuales; Bienvenida en lugar de inicio de sesión; "Borrar mis datos" con confirmación; foto de perfil fuera de la v1.0; GitHub como versión oficial.
-- **Extra de cierre:** se agrega al final y se presenta el día de la entrega (RF-10, prioridad más baja).
-- **Pendiente de ti:** confirmar con el profesor que el alcance ampliado es adecuado, revisar los valores marcados como propuesta, y revisar los términos de la herramienta de imágenes antes de subir ilustraciones al repositorio.
+- **Fase actual:** implementación (empezó el 8 de diciembre, antes de lo planeado).
+- **Ya funciona:** estructura del proyecto, almacenamiento en `localStorage`, rutas, menú lateral, Bienvenida (con términos y cumpleaños opcional), Tareas completas (crear, editar, completar, eliminar, calendario con marcas, filtro por día, resumen en pastel y notas rápidas), Inicio básico, Ajustes (perfil, avisos, adornos, instalar y "Borrar mis datos" con confirmación), Info y términos, y uso sin conexión (service worker). Pruebas: 9 pruebas de reglas de negocio con Node y un recorrido completo de la interfaz en un navegador, todo en verde.
+- **Falta:** Eventos con avisos (RF-02 y RF-03), Hábitos (RF-04), Inicio completo (RF-05), Reportes (RF-06), notificaciones, tipografía propia para uso sin conexión, probar en un celular real y publicar en GitHub Pages.
+- **Orden sugerido:** Hábitos (rachas) → Eventos y avisos → Inicio completo → Reportes → pruebas en celular → publicación.
+- **Pendiente de ti:** confirmar el alcance con el profesor, revisar los valores marcados como propuesta, activar GitHub Pages (Settings > Pages) y crear la etiqueta `v1.0`.
 - **Fecha de presentación:** 26 de diciembre de 2026.
-- **Siguiente paso:** implementación (11 al 19 de diciembre). Orden sugerido: estructura y almacenamiento, Bienvenida, tareas, hábitos, eventos con avisos, Inicio, reportes, Ajustes, PWA y pruebas.
 
 ## Registro de cambios
 
@@ -54,6 +52,7 @@ Registro cronológico de lo que se ha hecho en el proyecto, para redactar el rep
 | 8 dic 2026 | 06:07 a 06:12 | Diseño | Se arma la hoja de estilos compartida `vindex.css` (colores en variables, botones, campos, chips, días, interruptores, tarjetas, insignias, calendario, diálogo, aviso y menú). Se rediseñan Tareas y se suman estados de color para vencido (frambuesa) y por vencer (ámbar). | Lienzo de diseño en Claude |
 | 8 dic 2026 | 06:12 a 06:20 | Diseño | Lienzo completo con 18 pantallas más la del extra de cierre y una hoja de componentes: Bienvenida, Inicio, Menú, Tareas, Nueva tarea, Eventos, Nuevo evento, Hábitos, Escoger o crear hábito, Nuevo hábito, Reportes (índice, general, tareas, eventos, hábitos), Info, Ajustes y Borrar mis datos. Se reemplazan las imágenes de banco de imágenes por ilustraciones propias. Mejoras: botones de regreso, etiquetas de accesibilidad, mensajes de ánimo en el reporte de hábitos según el porcentaje y diálogo de confirmación para borrar los datos. | Lienzo de diseño en Claude |
 | 8 dic 2026 | 06:22 a 06:30 | Diseño | Se pide actualizar los documentos y subirlos como versión 1.0, dejando el extra de cierre como sorpresa. Se actualizan el análisis (v1.0, RF-07 a RF-10, RN-12 a RN-14, RNF-05 y RNF-06), el charter, los términos y la privacidad, y se reescribe `docs/Diseno.md`. Se agrega `docs/diseno/vindex.css`. Se corrige el conteo de pantallas (18 más la del extra, no 21). Se sube como versión 1.0. La etiqueta y el release `v1.0` los crea el autor desde GitHub, porque esta sesión no tiene permiso. | Commit de la versión 1.0 en `main` |
+| 8 dic 2026 | 06:32 a 06:50 | Implementación | Se inicia la implementación. Se crean `index.html`, estilos, `store.js`, `models.js`, rutas, menú, Bienvenida, Tareas con calendario, Ajustes, Info, manifest, íconos y service worker. Se escriben 9 pruebas de reglas de negocio y se prueba la interfaz completa en un navegador (validaciones, persistencia, escape de texto, borrado de datos y uso sin conexión). Hallazgo: el botón de instalar quedaba visible aunque tenía el atributo hidden; se corrigió. | Commits de la etapa 1 |
 
 ## Cómo usar esta bitácora en el reporte final
 
@@ -65,5 +64,5 @@ Registro cronológico de lo que se ha hecho en el proyecto, para redactar el rep
 | Privacidad y términos de uso | `docs/Terminos-y-Privacidad.md` |
 | Diseño | `docs/Diseno.md` y `docs/diseno/vindex.css` |
 | Implementación | Código fuente y el historial de commits en GitHub |
-| Pruebas | Plan y resultados de pruebas (pendiente) |
+| Pruebas | `tests/` y los resultados anotados en esta bitácora (plan formal pendiente) |
 | Proceso seguido y decisiones | Esta bitácora |

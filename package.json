@@ -1,0 +1,11 @@
+{
+  "name": "vindex",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Organizador personal: tareas, eventos y hábitos (PWA).",
+  "scripts": {
+    "test": "node --test tests/models.test.mjs",
+    "servir": "python3 -m http.server 8080"
+  }
+}

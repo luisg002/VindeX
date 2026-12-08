@@ -1,0 +1,42 @@
+/* VindeX · ajustes de la aplicación sobre vindex.css (plantillas de diseño) */
+html{background:var(--lila-100)}
+body{margin:0;min-height:100dvh;background:linear-gradient(180deg,var(--lila-100),var(--rosa-100));color:var(--ink)}
+.screen{width:100%;max-width:480px;height:auto;min-height:100dvh;margin:0 auto;overflow:hidden;padding-bottom:28px}
+.screen>*{flex-shrink:0}
+button{font-family:'Nunito',system-ui,sans-serif;color:inherit}
+button:focus-visible,a:focus-visible,.input:focus-visible,select:focus-visible{outline:3px solid var(--rosa-400);outline-offset:2px}
+a{color:var(--ink);font-weight:800}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.petal{pointer-events:none}
+
+/* superposiciones fijas a la ventana */
+.overlay{position:fixed;inset:0;z-index:20}
+.dialog{position:fixed;z-index:21;left:50%;right:auto;width:min(calc(100% - 44px),420px);transform:translate(-50%,-50%)}
+.drawer{position:fixed;z-index:21;max-width:86vw}
+.toast-zona{position:fixed;left:0;right:0;bottom:22px;z-index:30;display:flex;justify-content:center;padding:0 20px;pointer-events:none}
+
+/* campos reales */
+input.input,select.input{font-family:'Nunito',system-ui,sans-serif}
+select.input{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 20px,calc(100% - 14px) 20px;background-size:6px 6px;background-repeat:no-repeat;padding-right:34px}
+textarea.textarea{font-family:'Nunito',system-ui,sans-serif;resize:vertical;min-height:96px;display:block}
+.btn[disabled]{pointer-events:none}
+
+/* botones que se ven como texto de lista */
+.item-main{flex:1;min-width:0;border:0;background:transparent;padding:0;text-align:left;cursor:pointer;color:var(--ink)}
+.cal button.d{border:0;background:transparent;color:inherit;padding:0;cursor:pointer;font-family:'Nunito',system-ui,sans-serif}
+.cal button.d.today{background:var(--ink);color:#fff}
+.cal button.d.sel{border:2px solid var(--rosa-400)}
+.cal button.d.out{color:#8B72BC}
+.cal button.d.has.late::after{background:var(--late)}
+.pastel{width:124px;height:124px;border-radius:50%;flex-shrink:0}
+.hamb{display:inline-flex}
+.navitem{display:flex;align-items:center;gap:12px}
+.navitem[aria-current="page"]{background:var(--rosa-200);color:var(--ink);font-weight:800}
+.navsep{height:1px;background:rgba(255,255,255,.25);margin:10px 0}
+.vacio{text-align:center;padding:18px 16px}
+.chk-row{display:flex;align-items:flex-start;gap:12px;text-align:left;background:transparent;border:0;padding:0;cursor:pointer;font-size:14px;line-height:1.4}
+.legal p{margin:0 0 10px}
+.legal h2{margin:18px 0 6px}
+.legal ul{margin:0 0 10px;padding-left:20px}
+[hidden]{display:none!important}

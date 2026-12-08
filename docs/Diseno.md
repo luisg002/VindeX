@@ -80,14 +80,17 @@ Más una hoja de componentes con todas las plantillas.
 ## 5. Estructura técnica propuesta
 
 ```
-index.html          Una sola página; cada pantalla es una sección
-css/vindex.css      Hoja de estilos (docs/diseno/vindex.css)
+index.html          Una sola página; el contenido se pinta según la ruta (#/tareas, #/ajustes...)
+css/vindex.css      Plantillas de diseño (copia de docs/diseno/vindex.css)
+css/app.css         Ajustes de la app: tamaño flexible, diálogos fijos, accesibilidad
+js/app.js           Arranque, rutas, menú, diálogos y avisos
 js/store.js         Lectura y escritura en localStorage
-js/models.js        Reglas de negocio: rachas, vencidas, cumplimiento
-js/ui/*.js          Una pantalla por archivo
-js/reminders.js     Avisos y notificaciones
+js/models.js        Reglas de negocio puras (estados de tareas, calendario, validaciones)
+js/util.js          Fechas y texto
+js/ui/*.js          Una pantalla por archivo (más js/ui/comun.js con las piezas repetidas)
 manifest.json       PWA
 sw.js               Service worker (uso sin conexión)
+tests/              Pruebas de las reglas de negocio (node --test)
 ```
 
 **Almacenamiento (`localStorage`):** una clave `vindex` con un objeto JSON.
