@@ -7,7 +7,7 @@ export function vista(ctx) {
     titulo: 'Info',
     html: `${barra('Info', { atras: '/inicio' })}
       <section class="card card-pink" style="padding:16px"><div class="h2" style="margin-bottom:4px">VindeX</div>
-        <p class="body" style="margin:0">Tu organizador personal: tareas, eventos y hábitos. Versión 0.2</p></section>
+        <p class="body" style="margin:0">Tu organizador personal: tareas, eventos y hábitos. Versión 1.1</p></section>
       <section class="card"><div class="label-up" style="margin-bottom:4px">Tus datos</div>
         <p class="body" style="margin:0">Todo se guarda solo en este dispositivo. No hay cuentas ni servidores y no se comparte nada.</p></section>
       <button type="button" class="item" data-ir="/terminos" style="width:100%;text-align:left;cursor:pointer;color:var(--ink);font-family:inherit">
@@ -38,7 +38,7 @@ export function vistaTerminos(ctx) {
         <h2 class="h2">Notificaciones</h2>
         <p>Son opcionales. No están garantizadas con la app completamente cerrada.</p>
         <h2 class="h2">Uso de la app</h2>
-        <p>VindeX es gratuita, de uso personal y se ofrece tal como está. Es un proyecto escolar y puede tener errores. Se publica en GitHub Pages, que puede registrar datos técnicos de las visitas bajo su propia política.</p>
+        <p>VindeX es gratuita, de uso personal y se ofrece tal como está. Es un proyecto escolar y puede tener errores. Se publica en GitHub Pages y usa Google Fonts para la tipografía; ambos pueden registrar datos técnicos de las visitas bajo su propia política.</p>
         <p class="small muted">Luis Gerardo Bañuelos Hurtado · github.com/luisg002/VindeX</p>
       </article>`
   };
