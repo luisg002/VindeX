@@ -1,18 +1,18 @@
 # Diseño de VindeX
 
-Versión 1.0 · 8 de diciembre de 2026 · Autor: Luis Gerardo Bañuelos Hurtado
+Versión 1.1 · 8 de diciembre de 2026 · Autor: Luis Gerardo Bañuelos Hurtado
 
-Este documento recoge el diseño de la aplicación: pantallas, componentes, datos y estructura de código. Parte de los requerimientos de [Analisis-Requerimientos.md](Analisis-Requerimientos.md) (versión 1.0).
+Este documento recoge el diseño de la aplicación: pantallas, componentes, datos y estructura de código. Parte de los requerimientos de [Analisis-Requerimientos.md](Analisis-Requerimientos.md).
 
 ## 1. Proceso de diseño
 
 1. Bocetos de baja fidelidad (Excalidraw) de 11 pantallas, hechos por el autor.
-2. Diseño final en un lienzo de pantallas, con una hoja de estilos compartida que sirve de plantilla de componentes. Se completaron las pantallas que faltaban (formularios, reportes, Información, Ajustes y confirmación de borrado) y se mejoraron los puntos descritos en la sección 6.
-3. La hoja de estilos quedó en [`docs/diseno/vindex.css`](diseno/vindex.css) para reutilizarla al programar.
+2. Diseño final en un lienzo de pantallas, con una hoja de estilos compartida como plantilla de componentes ([`docs/diseno/vindex.css`](diseno/vindex.css)).
+3. Pantallas complementarias (formularios, reportes, Información, Ajustes y confirmación de borrado) y mejoras descritas en la sección 6.
 
 ## 2. Pantallas
 
-Tamaño base: 390 × 844 px (celular). El diseño para pantallas grandes se resuelve en la implementación con la misma hoja de estilos.
+Tamaño base: 390 × 844 px (celular). En pantallas grandes el contenido se centra en una columna de hasta 480 px.
 
 | Grupo | Pantalla | Qué muestra | Requerimientos |
 | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ Tamaño base: 390 × 844 px (celular). El diseño para pantallas grandes se resu
 | Configuración | Ajustes | Perfil, avisos, adornos, instalar y borrar datos. | RF-08 |
 | Configuración | Borrar mis datos | Diálogo de confirmación. | RF-08 |
 
-Más una hoja de componentes con todas las plantillas.
+La mascota animada (RF-10) aparece en Bienvenida, Inicio, Tareas, Eventos, Hábitos y en los reportes general y de hábitos.
 
 ### Navegación
 
@@ -62,7 +62,7 @@ Más una hoja de componentes con todas las plantillas.
 
 - Ningún estado se comunica solo con color: siempre hay una insignia o un texto.
 - Los botones solo con ícono tienen etiqueta accesible (`aria-label`).
-- Los botones principales miden al menos 44 px; los selectores pequeños (días, chips, casillas) se ampliarán con área táctil al programar.
+- Los botones principales miden al menos 44 px.
 - Los interruptores usan `role="switch"` y el diálogo de borrado `role="alertdialog"`.
 
 ## 4. Componentes
@@ -76,8 +76,9 @@ Más una hoja de componentes con todas las plantillas.
 | Contenedores | `.screen`, `.topbar`, `.card`, `.card-pink`, `.card-soft`, `.item` |
 | Calendario | `.cal` con `.w`, `.d`, `.today`, `.sel`, `.has`, `.late`, `.out` |
 | Superposiciones | `.overlay`, `.dialog`, `.toast`, `.drawer`, `.navitem` |
+| Extra de cierre | `.kitsune-card`, `.kitsune-mini`, `.burbuja`, `.zzz`, `#petalos` |
 
-## 5. Estructura técnica propuesta
+## 5. Estructura técnica
 
 ```
 index.html          Una sola página; el contenido se pinta según la ruta (#/tareas, #/ajustes...)
@@ -87,10 +88,14 @@ js/app.js           Arranque, rutas, menú, diálogos y avisos
 js/store.js         Lectura y escritura en localStorage
 js/models.js        Reglas de negocio puras (estados de tareas, calendario, validaciones)
 js/util.js          Fechas y texto
-js/ui/*.js          Una pantalla por archivo (más js/ui/comun.js con las piezas repetidas)
+js/avisos.js        Revisión periódica de avisos y notificaciones del navegador
+js/ui/*.js          Una pantalla por archivo (comun.js: piezas repetidas; calendario.js: calendario compartido;
+                    kitsune.js y petalos.js: extra de cierre)
+assets/kitsune/     Cuadros de animación de la mascota (WebP)
+icons/              Íconos de la PWA
 manifest.json       PWA
 sw.js               Service worker (uso sin conexión)
-tests/              Pruebas de las reglas de negocio (node --test)
+tests/              Pruebas de reglas de negocio (Node) y recorrido de la interfaz (Playwright)
 ```
 
 **Almacenamiento (`localStorage`):** una clave `vindex` con un objeto JSON.
@@ -98,15 +103,16 @@ tests/              Pruebas de las reglas de negocio (node --test)
 ```json
 {
   "version": 1,
-  "perfil": { "nombre": "", "cumple": "03-14", "terminos": "2026-12-08", "ajustes": { "avisos": true, "adornos": true } },
+  "perfil": { "nombre": "", "cumple": "03-14", "terminos": "2026-12-08", "kitsune": "", "ajustes": { "avisos": true, "adornos": true, "kitsune": true } },
   "tareas": [ { "id": "", "titulo": "", "inicio": "", "limite": "", "prioridad": "media", "notas": "", "hecha": false } ],
   "eventos": [ { "id": "", "titulo": "", "inicio": "", "fin": "", "lugar": "", "notas": "", "importante": false, "avisos": ["1d", "1h"] } ],
   "habitos": [ { "id": "", "nombre": "", "dias": [1, 2, 3, 4, 5], "hora": "20:00", "minutos": 20, "inicio": "", "fin": "", "aviso": true, "notas": "", "cumplidos": ["2026-12-08"] } ],
-  "notas": ""
+  "notas": "",
+  "avisosDados": []
 }
 ```
 
-Los reportes no se guardan: se calculan con estos datos.
+`avisosDados` registra los avisos ya mostrados para no repetirlos. Los reportes no se guardan: se calculan con estos datos.
 
 ## 6. Decisiones y mejoras sobre los bocetos
 
@@ -119,13 +125,14 @@ Los reportes no se guardan: se calculan con estos datos.
 | Se agregan botones de regreso en los formularios | Los bocetos no tenían forma de volver. |
 | Mensajes de ánimo en el reporte de hábitos | Cumple RN-07. |
 | Plantillas de hábitos | Empezar más rápido (HU-24). |
-| Las fechas y horas se muestran como campos de texto en los bocetos | En la implementación se usan los selectores de fecha y hora del navegador. |
+| Las fechas y horas se muestran como campos de texto en los bocetos | Se usan los selectores de fecha y hora del navegador. |
 | La foto de perfil queda fuera de la versión 1.0 | Se usa un ícono; no aporta a los objetivos y exige manejar imágenes. |
 
 Los datos de ejemplo de las pantallas (nombres, fechas y hábitos) son de relleno.
 
 ## 7. Pendiente
 
-- Confirmar con el profesor el alcance ampliado (ver decisiones del análisis).
-- Versión de escritorio de las pantallas principales.
-- Pruebas de usabilidad con 2 o 3 personas antes de la implementación.
+- Ampliar el área táctil de los selectores pequeños (días, chips y casillas).
+- Revisión de las pantallas en escritorio.
+- Pruebas de usabilidad con 2 o 3 personas.
+- Tipografía Nunito incluida en el proyecto, para uso sin conexión desde la primera visita.

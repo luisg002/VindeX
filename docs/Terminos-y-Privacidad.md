@@ -1,6 +1,6 @@
 # Términos de uso y aviso de privacidad - VindeX
 
-Versión 1.0 · 8 de diciembre de 2026
+Versión 1.1 · 8 de diciembre de 2026
 
 VindeX es un proyecto académico de la Universidad Multitécnica Profesional de Manzanillo, hecho por Luis Gerardo Bañuelos Hurtado. Este documento no es asesoría legal. Es una explicación sencilla de qué hace la app con tu información.
 
@@ -17,9 +17,9 @@ VindeX es un proyecto académico de la Universidad Multitécnica Profesional de 
 | --- | --- | --- |
 | Tu nombre (o como quieras que te llamemos) | Para que la app te hable por tu nombre, por ejemplo "Hola, Luis". | Sí |
 | Tu cumpleaños (día y mes; el año no hace falta) | Para felicitarte ese día. | No |
-| Un nombre opcional para el detalle extra de la app | Para personalizar ese detalle. | No |
+| Un nombre opcional para la mascota de la app | Para llamarla como prefieras. | No |
 | Tus tareas, eventos (con su lugar, si lo escribes), hábitos, notas rápidas y los días en que cumpliste cada hábito | Para que la app funcione: listas, calendario, avisos, rachas y reportes mensuales. | Lo que tú decidas crear |
-| Tus ajustes (por ejemplo, si quieres avisos o los adornos de fondo) | Para recordar tus preferencias. | No |
+| Tus ajustes (avisos, pétalos de fondo y mascota) | Para recordar tus preferencias. | No |
 
 Lo que escribas en los títulos, notas y descripciones lo decides tú. Te recomendamos no guardar ahí contraseñas, números de tarjeta ni información delicada.
 
@@ -43,9 +43,12 @@ La app puede pedirte permiso para mostrar avisos de tus eventos. Es opcional. Si
 
 Los avisos no están garantizados cuando la app está completamente cerrada, porque depende de cómo funcione tu dispositivo.
 
-## 6. Dónde se publica la app
+## 6. Servicios externos
 
-VindeX se publica en GitHub Pages. Como en cualquier sitio web, GitHub, que es quien lo aloja, puede registrar datos técnicos de las visitas, como la dirección IP. Eso lo maneja GitHub bajo su propia política de privacidad; VindeX no recibe esa información.
+- **GitHub Pages** aloja la app. Como en cualquier sitio web, GitHub puede registrar datos técnicos de las visitas, como la dirección IP, bajo su propia política de privacidad.
+- **Google Fonts** entrega la tipografía Nunito la primera vez que se abre la app, por lo que Google puede recibir también datos técnicos de esa visita.
+
+VindeX no recibe esa información ni envía tus datos a ninguno de los dos.
 
 ## 7. Uso de la app
 
@@ -65,12 +68,6 @@ Luis Gerardo Bañuelos Hurtado · [github.com/luisg002/VindeX](https://github.co
 
 ## Texto corto para la pantalla de Bienvenida
 
-> Tus datos se quedan en tu dispositivo. VindeX no pide correo ni contraseña, y no envía nada a ningún servidor. Usamos tu nombre para hablarte, tu cumpleaños (si lo agregas) para felicitarte y, si lo agregas, el nombre opcional del detalle extra de la app. Puedes borrarlo todo cuando quieras desde Ajustes ("Borrar mis datos").
+> Tus datos se quedan en tu dispositivo. VindeX no pide correo ni contraseña y no envía nada a ningún servidor. Usamos tu nombre para hablarte y tu cumpleaños (si lo agregas) para felicitarte. Puedes borrarlo todo desde Ajustes ("Borrar mis datos").
 >
 > [ ] Acepto los términos de uso y el aviso de privacidad. *(el texto "términos de uso" abre este documento completo)*
-
-## Notas para la implementación
-
-- La pantalla de Bienvenida lleva: nombre, cumpleaños (opcional), un campo opcional extra, casilla de aceptación y botón Empezar. El botón se activa solo si la casilla está marcada y hay nombre.
-- Ajustes incluye "Borrar mis datos" con un diálogo de confirmación que avisa que no se puede deshacer. Sin ella, la promesa de la sección 3 no se cumple.
-- El cumpleaños se guarda como día y mes. La felicitación aparece en Inicio ese día, con tono natural, sin un aviso llamativo.

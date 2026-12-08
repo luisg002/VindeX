@@ -1,6 +1,6 @@
 # Análisis de requerimientos - VindeX
 
-Versión 1.0 · 8 de diciembre de 2026
+Versión 1.1 · 8 de diciembre de 2026
 
 Este documento desarrolla los requerimientos resumidos en el [Project Charter](Project-Charter.md). Los identificadores RF y RNF son los mismos del charter. Los valores marcados como **propuesta** son decisiones iniciales que se pueden cambiar.
 
@@ -8,7 +8,7 @@ Este documento desarrolla los requerimientos resumidos en el [Project Charter](P
 
 VindeX es una aplicación personal e instalable (PWA) para gestionar tareas, eventos con avisos y hábitos con rachas, con reportes mensuales. Funciona en celular y computadora, sin cuentas de usuario ni servidor: los datos se guardan en el propio dispositivo.
 
-Este análisis describe qué debe hacer la aplicación y bajo qué condiciones. El cómo (pantallas, estructura de código) se resuelve en la fase de diseño, documentada en [Diseno.md](Diseno.md). La versión 1.0 incorpora lo que el diseño de pantallas agregó o precisó.
+Este análisis describe qué debe hacer la aplicación y bajo qué condiciones. El cómo (pantallas, estructura de código) se resuelve en la fase de diseño, documentada en [Diseno.md](Diseno.md). Esta versión incorpora lo que el diseño de pantallas agregó o precisó y refleja lo implementado.
 
 ## 2. Usuarios y contexto de uso
 
@@ -221,7 +221,7 @@ Criterio de aceptación:
 | RN-06 | El cumplimiento mensual es el total de días cumplidos de todos los hábitos entre el total de días posibles. Los días posibles de cada hábito son los días programados desde su fecha de inicio y, en el mes actual, hasta hoy. |
 | RN-07 | El mensaje del reporte depende del cumplimiento mensual: 80% o más, felicitación; de 50% a 79%, ánimo; menos de 50%, apoyo (**propuesta**). |
 | RN-08 | Avisos predeterminados de un evento: 1 día y 1 hora antes. Evento importante: 3 días, 1 día y 1 hora antes (**propuesta**). |
-| RN-09 | La app solo guarda los datos del perfil (nombre, cumpleaños opcional, un nombre opcional para el extra de cierre y los ajustes) y los que el usuario crea. No pide correo, contraseña, teléfono, ni datos de pago, y no usa la ubicación del dispositivo, y no envía datos fuera del dispositivo. |
+| RN-09 | La app solo guarda los datos del perfil (nombre, cumpleaños opcional, un nombre opcional para la mascota y los ajustes) y los que el usuario crea. No pide correo, contraseña, teléfono, ni datos de pago, y no usa la ubicación del dispositivo, y no envía datos fuera del dispositivo. |
 | RN-10 | Los datos se conservan hasta que el usuario los elimine. Debe existir una opción para borrar todos los datos. |
 | RN-11 | El usuario debe aceptar los [términos de uso y el aviso de privacidad](Terminos-y-Privacidad.md) antes de comenzar a usar la app. |
 | RN-12 | Una racha está en peligro si es mayor que 0, el hábito toca hoy y todavía no se marcó (**propuesta**). |
@@ -236,16 +236,16 @@ Criterio de aceptación:
 | RNF-02 | La app se puede instalar y usar sin conexión. | Instalarla y abrirla con el internet apagado. |
 | RNF-03 | La interfaz es sencilla y se adapta a pantallas de celular y de computadora. | Revisión en pantalla pequeña y grande. |
 | RNF-04 | Los datos se conservan en el dispositivo al cerrar la app. | Crear datos, cerrar la app y volver a abrirla. |
-| RNF-05 | Ningún estado se comunica solo con color, los botones tienen nombre accesible y los controles principales miden al menos 44 px (los selectores pequeños, como días y casillas, ganan área táctil en la implementación). | Revisión de la interfaz con la lista de la sección 3 de [Diseno.md](Diseno.md). |
+| RNF-05 | Ningún estado se comunica solo con color, los botones tienen nombre accesible y los controles principales miden al menos 44 px . | Revisión de la interfaz con la lista de la sección 3 de [Diseno.md](Diseno.md). |
 | RNF-06 | Los colores y tamaños salen de variables, para poder cambiar el aspecto en un solo lugar. | Revisar que el CSS use variables de `:root`. |
 
 ## 7. Datos que maneja la aplicación
 
-Modelo preliminar, guardado en el navegador (`localStorage`). El diseño detallado se define en la fase de diseño. El reporte mensual se calcula con estos datos y no se guarda.
+Modelo guardado en el navegador (`localStorage`); la estructura exacta está en [Diseno.md](Diseno.md). El reporte mensual se calcula con estos datos y no se guarda.
 
 | Entidad | Atributos |
 | --- | --- |
-| Perfil | nombre, cumpleaños (día y mes; opcional), nombre opcional del extra de cierre, términos aceptados (sí o no y fecha), ajustes (avisos y adornos activados) |
+| Perfil | nombre, cumpleaños (día y mes; opcional), nombre opcional de la mascota, fecha de aceptación de los términos, ajustes (avisos, adornos y mascota activados) |
 | Tarea | id, título, fecha de inicio, fecha límite, prioridad, notas, completada |
 | Evento | id, título, inicio (fecha y hora), fin (fecha y hora), lugar, notas, importante, avisos (lista de anticipaciones) |
 | Hábito | id, nombre, días de la semana, hora, duración en minutos, fecha de inicio, fecha de fin, aviso, notas, fechas en que se cumplió |
@@ -275,12 +275,11 @@ Una PWA no garantiza notificaciones con la app completamente cerrada en todos lo
 | 6 de diciembre de 2026 | Reporte mensual | Se incluye como RF-06, con la prioridad más baja. |
 | 7 de diciembre de 2026 | Pantalla inicial | No hay inicio de sesión (fuera del alcance del charter). Se usa una pantalla de Bienvenida con nombre, cumpleaños opcional y aceptación de términos. |
 | 7 de diciembre de 2026 | Privacidad | Se redacta [Terminos-y-Privacidad.md](Terminos-y-Privacidad.md) y se agregan RN-09 a RN-11 y la entidad Perfil. La pantalla de Bienvenida se formaliza como RF-07. |
-
 | 8 de diciembre de 2026 | Diseño de pantallas | Se pasan a diseño final los 11 bocetos hechos en Excalidraw y se completan las pantallas que faltaban. El análisis pasa a la versión 1.0. |
 | 8 de diciembre de 2026 | Alcance | Se incorporan: calendario, notas rápidas, fecha de inicio y notas en tareas, fin y lugar en eventos, hábitos por días de la semana con plantillas, tres reportes más (general, tareas y eventos), Ajustes, Información y borrado de datos (RF-01 a RF-09). |
 | 8 de diciembre de 2026 | Hábitos | Dejan de ser solo diarios: se eligen los días de la semana. Cambian RN-03 y RN-06. |
 | 8 de diciembre de 2026 | Se quita | La foto de perfil queda fuera de la versión 1.0 (se usa un ícono de perfil). "Borrar cuenta" se renombra a "Borrar mis datos", porque no hay cuentas. |
 | 8 de diciembre de 2026 | Estados | Se agregan rojo (vencido) y ámbar (por vencer) como colores de estado, siempre con texto. |
-| 8 de diciembre de 2026 | Extra de cierre | Se agrega un detalle visual opcional al final del proyecto (RF-10). |
+| 8 de diciembre de 2026 | Extra de cierre | Se agrega una mascota animada con pétalos de fondo (RF-10), de prioridad baja. |
 
-No hay preguntas abiertas por ahora. Queda por confirmar con el profesor que el alcance ampliado es adecuado para el tiempo disponible.
+Pendiente: confirmar con el profesor que el alcance ampliado es adecuado.

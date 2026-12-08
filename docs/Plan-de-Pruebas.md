@@ -1,10 +1,10 @@
 # Plan y resultados de pruebas - VindeX
 
-Versión 1.0 · 8 de diciembre de 2026
+Versión 1.1 · 8 de diciembre de 2026
 
 ## 1. Objetivo y alcance
 
-Comprobar que cada requerimiento de [Analisis-Requerimientos.md](Analisis-Requerimientos.md) cumple sus criterios de aceptación. Este documento describe cómo se prueba, qué se ha probado y qué falta.
+Comprobar que cada requerimiento de [Analisis-Requerimientos.md](Analisis-Requerimientos.md) cumple sus criterios de aceptación. Este documento describe cómo se prueba, qué se probó y qué falta.
 
 ## 2. Niveles de prueba
 
@@ -34,7 +34,7 @@ El recorrido de interfaz fija la fecha del navegador para que los resultados no 
 | RNF-02 Sin conexión | Abrir la app sin internet después de la primera visita | `RNF-02-1` | Correcto en Chrome de escritorio. **Pendiente en celular** |
 | RNF-03 Adaptable | Sin desbordamiento horizontal en 390 px | `RNF-03-1` | Correcto en celular. **Escritorio: pendiente** |
 | RNF-04 Persistencia | Los datos siguen después de recargar | `RF-01-7` | Correcto |
-| RNF-05 Accesibilidad | Todos los botones tienen nombre accesible | `RNF-05-1` | Correcto. Falta revisar contraste y tamaño táctil de selectores pequeños |
+| RNF-05 Accesibilidad | Todos los botones tienen nombre accesible | `RNF-05-1` | Correcto. Pendiente: contraste y tamaño táctil de selectores pequeños |
 | RNF-06 Variables de estilo | Revisión del CSS | Manual | Correcto |
 
 ## 4. Pruebas manuales pendientes
@@ -51,15 +51,8 @@ El recorrido de interfaz fija la fecha del navegador para que los resultados no 
 | M-08 | Prueba con 2 o 3 personas | Pedirles crear una tarea, un evento y un hábito sin ayuda | Pendiente |
 | M-09 | Auditoría de Lighthouse (PWA y accesibilidad) | DevTools de Chrome | Pendiente |
 
-## 5. Defectos encontrados y corregidos
+## 5. Limitaciones conocidas
 
-| Fecha | Defecto | Corrección |
-| --- | --- | --- |
-| 8 dic 2026 | El botón "Instalar" en Ajustes seguía visible aunque tenía el atributo `hidden`, porque el estilo del botón lo anulaba | Regla `[hidden]{display:none!important}` en `css/app.css` |
-| 8 dic 2026 | La fecha límite de una tarea nueva podía quedar antes del inicio por defecto (hoy) | Es una regla (RN-13): el formulario muestra el error y no guarda |
-
-## 6. Limitaciones conocidas
-
-- La tipografía (Nunito) se descarga de Google Fonts la primera vez; sin conexión y sin haberla descargado, se usa la fuente del sistema. Se pasará a tipografía propia dentro del proyecto.
+- La tipografía (Nunito) se descarga de Google Fonts la primera vez; sin conexión y sin haberla descargado, se usa la fuente del sistema. Está previsto incluir la tipografía en el proyecto.
 - Los avisos solo se revisan mientras la app está abierta. Con la app cerrada dependen del dispositivo.
 - Los datos viven en el navegador: se pierden si el usuario borra los datos del sitio.

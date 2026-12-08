@@ -1,6 +1,6 @@
 # Project Charter - VindeX (Tareas, Eventos y Hábitos)
 
-Versión 1.0 · 8 de diciembre de 2026
+Versión 1.1 · 8 de diciembre de 2026
 
 ## 1. Información general
 
@@ -11,10 +11,10 @@ VindeX es una aplicación multiplataforma, desarrollada de forma individual en 3
 | Nombre del proyecto | VindeX |
 | Tipo de aplicación | PWA (Progressive Web App) instalable en Android, iOS y escritorio |
 | Autor y gerente del proyecto | Luis Gerardo Bañuelos Hurtado |
-| Materia y profesor | Desarrollo de Software · Juan Carlos Rosales|
-| Institución | Universidad Multitecnica Profesional de Manzanillo |
+| Materia y profesor | Desarrollo de Software · Juan Carlos Rosales |
+| Institución | Universidad Multitécnica Profesional de Manzanillo |
 | Fecha de inicio | 5 de diciembre de 2026 |
-| Fecha de presentación | 26 Diciembre 2026 |
+| Fecha de presentación | 26 de diciembre de 2026 |
 | Repositorio | [luisg002/VindeX](https://github.com/luisg002/VindeX) |
 | Modelo de proceso | Ciclo de vida de software (análisis, diseño, implementación, pruebas, entrega) |
 
@@ -33,7 +33,7 @@ El proyecto también cumple un fin académico: aplicar de principio a fin el cic
 **Objetivos específicos:**
 
 1. Documentar los requerimientos funcionales y no funcionales de la aplicación al final de la semana 1.
-2. Diseñar la estructura de datos y las pantallas (celular y escritorio) antes de iniciar la codificación. *Cumplido el 8 de diciembre: ver [Diseno.md](Diseno.md).*
+2. Diseñar la estructura de datos y las pantallas antes de iniciar la codificación (ver [Diseno.md](Diseno.md)).
 3. Implementar los módulos de tareas, eventos con avisos y hábitos con rachas y reportes mensuales, guardando los datos en el dispositivo.
 4. Permitir la instalación de la app en al menos un celular y una computadora, y que funcione sin conexión.
 5. Probar cada módulo con casos de prueba documentados y corregir los errores encontrados.
@@ -51,7 +51,7 @@ El proyecto cubre una aplicación de uso personal, sin cuentas de usuario ni ser
 - Reportes mensuales: general, de tareas, de eventos y de hábitos (con un mensaje según el rendimiento).
 - Pantalla de Bienvenida (nombre, cumpleaños opcional y aceptación de términos), Ajustes, Información y borrado de todos los datos.
 - Pantalla de inicio con el resumen del día.
-- Un extra de cierre opcional, que se presenta el día de la entrega.
+- Un extra de cierre opcional: una mascota animada (kitsune) y pétalos de fondo.
 - Instalación como app (PWA) y funcionamiento sin conexión.
 - Publicación en GitHub Pages y documentación del ciclo de vida.
 
@@ -65,7 +65,7 @@ El proyecto cubre una aplicación de uso personal, sin cuentas de usuario ni ser
 
 ## 5. Requerimientos de alto nivel y entregables
 
-Los requerimientos se detallarán en el documento de análisis de requerimientos; aquí se resumen los principales.
+El detalle está en [Analisis-Requerimientos.md](Analisis-Requerimientos.md); aquí se resumen.
 
 | ID | Tipo | Requerimiento |
 | --- | --- | --- |
@@ -78,11 +78,13 @@ Los requerimientos se detallarán en el documento de análisis de requerimientos
 | RF-07 | Funcional | Pantalla de Bienvenida con nombre, cumpleaños opcional y aceptación de términos. |
 | RF-08 | Funcional | Ajustes del perfil y de los avisos, e instalación de la app y borrado de todos los datos. |
 | RF-09 | Funcional | Pantalla de información con términos, privacidad y créditos. |
-| RF-10 | Funcional | Extra de cierre opcional (prioridad más baja). |
+| RF-10 | Funcional | Extra de cierre opcional: mascota animada y pétalos de fondo (prioridad más baja). |
 | RNF-01 | No funcional | La app funciona en Android, iOS y navegadores de escritorio. |
 | RNF-02 | No funcional | La app se puede instalar y usar sin conexión. |
 | RNF-03 | No funcional | La interfaz es sencilla y se adapta a pantallas de celular y de computadora. |
 | RNF-04 | No funcional | Los datos se conservan en el dispositivo al cerrar la app. |
+| RNF-05 | No funcional | Accesibilidad: ningún estado se comunica solo con color y los controles tienen nombre accesible. |
+| RNF-06 | No funcional | Los colores y tamaños salen de variables de estilo. |
 
 **Entregables**
 
@@ -91,6 +93,7 @@ Los requerimientos se detallarán en el documento de análisis de requerimientos
 | Project Charter (este documento) | Inicio |
 | Documento de análisis de requerimientos | Análisis |
 | Diseño de datos, pantallas y componentes ([Diseno.md](Diseno.md)) | Diseño |
+| Términos de uso y aviso de privacidad ([Terminos-y-Privacidad.md](Terminos-y-Privacidad.md)) | Diseño |
 | Código fuente en GitHub | Implementación |
 | Plan y resultados de pruebas ([Plan-de-Pruebas.md](Plan-de-Pruebas.md)) | Pruebas |
 | App publicada en GitHub Pages, README y presentación | Entrega |
@@ -99,16 +102,16 @@ Los requerimientos se detallarán en el documento de análisis de requerimientos
 
 El proyecto recorre las cinco fases del ciclo de vida del software en 3 semanas y cierra con la presentación, estimada para el 26 de diciembre de 2026.
 
-| Fase | Inicio | Fin |
-| --- | --- | --- |
-| Análisis | 5 de diciembre | 8 de diciembre |
-| Diseño | 8 de diciembre | 11 de diciembre (las pantallas quedaron listas el 8 de diciembre) |
-| Implementación | 11 de diciembre | 19 de diciembre |
-| Pruebas | 19 de diciembre | 22 de diciembre |
-| Entrega y publicación | 22 de diciembre | 25 de diciembre |
-| Presentación (hito) | 26 de diciembre | |
+| Fase | Inicio | Fin | Estado |
+| --- | --- | --- | --- |
+| Análisis | 5 de diciembre | 8 de diciembre | Completo |
+| Diseño | 8 de diciembre | 11 de diciembre | Completo (8 de diciembre) |
+| Implementación | 11 de diciembre | 19 de diciembre | Completa (8 de diciembre) |
+| Pruebas | 19 de diciembre | 22 de diciembre | Automáticas completas; manuales en dispositivos pendientes |
+| Entrega y publicación | 22 de diciembre | 25 de diciembre | App publicada en GitHub Pages |
+| Presentación (hito) | 26 de diciembre | | Pendiente |
 
-Las fechas son estimadas y se ajustan cuando el profesor confirme el día de la presentación. La implementación es la fase más larga, con 8 días.
+Las fechas son estimadas y se ajustan cuando el profesor confirme el día de la presentación.
 
 ## 7. Interesados y roles
 
@@ -116,7 +119,7 @@ Al ser un proyecto individual, la misma persona cubre varios roles durante el de
 
 | Interesado | Rol en el proyecto | Interés principal |
 | --- | --- | --- |
-| Luis Gerardo Bañuelos Hurtado| Gerente de proyecto, analista, diseñador, programador y tester | Terminar la app a tiempo y aprobar la materia |
+| Luis Gerardo Bañuelos Hurtado | Gerente de proyecto, analista, diseñador, programador y tester | Terminar la app a tiempo y aprobar la materia |
 | Juan Carlos Rosales | Patrocinador y evaluador | Que se apliquen correctamente las fases del ciclo de vida |
 | Compañeros de clase | Audiencia de la presentación | Ver una demostración clara y funcional |
 | Usuarios de prueba (amigos o familiares) | Probadores de la app | Que la app sea fácil de usar |
@@ -143,7 +146,7 @@ Al ser un proyecto individual, la misma persona cubre varios roles durante el de
 | Riesgo | Probabilidad | Impacto | Mitigación |
 | --- | --- | --- | --- |
 | Falta de experiencia técnica retrasa el desarrollo | Alta | Alto | Construir primero el módulo de tareas, aprender con ejemplos pequeños y pedir ayuda a tiempo |
-| El alcance crece más de lo previsto (ya creció en el diseño: de 6 a 10 requerimientos funcionales) | Alta | Alto | Priorizar tareas, hábitos, eventos y recordatorios, en ese orden; los reportes de eventos y general, y el extra de cierre, son lo primero que se recorta si falta tiempo (ver RF-06 y RF-10) |
+| El alcance crece más de lo previsto (creció de 6 a 10 requerimientos funcionales durante el diseño) | Alta | Alto | Priorizar tareas, hábitos, eventos y recordatorios, en ese orden; los reportes de eventos y general, y el extra de cierre, son lo primero que se recorta si falta tiempo (ver RF-06 y RF-10) |
 | Los recordatorios no suenan con la app cerrada en algunos dispositivos | Alta | Medio | Mostrar el resumen al abrir la app y usar notificaciones del navegador como mejora |
 | Pérdida de código o de avances | Baja | Alto | Hacer commits pequeños y frecuentes en GitHub |
 | Errores descubiertos tarde en las pruebas | Media | Medio | Probar cada módulo al terminarlo y reservar la semana 3 para correcciones |
