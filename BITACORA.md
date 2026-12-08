@@ -4,13 +4,14 @@ Registro cronológico de lo que se ha hecho en el proyecto, para redactar el rep
 
 ## Dónde te quedaste
 
-Última actualización: 8 de diciembre de 2026, 03:31.
+Última actualización: 8 de diciembre de 2026, 03:50.
 
 - **Fase actual:** diseño (la fase de análisis quedó cerrada).
 - **Ya está hecho:** Project Charter, análisis de requerimientos (versión 0.3, con RF-01 a RF-06, RNF-01 a RNF-04 y reglas de privacidad RN-09 a RN-11), términos de uso y aviso de privacidad (borrador 0.1), repositorio en GitHub y bitácora.
 - **Decisiones tomadas:** app PWA con HTML, CSS y JavaScript; datos en el navegador; eventos con varios avisos y opción de importante; hábitos solo diarios; reporte mensual de hábitos como función de menor prioridad; GitHub como versión oficial de los documentos.
 - **Diseño en curso:** bocetos de cuatro pantallas (Bienvenida, Inicio, Menú y Mascota), ya rediseñados con la paleta del kitsune (morado, lila y rosa). La mascota usa cinco poses de una hoja de dibujos en línea, con cinco estados (contento, tranquilo, celebrando, preocupado y dormido) y pétalos de sakura. La mascota y la pantalla de Bienvenida se registrarían como requerimientos (RF-07 y siguientes) cuando se apruebe el diseño.
-- **Pendiente de licencia:** la hoja de dibujos del zorro parece de un banco de imágenes de pago. No se sube al repositorio hasta confirmar que está comprada o cambiarla por una de licencia libre.
+- **Mascota:** ahora se anima con seis hojas de bocetos generadas con una herramienta de imágenes (cuadros separados en una vista previa). Falta elegir un solo estilo de dibujo y revisar los términos de uso de la herramienta que las generó antes de subirlas al repositorio.
+- **Licencia:** la hoja de zorros anterior parecía de un banco de imágenes de pago y ya no se usa.
 - **Pendiente de ti:** revisar los valores marcados como propuesta (porcentajes de los mensajes del reporte, tiempos de aviso de los eventos), aprobar o ajustar el diseño del zorro y completar el boceto de Inicio.
 - **Fecha de presentación:** 26 de diciembre de 2026.
 - **Siguiente paso:** ajustar el boceto de Inicio, aprobar el diseño del zorro y escribir `docs/Diseno.md` con arquitectura, datos, pantallas y bocetos.
@@ -48,6 +49,8 @@ Registro cronológico de lo que se ha hecho en el proyecto, para redactar el rep
 | 8 dic 2026 | 03:21 a 03:25 | Diseño | Se comparte una hoja con cinco poses de zorro en línea. Se separan las poses, se les da color morado y se arma una vista previa animada con cinco estados y pétalos de sakura. Se advierte que la hoja parece de pago y no se sube al repositorio hasta confirmar la licencia. | Archivo `VindeX-kitsune-demo.html` (fuera del repositorio) |
 | 8 dic 2026 | 03:25 a 03:30 | Diseño | Se comparten los bocetos de Login, Página principal, Menú y Mascota. Se rediseñan con los colores del kitsune. Cambios propuestos: Login pasa a Bienvenida con casilla de términos, "Borrar cuenta" pasa a "Borrar mis datos" y el menú suma Inicio y Ajustes. | Lienzo de diseño en Claude |
 | 8 dic 2026 | 03:31 | Diseño | Se aprueba el rediseño con los colores del kitsune. Decisión: se sigue diseñando con la gama de colores actual y, al final, se aplica la paleta del kitsune (morado, lila y rosa). | Conversación con Claude |
+| 8 dic 2026 | 03:32 | Diseño | Se explica la licencia de uso de imágenes: la hoja de zorros parece de un banco de imágenes de pago. Se proponen alternativas (imágenes libres o generar el propio kitsune). | Conversación con Claude |
+| 8 dic 2026 | 03:45 a 03:50 | Diseño | Se generan seis hojas de bocetos del zorro con una herramienta de imágenes (escena bajo el cerezo, nueve colas, poses sentado, acciones, despertar y salto). Se separan los cuadros (54) y se arma una vista previa animada cuadro por cuadro con siete estados: contento, atento, celebrando, dormido, despertar, bajo el cerezo y colas por racha. Se detecta que las hojas tienen dos estilos de dibujo distintos. | Archivo `VindeX-kitsune-animado.html` (fuera del repositorio) |
 
 ## Cómo usar esta bitácora en el reporte final
 
