@@ -4,12 +4,13 @@ Registro cronológico de lo que se ha hecho en el proyecto, para redactar el rep
 
 ## Dónde te quedaste
 
-Última actualización: 7 de diciembre de 2026, 01:25.
+Última actualización: 8 de diciembre de 2026, 03:30.
 
 - **Fase actual:** diseño (la fase de análisis quedó cerrada).
 - **Ya está hecho:** Project Charter, análisis de requerimientos (versión 0.3, con RF-01 a RF-06, RNF-01 a RNF-04 y reglas de privacidad RN-09 a RN-11), términos de uso y aviso de privacidad (borrador 0.1), repositorio en GitHub y bitácora.
 - **Decisiones tomadas:** app PWA con HTML, CSS y JavaScript; datos en el navegador; eventos con varios avisos y opción de importante; hábitos solo diarios; reporte mensual de hábitos como función de menor prioridad; GitHub como versión oficial de los documentos.
-- **Diseño en curso:** boceto de la pantalla de Inicio (en revisión) y una mascota kitsune, con el nombre que le ponga el usuario y un fondo de pétalos de sakura. La mascota se registraría como RF-07 (funcional, prioridad baja) cuando se apruebe.
+- **Diseño en curso:** bocetos de cuatro pantallas (Bienvenida, Inicio, Menú y Mascota), ya rediseñados con la paleta del kitsune (morado, lila y rosa). La mascota usa cinco poses de una hoja de dibujos en línea, con cinco estados (contento, tranquilo, celebrando, preocupado y dormido) y pétalos de sakura. La mascota y la pantalla de Bienvenida se registrarían como requerimientos (RF-07 y siguientes) cuando se apruebe el diseño.
+- **Pendiente de licencia:** la hoja de dibujos del zorro parece de un banco de imágenes de pago. No se sube al repositorio hasta confirmar que está comprada o cambiarla por una de licencia libre.
 - **Pendiente de ti:** revisar los valores marcados como propuesta (porcentajes de los mensajes del reporte, tiempos de aviso de los eventos), aprobar o ajustar el diseño del zorro y completar el boceto de Inicio.
 - **Fecha de presentación:** 26 de diciembre de 2026.
 - **Siguiente paso:** ajustar el boceto de Inicio, aprobar el diseño del zorro y escribir `docs/Diseno.md` con arquitectura, datos, pantallas y bocetos.
@@ -43,6 +44,9 @@ Registro cronológico de lo que se ha hecho en el proyecto, para redactar el rep
 | 7 dic 2026 | 00:55 | Diseño | Se comparte el boceto de la pantalla de Inicio. Se decide que el usuario le pone nombre a la mascota y que el fondo lleve pétalos de sakura. Se rediseña el zorro con cuello y más detalle (versión 2). | Conversación con Claude |
 | 7 dic 2026 | 01:10 | Diseño | Se rechaza el zorro hecho con figuras: se quiere una sola ilustración animada. Se proponen tres caminos (animación lista en Lottie o Rive, ilustraciones generadas con animación en CSS, o hecha a mano). Se listan las 8 etapas del diseño visual y se avisa que un "Login" queda fuera del alcance del charter. | Conversación con Claude |
 | 7 dic 2026 | 01:25 | Diseño | Se decide hacer términos de uso y aviso de privacidad: la app guarda nombre, cumpleaños opcional, nombre de la mascota y los datos que cree el usuario, todo en el dispositivo. Se redacta `docs/Terminos-y-Privacidad.md`. El análisis pasa a la versión 0.3 con la entidad Perfil y las reglas RN-09 a RN-11. | Este archivo y `docs/Terminos-y-Privacidad.md` |
+| 8 dic 2026 | 03:20 | Diseño | Se pide animar un zorro a partir de fotos en distintas poses. Se aclara que hacen falta poses con el mismo encuadre y una licencia de uso. | Conversación con Claude |
+| 8 dic 2026 | 03:21 a 03:25 | Diseño | Se comparte una hoja con cinco poses de zorro en línea. Se separan las poses, se les da color morado y se arma una vista previa animada con cinco estados y pétalos de sakura. Se advierte que la hoja parece de pago y no se sube al repositorio hasta confirmar la licencia. | Archivo `VindeX-kitsune-demo.html` (fuera del repositorio) |
+| 8 dic 2026 | 03:25 a 03:30 | Diseño | Se comparten los bocetos de Login, Página principal, Menú y Mascota. Se rediseñan con los colores del kitsune. Cambios propuestos: Login pasa a Bienvenida con casilla de términos, "Borrar cuenta" pasa a "Borrar mis datos" y el menú suma Inicio y Ajustes. | Lienzo de diseño en Claude |
 
 ## Cómo usar esta bitácora en el reporte final
 
