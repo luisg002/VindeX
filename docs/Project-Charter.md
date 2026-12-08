@@ -92,7 +92,7 @@ Los requerimientos se detallarán en el documento de análisis de requerimientos
 | Documento de análisis de requerimientos | Análisis |
 | Diseño de datos, pantallas y componentes ([Diseno.md](Diseno.md)) | Diseño |
 | Código fuente en GitHub | Implementación |
-| Plan y resultados de pruebas | Pruebas |
+| Plan y resultados de pruebas ([Plan-de-Pruebas.md](Plan-de-Pruebas.md)) | Pruebas |
 | App publicada en GitHub Pages, README y presentación | Entrega |
 
 ## 6. Cronograma e hitos

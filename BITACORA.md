@@ -4,7 +4,7 @@ Registro cronológico de lo que se ha hecho en el proyecto, para redactar el rep
 
 ## Dónde te quedaste
 
-Última actualización: 8 de diciembre de 2026, 06:44 · documentación **v1.0** · implementación **etapa 4**.
+Última actualización: 8 de diciembre de 2026, 06:46 · documentación **v1.0** · implementación **etapa 4**.
 
 - **Fase actual:** implementación (empezó el 8 de diciembre, antes de lo planeado).
 - **Reportes (etapa 4):** índice con selector de mes (limitado al primer mes con datos y al mes actual) y cuatro reportes: general, tareas (pastel y vencidas), eventos (pasaron y por venir) y hábitos (porcentaje, mensaje por RN-07, barras y mejor racha). Meses sin datos muestran un aviso. 28 pruebas de reglas en verde.
@@ -12,7 +12,8 @@ Registro cronológico de lo que se ha hecho en el proyecto, para redactar el rep
 - **Hábitos (etapa 2):** pantalla Hoy con avance y marcado, rachas por días de la semana (RN-03), racha en peligro (RN-12), cuatro plantillas, formulario completo con validaciones, edición y borrado, e Inicio con las rachas en peligro. 16 pruebas de reglas en verde.
 - **Ya funciona:** estructura del proyecto, almacenamiento en `localStorage`, rutas, menú lateral, Bienvenida (con términos y cumpleaños opcional), Tareas completas (crear, editar, completar, eliminar, calendario con marcas, filtro por día, resumen en pastel y notas rápidas), Inicio básico, Ajustes (perfil, avisos, adornos, instalar y "Borrar mis datos" con confirmación), Info y términos, y uso sin conexión (service worker). Pruebas: 9 pruebas de reglas de negocio con Node y un recorrido completo de la interfaz en un navegador, todo en verde.
 - **Falta:** extra de cierre (RF-10), tipografía propia para uso sin conexión, probar en un celular real y publicar en GitHub Pages.
-- **Orden sugerido:** pruebas en celular → publicación en GitHub Pages → plan de pruebas formal → extra de cierre.
+- **Pruebas:** `docs/Plan-de-Pruebas.md` con trazabilidad; 28 pruebas de reglas y 57 comprobaciones de interfaz, todas correctas. Faltan las manuales en dispositivos reales (M-01 a M-09).
+- **Orden sugerido:** publicación en GitHub Pages → pruebas en celular (M-01 a M-09) → tipografía propia → extra de cierre.
 - **Pendiente de ti:** confirmar el alcance con el profesor, revisar los valores marcados como propuesta, activar GitHub Pages (Settings > Pages) y crear la etiqueta `v1.0`.
 - **Fecha de presentación:** 26 de diciembre de 2026.
 
@@ -59,6 +60,7 @@ Registro cronológico de lo que se ha hecho en el proyecto, para redactar el rep
 | 8 dic 2026 | 06:38 a 06:40 | Implementación | Etapa 2: módulo de hábitos. Reglas de racha por días de la semana, racha en peligro, plantillas, validaciones, pantallas Hoy, Escoger y Nuevo o Editar, y rachas en peligro en Inicio. Se agregan 7 pruebas (16 en total) y un recorrido de la interfaz en navegador. | Commits de la etapa 2 |
 | 8 dic 2026 | 06:40 a 06:42 | Implementación | Etapa 3: eventos y avisos. Calendario compartido con Tareas, formulario con validaciones (RN-05 y RN-13), avisos predeterminados e importantes (RN-08), revisor de avisos cada 30 segundos con registro para no repetirlos, notificaciones del navegador opcionales, eventos próximos en Inicio. 7 pruebas nuevas (23 en total) y recorrido de la interfaz en navegador sin errores. | Commits de la etapa 3 |
 | 8 dic 2026 | 06:42 a 06:44 | Implementación | Etapa 4: reportes. Reglas de cumplimiento mensual (RN-06), mensaje por rango (RN-07), reportes de tareas y eventos por mes, selector de mes y las cinco pantallas. 5 pruebas nuevas (28 en total) y recorrido de la interfaz verificado con datos de ejemplo (cifras comprobadas a mano: 9 de 17 días = 53%). | Commits de la etapa 4 |
+| 8 dic 2026 | 06:46 | Pruebas | Se escribe el plan de pruebas con trazabilidad por requerimiento y un recorrido automático de la interfaz con fecha fija (57 comprobaciones). Resultado: todo correcto. Quedan 9 pruebas manuales en dispositivos reales. | `docs/Plan-de-Pruebas.md`, `tests/ui/recorrido.py` |
 
 ## Cómo usar esta bitácora en el reporte final
 
@@ -70,5 +72,5 @@ Registro cronológico de lo que se ha hecho en el proyecto, para redactar el rep
 | Privacidad y términos de uso | `docs/Terminos-y-Privacidad.md` |
 | Diseño | `docs/Diseno.md` y `docs/diseno/vindex.css` |
 | Implementación | Código fuente y el historial de commits en GitHub |
-| Pruebas | `tests/` y los resultados anotados en esta bitácora (plan formal pendiente) |
+| Pruebas | `docs/Plan-de-Pruebas.md` y `tests/` |
 | Proceso seguido y decisiones | Esta bitácora |

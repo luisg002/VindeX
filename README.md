@@ -34,7 +34,8 @@ HTML, CSS y JavaScript, con los datos guardados en el navegador (`localStorage`)
 
 ```
 python3 -m http.server 8080      # y abrir http://localhost:8080
-node --test tests/models.test.mjs   # pruebas de las reglas de negocio
+npm test                          # 28 pruebas de las reglas de negocio (Node)
+npm run test:ui                   # recorrido de la interfaz (Playwright y Chrome; con el servidor encendido)
 ```
 
 Necesita servirse por http (no funciona abriendo el archivo directamente). Se publica en GitHub Pages.
@@ -44,6 +45,7 @@ Necesita servirse por http (no funciona abriendo el archivo directamente). Se pu
 - [Project Charter](docs/Project-Charter.md)
 - [Análisis de requerimientos](docs/Analisis-Requerimientos.md)
 - [Diseño: pantallas, componentes y datos](docs/Diseno.md) (hoja de estilos en [`docs/diseno/vindex.css`](docs/diseno/vindex.css))
+- [Plan y resultados de pruebas](docs/Plan-de-Pruebas.md)
 - [Términos de uso y aviso de privacidad](docs/Terminos-y-Privacidad.md)
 - [Bitácora del proyecto](BITACORA.md)
 

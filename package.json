@@ -6,6 +6,7 @@
   "description": "Organizador personal: tareas, eventos y hábitos (PWA).",
   "scripts": {
     "test": "node --test tests/models.test.mjs",
-    "servir": "python3 -m http.server 8080"
+    "servir": "python3 -m http.server 8080",
+    "test:ui": "python3 tests/ui/recorrido.py"
   }
 }
