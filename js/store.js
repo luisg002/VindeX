@@ -4,7 +4,7 @@ const CLAVE = 'vindex';
 export function estadoInicial() {
   return {
     version: 1,
-    perfil: { nombre: '', cumple: '', terminos: '', ajustes: { avisos: true, adornos: true } },
+    perfil: { nombre: '', cumple: '', terminos: '', kitsune: '', ajustes: { avisos: true, adornos: true, kitsune: true } },
     tareas: [],
     eventos: [],
     habitos: [],

@@ -207,6 +207,30 @@ async def main():
         chk("RF-08-4", "Confirmar borra todo y vuelve a Bienvenida (RN-10)", await pg.evaluate("localStorage.getItem('vindex')") is None)
         await ctx.close()
 
+        # ---------------------------------------------------------------- Extra de cierre (RF-10)
+        ctx, pg = await nuevo(b)
+        await ir(pg, "/bienvenida"); await pg.wait_for_selector("#form-bienvenida")
+        chk("RF-10-1", "La bienvenida muestra la escena animada", await pg.locator("[data-kitsune-cerezo]").count() == 1)
+        await pg.fill("#b-nombre", "Luis"); await pg.fill("#b-kitsune", "Kiri"); await pg.click("#b-terminos"); await pg.click("#b-empezar")
+        await pg.wait_for_selector("text=Hola, Luis")
+        chk("RF-10-2", "El nombre opcional del kitsune se guarda y aparece en Inicio", json.loads(await pg.evaluate("localStorage.getItem('vindex')"))["perfil"]["kitsune"] == "Kiri" and "Kiri" in await texto(pg, ".kitsune-card"))
+        chk("RF-10-3", "Los pétalos de fondo caen en una capa global", await pg.locator("#petalos .petal").count() == 14)
+        await pg.click("[data-kitsune]")
+        chk("RF-10-4", "Tocar al kitsune lo hace saludar y lanza lluvia de pétalos", "te saluda" in await texto(pg, "[data-kitsune-msg]") and await pg.locator("#petalos .petal").count() == 28)
+        await ctx.close()
+
+        ctx, pg = await nuevo(b, estado(perfil=perfil(kitsune=""), tareas=[{"id": "1", "titulo": "A", "inicio": "", "limite": "2026-12-05", "prioridad": "alta", "notas": "", "hecha": False}],
+            habitos=[H("a", "Leer", [0, 1, 2, 3, 4, 5, 6], ["2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08"])]))
+        await ir(pg, "/inicio"); await pg.wait_for_selector("[data-kitsune]")
+        chk("RF-10-5", "Con una tarea vencida el kitsune está atento y se llama Kitsune por defecto", "Kitsune" in await texto(pg, ".kitsune-card") and "atento" in await texto(pg, "[data-kitsune-msg]"))
+        await ir(pg, "/habitos"); await pg.wait_for_selector("text=Avance de hoy")
+        chk("RF-10-6", "En Hábitos el kitsune tiene 4 colas (racha de 4 días)", "4 colas" in await texto(pg, ".kitsune-card"))
+        await ir(pg, "/ajustes"); await pg.wait_for_selector("#form-ajustes")
+        await pg.click("#a-kitsune"); await pg.click("button:has-text('Guardar')")
+        await ir(pg, "/inicio"); await pg.wait_for_selector("text=Hola, Luis")
+        chk("RF-10-7", "Con el interruptor apagado el kitsune desaparece y la app sigue igual (RF-10)", await pg.locator(".kitsune-card").count() == 0 and await pg.locator("text=Hoy y vencidas").count() == 1)
+        await ctx.close()
+
         # ---------------------------------------------------------------- Menú, sin conexión y accesibilidad
         ctx, pg = await nuevo(b, estado())
         await ir(pg, "/tareas"); await pg.wait_for_selector("text=Nueva tarea")

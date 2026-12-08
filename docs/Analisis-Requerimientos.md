@@ -195,11 +195,18 @@ Criterio de aceptación:
 
 ### RF-10: Extra de cierre (opcional)
 
-Al final del desarrollo se agrega un detalle visual adicional, que se presentará el día de la entrega. Es opcional, de la prioridad más baja y no cambia el funcionamiento de los demás requerimientos.
+Al final del desarrollo se agrega una mascota animada (un kitsune, zorro de la mitología japonesa) y pétalos que caen de fondo. Es opcional, de la prioridad más baja y no cambia el funcionamiento de los demás requerimientos.
+
+- Inicio: la mascota cambia de ánimo según el día (contenta, atenta si hay algo urgente o una racha en peligro, celebrando si cumpliste todos los hábitos de hoy, dormida si no hay nada pendiente) y se despierta al abrir la app. Al tocarla saluda y caen más pétalos.
+- Hábitos: tiene una cola por cada día de la racha más larga, hasta nueve.
+- Bienvenida: escena de la mascota bajo un cerezo, con un nombre opcional para ella.
+- Ajustes: interruptores para la mascota y para los pétalos, y cambio de nombre.
+- Se respeta la preferencia del sistema de reducir animaciones.
 
 Criterio de aceptación:
 
 - Dado que el extra está desactivado o no está disponible, entonces el resto de la app funciona igual.
+- Dado que el usuario apaga la mascota en Ajustes, entonces deja de verse en Inicio y en Hábitos.
 
 ## 5. Reglas de negocio
 

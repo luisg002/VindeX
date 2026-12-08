@@ -13,6 +13,7 @@ import * as eventos from './ui/eventos.js';
 import * as eventoForm from './ui/evento-form.js';
 import * as reportes from './ui/reportes.js';
 import * as avisos from './avisos.js';
+import * as petalos from './ui/petalos.js';
 
 const app = document.getElementById('app');
 const capa = document.getElementById('capa');
@@ -153,6 +154,7 @@ function pintar(conservar = false) {
   document.title = `${v.titulo} · VindeX`;
   app.querySelectorAll('[data-ir]').forEach((b) => b.addEventListener('click', () => ir(b.dataset.ir)));
   app.querySelectorAll('[data-act="menu"]').forEach((b) => b.addEventListener('click', abrirMenu));
+  petalos.sincronizar(perfil.ajustes.adornos !== false);
   if (v.montar) v.montar(app, ctx);
   window.scrollTo(0, y);
 }

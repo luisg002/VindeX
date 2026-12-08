@@ -1,7 +1,8 @@
 import { barra, petalos, itemTarea, enlazarTareas } from './comun.js';
 import { esc, clave, ahoraClave } from '../util.js';
 import { itemEvento } from './eventos.js';
-import { agruparTareas, cumpleHoy, estadoEvento, ordenarEventos, habitosDeHoy, cumplidoEn, rachaEnPeligro, textoRacha, avanceHoy } from '../models.js';
+import { tarjetaInicio, montarInicio, nombreKitsune, kitsuneActivo } from './kitsune.js';
+import { agruparTareas, estadoKitsune, cumpleHoy, estadoEvento, ordenarEventos, habitosDeHoy, cumplidoEn, rachaEnPeligro, textoRacha, avanceHoy } from '../models.js';
 
 export function vista(ctx) {
   const e = ctx.estado;
@@ -50,10 +51,12 @@ export function vista(ctx) {
     html: `${petalos(e.perfil.ajustes.adornos)}
       ${barra('Hola, ' + e.perfil.nombre)}
       ${felicitacion}
+      ${kitsuneActivo(e.perfil) ? tarjetaInicio(estadoKitsune(e, hoy), nombreKitsune(e.perfil)) : ''}
       ${tareas}
       ${eventosProx.length ? `<h2 class="h2">Eventos próximos</h2>${eventosProx.map((x) => itemEvento(x, ahora)).join('')}` : ''}
       ${habitos}`,
     montar(raiz) {
+      if (kitsuneActivo(e.perfil)) montarInicio(raiz, estadoKitsune(e, hoy), nombreKitsune(e.perfil));
       enlazarTareas(raiz, ctx);
       raiz.querySelectorAll('[data-editar-evento]').forEach((b) => b.addEventListener('click', () => ctx.ir(`/eventos/editar/${b.dataset.editarEvento}`)));
     }

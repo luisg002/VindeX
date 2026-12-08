@@ -33,6 +33,9 @@ export function vista(ctx) {
           default: 'Para recibir notificaciones, permite el aviso del navegador al guardar.'
         }[permisoNotificaciones()] || ''}</div>
         ${interruptor('a-adornos', 'Pétalos de fondo', 'Adorno en las pantallas', p.ajustes.adornos)}
+        ${interruptor('a-kitsune', 'Kitsune', 'Tu compañero animado', p.ajustes.kitsune !== false)}
+        <div class="field"><label for="a-kitsune-nombre">Nombre de tu kitsune</label>
+          <input id="a-kitsune-nombre" class="input" type="text" maxlength="20" placeholder="Kitsune" value="${esc(p.kitsune || '')}"></div>
         <button type="submit" class="btn btn-primary btn-block">Guardar</button>
       </form>
       <button type="button" id="a-instalar" class="btn btn-secondary btn-block" ${ctx.puedeInstalar() ? '' : 'hidden'}>Instalar VindeX en este dispositivo</button>
@@ -40,7 +43,7 @@ export function vista(ctx) {
       <button type="button" id="a-borrar" class="btn btn-danger btn-block">Borrar mis datos</button>`,
     montar(raiz) {
       const sw = (id) => raiz.querySelector(id);
-      ['#a-avisos', '#a-adornos'].forEach((id) => sw(id).addEventListener('click', () => {
+      ['#a-avisos', '#a-adornos', '#a-kitsune'].forEach((id) => sw(id).addEventListener('click', () => {
         const on = sw(id).getAttribute('aria-checked') !== 'true';
         sw(id).setAttribute('aria-checked', String(on));
         sw(id).classList.toggle('on', on);
@@ -58,6 +61,8 @@ export function vista(ctx) {
           s.perfil.cumple = dia ? `${String(mes).padStart(2, '0')}-${String(dia).padStart(2, '0')}` : '';
           s.perfil.ajustes.avisos = sw('#a-avisos').getAttribute('aria-checked') === 'true';
           s.perfil.ajustes.adornos = sw('#a-adornos').getAttribute('aria-checked') === 'true';
+          s.perfil.ajustes.kitsune = sw('#a-kitsune').getAttribute('aria-checked') === 'true';
+          s.perfil.kitsune = sw('#a-kitsune-nombre').value.trim();
         });
         if (sw('#a-avisos').getAttribute('aria-checked') === 'true') pedirPermiso();
         ctx.avisar(ok ? 'Ajustes guardados' : 'No se pudo guardar en este dispositivo.');

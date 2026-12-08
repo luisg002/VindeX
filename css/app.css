@@ -7,11 +7,26 @@ button{font-family:'Nunito',system-ui,sans-serif;color:inherit}
 button:focus-visible,a:focus-visible,.input:focus-visible,select:focus-visible{outline:3px solid var(--rosa-400);outline-offset:2px}
 a{color:var(--ink);font-weight:800}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.petal{pointer-events:none;animation:petalo 9s ease-in-out infinite alternate}
-.petal:nth-child(2){animation-duration:11s;animation-delay:-3s}
-.petal:nth-child(3){animation-duration:13s;animation-delay:-6s}
-@keyframes petalo{from{translate:0 0;rotate:0deg}to{translate:-14px 38px;rotate:35deg}}
-@media (prefers-reduced-motion:reduce){.petal{animation:none}}
+.petal{pointer-events:none}
+#petalos{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+#petalos .petal{top:-30px;animation:caer linear infinite}
+@keyframes caer{0%{transform:translate3d(0,-30px,0) rotate(0)}50%{transform:translate3d(var(--dx),55vh,0) rotate(200deg)}100%{transform:translate3d(calc(var(--dx) * -.5),110vh,0) rotate(420deg)}}
+@media (prefers-reduced-motion:reduce){#petalos{display:none}}
+
+/* kitsune (extra de cierre) */
+.kitsune-card{display:flex;align-items:center;gap:10px;padding:6px 4px}
+.kitsune-card img{flex:none;display:block;height:auto}
+.kitsune-btn{position:relative;flex:none;border:0;background:none;padding:0;border-radius:24px;cursor:pointer;line-height:0}
+.kitsune-btn img{width:156px;height:156px}
+.burbuja{position:relative;flex:1;background:var(--crema);border:2px solid var(--lila-300);border-radius:18px;padding:10px 14px;box-shadow:0 4px 14px rgba(74,44,122,.12)}
+.burbuja strong{display:block;font-size:14px}
+.burbuja p{margin:2px 0 0;font-size:14px;line-height:1.35}
+.kitsune-escena{display:flex;justify-content:center}
+.kitsune-escena img{width:150px;height:150px}
+.zzz{position:absolute;right:6px;top:10px;font-weight:800;color:#8d6bd0;opacity:0;pointer-events:none;line-height:1}
+.zzz.on{opacity:1;animation:zz 3s ease-in-out infinite}
+@keyframes zz{0%{transform:translate(0,10px) scale(.8);opacity:0}30%{opacity:1}100%{transform:translate(18px,-40px) scale(1.3);opacity:0}}
+@media (prefers-reduced-motion:reduce){.zzz.on{animation:none;opacity:0}}
 
 /* superposiciones fijas a la ventana */
 .overlay{position:fixed;inset:0;z-index:20}

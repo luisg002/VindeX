@@ -1,6 +1,7 @@
 import * as store from '../store.js';
 import { MESES, clave, esc } from '../util.js';
 import { cumpleValido } from '../models.js';
+import { escenaBienvenida, montarBienvenida } from './kitsune.js';
 
 export function opcionesCumple(dia = '', mes = '') {
   const dias = ['<option value="">Día</option>']
@@ -15,6 +16,7 @@ export function vista(ctx) {
   return {
     titulo: 'Bienvenida',
     html: `<div class="topbar"><div class="brand">VindeX</div></div>
+      ${escenaBienvenida()}
       <div class="col" style="gap:4px">
         <h1 class="h1" style="font-size:28px">¡Bienvenido!</h1>
         <p class="body muted" style="margin:0">Cuéntanos lo básico para empezar. No hace falta crear una cuenta.</p>
@@ -32,6 +34,10 @@ export function vista(ctx) {
             <select id="b-mes" class="input" aria-label="Mes">${o.meses}</select>
           </div>
           <div class="err" id="b-err-cumple" hidden></div>
+        </div>
+        <div class="field">
+          <label for="b-kitsune">Nombre de tu kitsune <span class="muted" style="font-weight:400">(opcional)</span></label>
+          <input id="b-kitsune" class="input" type="text" maxlength="20" placeholder="Kitsune">
         </div>
         <div class="card card-soft" style="padding:12px 14px">
           <p class="small" style="margin:0">Tus datos se quedan en tu dispositivo. VindeX no pide correo ni contraseña y no envía nada a ningún servidor. Usamos tu nombre para hablarte y tu cumpleaños (si lo agregas) para felicitarte. Puedes borrarlo todo desde Ajustes.</p>
@@ -76,11 +82,13 @@ export function vista(ctx) {
         const ok = store.actualizar((s) => {
           s.perfil.nombre = n;
           s.perfil.cumple = cumple;
+          s.perfil.kitsune = raiz.querySelector('#b-kitsune').value.trim();
           s.perfil.terminos = clave();
         });
         if (!ok) ctx.avisar('No se pudo guardar en este dispositivo.');
         ctx.ir('/inicio');
       });
+      montarBienvenida(raiz);
       nombre.focus();
     }
   };

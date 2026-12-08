@@ -4,16 +4,16 @@ Organizador personal multiplataforma (PWA) que reúne **tareas pendientes**, **e
 
 ## Estado del proyecto
 
-Versión **1.0** de la documentación · fase actual: **implementación** (diciembre de 2026). La app ya corre: Bienvenida, Tareas con calendario, Hábitos con rachas, Eventos con avisos, Reportes, Ajustes, Info y uso sin conexión. Falta el extra de cierre y probar en celular.
+Versión **1.0** de la documentación · fase actual: **implementación** (diciembre de 2026). La app ya corre: Bienvenida, Tareas con calendario, Hábitos con rachas, Eventos con avisos, Reportes, Ajustes, Info y uso sin conexión. Incluye el extra de cierre (mascota animada y pétalos). Falta probar en celular.
 
 | Fase | Estado |
 | --- | --- |
 | Inicio (Project Charter) | Hecho |
 | Análisis de requerimientos | Hecho |
 | Diseño | Hecho |
-| Implementación | En curso (etapa 4: base, Bienvenida, Tareas, Hábitos, Eventos con avisos, Reportes, Ajustes) |
-| Pruebas | Pendiente |
-| Entrega y publicación | Pendiente |
+| Implementación | Hecha (etapas 1 a 5: base, Bienvenida, Tareas, Hábitos, Eventos con avisos, Reportes, Ajustes y extra de cierre) |
+| Pruebas | Automáticas hechas; faltan las manuales en dispositivos |
+| Entrega y publicación | App publicada en GitHub Pages; release v1.0 creada |
 
 ## Funciones planeadas
 
@@ -24,7 +24,7 @@ Versión **1.0** de la documentación · fase actual: **implementación** (dicie
 - **Inicio:** resumen del día con tareas, eventos, hábitos pendientes y rachas en peligro.
 - **Perfil y privacidad:** pantalla de bienvenida, ajustes y borrado de todos los datos.
 - **Multiplataforma:** instalable en Android, iOS y escritorio, y con funcionamiento sin conexión.
-- **Extra de cierre:** un detalle sorpresa que se presenta el día de la entrega.
+- **Extra de cierre:** mascota animada que reacciona a tu día, con una cola por día de racha, y pétalos que caen de fondo.
 
 ## Tecnologías
 
@@ -34,7 +34,7 @@ HTML, CSS y JavaScript, con los datos guardados en el navegador (`localStorage`)
 
 ```
 python3 -m http.server 8080      # y abrir http://localhost:8080
-npm test                          # 28 pruebas de las reglas de negocio (Node)
+npm test                          # 30 pruebas de las reglas de negocio (Node)
 npm run test:ui                   # recorrido de la interfaz (Playwright y Chrome; con el servidor encendido)
 ```
 

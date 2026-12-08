@@ -24,14 +24,9 @@ export function barra(titulo, { atras } = {}) {
   return `<header class="topbar">${izq}<h1 class="h1">${esc(titulo)}</h1>${der}</header>`;
 }
 
-/** Pétalos de adorno (ajuste "adornos"). */
-export function petalos(activos) {
-  if (!activos) return '';
-  return `<div aria-hidden="true">
-    <div class="petal" style="top:300px;right:16px;transform:rotate(30deg)"></div>
-    <div class="petal" style="top:560px;left:14px;transform:rotate(-40deg)"></div>
-    <div class="petal" style="top:760px;right:60px;transform:rotate(60deg)"></div>
-  </div>`;
+/** Los pétalos ahora caen en una capa global (js/ui/petalos.js); se deja esta función para no tocar cada pantalla. */
+export function petalos() {
+  return '';
 }
 
 /** Una tarea en lista: casilla para completar, título que abre la edición e insignia de estado. */

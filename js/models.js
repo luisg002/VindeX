@@ -366,3 +366,38 @@ export function primerMesConDatos(estado, hoy) {
   const [a, m] = menor.split('-').map(Number);
   return { a, m };
 }
+
+// ---------------------------------------------------------------- Extra de cierre: kitsune (RF-10)
+export const MAX_COLAS = 9;
+
+/** Número de colas (1 a 9): la racha vigente más larga entre los hábitos, con un mínimo de 1. */
+export function colasKitsune(habitos, hoy) {
+  const mejor = habitos.reduce((a, h) => Math.max(a, racha(h, hoy)), 0);
+  return Math.min(MAX_COLAS, Math.max(1, mejor));
+}
+
+/**
+ * Estado de ánimo del kitsune según lo que pasa hoy:
+ * atento (hay algo urgente o una racha en peligro), celebrando (todos los hábitos de hoy hechos),
+ * dormido (hay datos pero hoy no hay nada pendiente) o contento.
+ */
+export function estadoKitsune(estado, hoy) {
+  const g = agruparTareas(estado.tareas, hoy);
+  const urgentes = g.vencidas.length + g.porVencer.filter((t) => t.limite === hoy).length;
+  const deHoy = habitosDeHoy(estado.habitos, hoy);
+  const pendientes = deHoy.filter((h) => !cumplidoEn(h, hoy));
+  if (urgentes > 0 || pendientes.some((h) => rachaEnPeligro(h, hoy))) return 'atento';
+  if (deHoy.length > 0 && pendientes.length === 0) return 'celebrando';
+  const hayDatos = estado.tareas.length + estado.eventos.length + estado.habitos.length > 0;
+  if (hayDatos && deHoy.length === 0) return 'dormido';
+  return 'contento';
+}
+
+export function mensajeKitsune(estado, nombre) {
+  return {
+    contento: `¡Hola! ${nombre} está feliz de verte. Vas muy bien hoy.`,
+    atento: `${nombre} te mira atento: hay algo que no conviene dejar para después.`,
+    celebrando: `¡Lo lograste! ${nombre} celebra que cumpliste tus hábitos de hoy.`,
+    dormido: `${nombre} duerme tranquilo. Hoy no hay nada pendiente.`
+  }[estado];
+}

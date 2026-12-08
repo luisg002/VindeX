@@ -12,7 +12,8 @@ Registro cronológico de lo que se ha hecho en el proyecto, para redactar el rep
 - **Hábitos (etapa 2):** pantalla Hoy con avance y marcado, rachas por días de la semana (RN-03), racha en peligro (RN-12), cuatro plantillas, formulario completo con validaciones, edición y borrado, e Inicio con las rachas en peligro. 16 pruebas de reglas en verde.
 - **Ya funciona:** estructura del proyecto, almacenamiento en `localStorage`, rutas, menú lateral, Bienvenida (con términos y cumpleaños opcional), Tareas completas (crear, editar, completar, eliminar, calendario con marcas, filtro por día, resumen en pastel y notas rápidas), Inicio básico, Ajustes (perfil, avisos, adornos, instalar y "Borrar mis datos" con confirmación), Info y términos, y uso sin conexión (service worker). Pruebas: 9 pruebas de reglas de negocio con Node y un recorrido completo de la interfaz en un navegador, todo en verde.
 - **Falta:** extra de cierre (RF-10), tipografía propia para uso sin conexión, probar en un celular real y publicar en GitHub Pages.
-- **Pruebas:** `docs/Plan-de-Pruebas.md` con trazabilidad; 28 pruebas de reglas y 57 comprobaciones de interfaz, todas correctas. Faltan las manuales en dispositivos reales (M-01 a M-09).
+- **Extra de cierre:** hecho (etapa 5).
+- **Pruebas:** `docs/Plan-de-Pruebas.md` con trazabilidad; 30 pruebas de reglas y 64 comprobaciones de interfaz, todas correctas. Faltan las manuales en dispositivos reales (M-01 a M-09).
 - **Orden sugerido:** publicación en GitHub Pages → pruebas en celular (M-01 a M-09) → tipografía propia → extra de cierre.
 - **Pendiente de ti:** confirmar el alcance con el profesor, revisar los valores marcados como propuesta, activar GitHub Pages (Settings > Pages) y crear la etiqueta `v1.0`.
 - **Fecha de presentación:** 26 de diciembre de 2026.
@@ -62,6 +63,7 @@ Registro cronológico de lo que se ha hecho en el proyecto, para redactar el rep
 | 8 dic 2026 | 06:42 a 06:44 | Implementación | Etapa 4: reportes. Reglas de cumplimiento mensual (RN-06), mensaje por rango (RN-07), reportes de tareas y eventos por mes, selector de mes y las cinco pantallas. 5 pruebas nuevas (28 en total) y recorrido de la interfaz verificado con datos de ejemplo (cifras comprobadas a mano: 9 de 17 días = 53%). | Commits de la etapa 4 |
 | 8 dic 2026 | 06:46 | Pruebas | Se escribe el plan de pruebas con trazabilidad por requerimiento y un recorrido automático de la interfaz con fecha fija (57 comprobaciones). Resultado: todo correcto. Quedan 9 pruebas manuales en dispositivos reales. | `docs/Plan-de-Pruebas.md`, `tests/ui/recorrido.py` |
 | 8 dic 2026 | 07:04 | Publicación y ajuste | Release v1.0 creada por el autor en GitHub. GitHub Pages activado desde main (/ raíz); la app abre en luisg002.github.io/VindeX. Los pétalos de fondo ahora se mueven despacio (se quietan si el sistema pide menos animación). Caché del service worker v5. | css/app.css, sw.js |
+| 8 dic 2026 | 07:09 | Implementación Etapa 5 | Extra de cierre (RF-10): mascota animada con estados (Inicio), colas por racha (Hábitos), escena en la Bienvenida, nombre opcional e interruptor en Ajustes; pétalos que caen de fondo y lluvia al celebrar. 38 cuadros WebP (480 KB) guardados para uso sin conexión. 30 pruebas de reglas y 64 de interfaz, todas correctas. | js/ui/kitsune.js, js/ui/petalos.js, assets/kitsune/, sw.js (caché v6) |
 
 ## Cómo usar esta bitácora en el reporte final
 

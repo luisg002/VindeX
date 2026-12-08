@@ -10,8 +10,8 @@ Comprobar que cada requerimiento de [Analisis-Requerimientos.md](Analisis-Requer
 
 | Nivel | Qué prueba | Cómo se ejecuta | Resultado actual |
 | --- | --- | --- | --- |
-| Reglas de negocio | Funciones puras de `js/models.js` y `js/util.js`: estados de tareas, rachas, avisos, cumplimiento, validaciones | `npm test` (Node, sin instalar nada) | 28 pruebas, todas correctas |
-| Interfaz | Recorrido completo en Chrome con fecha fija (8 de diciembre de 2026, 09:00): formularios, validaciones, persistencia, calendario, avisos, reportes, borrado de datos, menú, accesibilidad básica y uso sin conexión | `python3 tests/ui/recorrido.py` (necesita Playwright y Chrome) | 57 comprobaciones, todas correctas |
+| Reglas de negocio | Funciones puras de `js/models.js` y `js/util.js`: estados de tareas, rachas, avisos, cumplimiento, validaciones | `npm test` (Node, sin instalar nada) | 30 pruebas, todas correctas |
+| Interfaz | Recorrido completo en Chrome con fecha fija (8 de diciembre de 2026, 09:00): formularios, validaciones, persistencia, calendario, avisos, reportes, borrado de datos, menú, accesibilidad básica y uso sin conexión | `python3 tests/ui/recorrido.py` (necesita Playwright y Chrome) | 64 comprobaciones, todas correctas |
 | En dispositivos reales | Instalación, notificaciones y uso en celular | Manual | **Pendiente** |
 
 El recorrido de interfaz fija la fecha del navegador para que los resultados no dependan del día en que se ejecute. Cada comprobación imprime OK o FALLA y el programa termina con error si alguna falla.
@@ -29,6 +29,7 @@ El recorrido de interfaz fija la fecha del navegador para que los resultados no 
 | RF-07 Bienvenida | Botón desactivado sin nombre o sin casilla, cumpleaños inválido, guardado de perfil, no vuelve a aparecer, rutas privadas protegidas | `RF-07-1` a `RF-07-8` | Correcto |
 | RF-08 Ajustes | Cambiar nombre y adornos, confirmar o cancelar el borrado, borrar todo (RN-10) | `RF-08-1` a `RF-08-4` | Correcto. **Instalar desde Ajustes: pendiente en dispositivo** |
 | RF-09 Información | Pantalla y términos | Revisión manual | Correcto |
+| RF-10 Extra de cierre | Estados de la mascota según el día, colas por racha (mínimo 1, máximo 9), saludo al tocarla y lluvia de pétalos, nombre opcional, interruptor en Ajustes y la app igual de funcional con la mascota apagada | `models.test.mjs`, `RF-10-1` a `RF-10-7` | Correcto. Fluidez de la animación en celular: pendiente |
 | RNF-01 Multiplataforma | Android, iOS y escritorio | Manual | **Pendiente** |
 | RNF-02 Sin conexión | Abrir la app sin internet después de la primera visita | `RNF-02-1` | Correcto en Chrome de escritorio. **Pendiente en celular** |
 | RNF-03 Adaptable | Sin desbordamiento horizontal en 390 px | `RNF-03-1` | Correcto en celular. **Escritorio: pendiente** |

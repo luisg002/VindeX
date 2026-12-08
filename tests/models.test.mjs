@@ -258,3 +258,27 @@ test('primer mes con datos', () => {
   assert.deepEqual(primerMesConDatos({ tareas: [t({ limite: '2026-10-05' })], eventos: [ev({ inicio: '2026-12-26T10:00' })], habitos: [] }, HOY), { a: 2026, m: 10 });
   assert.deepEqual(primerMesConDatos({ tareas: [], eventos: [], habitos: [] }, HOY), { a: 2026, m: 12 });
 });
+
+// ---- Extra de cierre (RF-10)
+import { colasKitsune, estadoKitsune, mensajeKitsune, MAX_COLAS } from '../js/models.js';
+
+const hk = (o) => ({ id: 'k', nombre: 'H', dias: [0, 1, 2, 3, 4, 5, 6], hora: '', minutos: 0, inicio: '2026-11-01', fin: '', aviso: false, notas: '', cumplidos: [], ...o });
+const dias = (desde, n) => Array.from({ length: n }, (_, i) => sumarDias(desde, i));
+
+test('colas del kitsune: una por día de racha, mínimo 1 y máximo 9', () => {
+  assert.equal(colasKitsune([], HOY), 1);
+  assert.equal(colasKitsune([hk({ cumplidos: dias('2026-12-05', 3) })], HOY), 3);
+  assert.equal(colasKitsune([hk({ cumplidos: dias('2026-12-05', 3) }), hk({ id: 'z', cumplidos: dias('2026-12-03', 5) })], HOY), 5);
+  assert.equal(colasKitsune([hk({ cumplidos: dias('2026-11-10', 28) })], HOY), MAX_COLAS);
+});
+
+test('estado del kitsune según el día', () => {
+  const base = { tareas: [], eventos: [], habitos: [] };
+  assert.equal(estadoKitsune(base, HOY), 'contento');
+  assert.equal(estadoKitsune({ ...base, tareas: [t({ limite: '2026-12-07' })] }, HOY), 'atento');
+  assert.equal(estadoKitsune({ ...base, tareas: [t({ limite: '2026-12-30' })] }, HOY), 'dormido');
+  assert.equal(estadoKitsune({ ...base, habitos: [hk({ cumplidos: ['2026-12-07'] })] }, HOY), 'atento');
+  assert.equal(estadoKitsune({ ...base, habitos: [hk({ cumplidos: ['2026-12-08'] })] }, HOY), 'celebrando');
+  assert.equal(estadoKitsune({ ...base, habitos: [hk({})] }, HOY), 'contento');
+  assert.match(mensajeKitsune('celebrando', 'Kit'), /Kit/);
+});

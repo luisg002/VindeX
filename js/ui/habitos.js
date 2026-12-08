@@ -1,7 +1,9 @@
 import * as store from '../store.js';
 import { barra, petalos, ICONO } from './comun.js';
 import { clave, esc, sumarDias } from '../util.js';
-import { habitosDeHoy, avanceHoy, cumplidoEn, racha, rachaEnPeligro, textoRacha, textoDias, PLANTILLAS, tocaEn } from '../models.js';
+import { tarjetaColas, nombreKitsune, kitsuneActivo } from './kitsune.js';
+import { lluvia } from './petalos.js';
+import { colasKitsune, habitosDeHoy, avanceHoy, cumplidoEn, racha, rachaEnPeligro, textoRacha, textoDias, PLANTILLAS, tocaEn } from '../models.js';
 
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
 
@@ -39,7 +41,8 @@ export function vista(ctx) {
       <p class="body muted" style="margin:0 0 12px">Elige una plantilla o crea el tuyo para empezar una racha.</p>
       <button type="button" class="btn btn-primary" data-ir="/habitos/agregar">Agregar un hábito</button></section>`;
   } else {
-    cuerpo = `<div class="col" style="gap:6px">
+    cuerpo = `${kitsuneActivo(e.perfil) ? tarjetaColas(colasKitsune(e.habitos, hoy), nombreKitsune(e.perfil)) : ''}
+      <div class="col" style="gap:6px">
         <div class="row between"><span class="label-up">Avance de hoy</span><strong style="font-size:14px">${av.hechos} de ${av.total}</strong></div>
         <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Avance de hoy"><i style="width:${pct}%"></i></div></div>
       ${deHoy.length ? deHoy.map((h) => itemHabito(h, hoy)).join('') : '<p class="body muted" style="margin:0">Hoy no te toca ningún hábito. ¡Descansa!</p>'}
@@ -51,6 +54,8 @@ export function vista(ctx) {
     html: `${petalos(e.perfil.ajustes.adornos)}${barra('Hábitos')}${pestanas('hoy')}${cuerpo}`,
     montar(raiz) {
       raiz.querySelectorAll('[data-marcar]').forEach((b) => b.addEventListener('click', () => {
+        const antes = avanceHoy(store.obtener().habitos, hoy);
+        const cumplidoAntes = antes.total > 0 && antes.hechos === antes.total;
         const ok = store.actualizar((s) => {
           const h = s.habitos.find((x) => x.id === b.dataset.marcar);
           if (!h) return;
@@ -58,6 +63,8 @@ export function vista(ctx) {
         });
         if (!ok) ctx.avisar('No se pudo guardar en este dispositivo.');
         ctx.repintar();
+        const nuevo = avanceHoy(store.obtener().habitos, hoy);
+        if (nuevo.total > 0 && nuevo.hechos === nuevo.total && !cumplidoAntes) lluvia();
       }));
       raiz.querySelectorAll('[data-editar-habito]').forEach((b) => b.addEventListener('click', () => ctx.ir(`/habitos/editar/${b.dataset.editarHabito}`)));
     }
