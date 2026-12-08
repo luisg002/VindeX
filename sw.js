@@ -1,5 +1,5 @@
 /* VindeX · service worker: guarda la app para usarla sin conexión */
-const VERSION = 'vindex-v4';
+const VERSION = 'vindex-v5';
 const ARCHIVOS = [
   './', './index.html', './manifest.json',
   './css/vindex.css', './css/app.css',
