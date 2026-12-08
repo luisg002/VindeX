@@ -3,6 +3,7 @@ import { barra, petalos } from './comun.js';
 import { esc } from '../util.js';
 import { cumpleValido } from '../models.js';
 import { opcionesCumple } from './bienvenida.js';
+import { permisoNotificaciones, pedirPermiso } from '../avisos.js';
 
 const interruptor = (id, titulo, detalle, on) => `<div class="card row between" style="padding:10px 16px">
   <div><div id="${id}-et" style="font-size:15px;font-weight:800">${titulo}</div><div class="small">${detalle}</div></div>
@@ -25,7 +26,12 @@ export function vista(ctx) {
             <select id="a-dia" class="input" aria-label="Día">${o.dias}</select>
             <select id="a-mes" class="input" aria-label="Mes">${o.meses}</select>
           </div><div class="err" id="a-err-cumple" hidden></div></div>
-        ${interruptor('a-avisos', 'Avisos', 'Tareas, eventos y hábitos', p.ajustes.avisos)}
+        ${interruptor('a-avisos', 'Avisos', 'Eventos y hábitos', p.ajustes.avisos)}
+        <div id="a-notif" class="small muted" style="margin:-6px 4px 0" ${permisoNotificaciones() === 'no-disponible' ? 'hidden' : ''}>${{
+          granted: 'Notificaciones del navegador: permitidas.',
+          denied: 'Notificaciones bloqueadas en tu navegador: los avisos se verán dentro de la app.',
+          default: 'Para recibir notificaciones, permite el aviso del navegador al guardar.'
+        }[permisoNotificaciones()] || ''}</div>
         ${interruptor('a-adornos', 'Pétalos de fondo', 'Adorno en las pantallas', p.ajustes.adornos)}
         <button type="submit" class="btn btn-primary btn-block">Guardar</button>
       </form>
@@ -53,6 +59,7 @@ export function vista(ctx) {
           s.perfil.ajustes.avisos = sw('#a-avisos').getAttribute('aria-checked') === 'true';
           s.perfil.ajustes.adornos = sw('#a-adornos').getAttribute('aria-checked') === 'true';
         });
+        if (sw('#a-avisos').getAttribute('aria-checked') === 'true') pedirPermiso();
         ctx.avisar(ok ? 'Ajustes guardados' : 'No se pudo guardar en este dispositivo.');
         ctx.repintar();
       });

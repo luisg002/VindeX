@@ -135,3 +135,71 @@ test('validación de hábitos y plantillas', () => {
   assert.deepEqual(PLANTILLAS.find((p) => p.id === 'ejercicio').dias, [1, 3, 5]);
   assert.deepEqual(PLANTILLAS.find((p) => p.id === 'estudiar').dias, [1, 2, 3, 4, 5]);
 });
+
+// ------------------------------------------------------------ Eventos y avisos
+import { avisosPorDefecto, validarEvento, estadoEvento, ordenarEventos, avisosPendientes, textoFecha, marcasEventos } from '../js/models.js';
+import { restarMinutos, minutosEntre, ahoraClave } from '../js/util.js';
+const ev = (o) => ({ id: 'e1', titulo: 'Presentación', inicio: '2026-12-26T10:00', fin: '', lugar: '', notas: '', importante: false, avisos: ['1d', '1h'], ...o });
+const est = (o) => ({ perfil: { ajustes: { avisos: true } }, eventos: [], habitos: [], ...o });
+
+test('RN-08: avisos predeterminados', () => {
+  assert.deepEqual(avisosPorDefecto(false), ['1d', '1h']);
+  assert.deepEqual(avisosPorDefecto(true), ['3d', '1d', '1h']);
+});
+
+test('RN-05 y RN-13: validación de eventos', () => {
+  const ok = { titulo: 'x', fechaInicio: '2026-12-26', horaInicio: '10:00', fechaFin: '', horaFin: '' };
+  assert.deepEqual(validarEvento(ok), {});
+  assert.ok(validarEvento({ ...ok, titulo: '' }).titulo);
+  assert.ok(validarEvento({ ...ok, horaInicio: '' }).inicio);
+  assert.ok(validarEvento({ ...ok, fechaFin: '2026-12-26' }).fin, 'fin incompleto');
+  assert.ok(validarEvento({ ...ok, fechaFin: '2026-12-26', horaFin: '09:00' }).fin, 'fin antes del inicio');
+  assert.deepEqual(validarEvento({ ...ok, fechaFin: '2026-12-26', horaFin: '11:30' }), {});
+});
+
+test('estado del evento: pasado, pronto y próximo', () => {
+  const ahora = '2026-12-08T09:00';
+  assert.equal(estadoEvento(ev({ inicio: '2026-12-07T17:00' }), ahora), 'pasado');
+  assert.equal(estadoEvento(ev({ inicio: '2026-12-08T08:00', fin: '2026-12-08T10:00' }), ahora), 'pronto', 'en curso');
+  assert.equal(estadoEvento(ev({ inicio: '2026-12-10T12:00' }), ahora), 'pronto');
+  assert.equal(estadoEvento(ev({ inicio: '2026-12-26T10:00' }), ahora), 'proximo');
+  assert.deepEqual(ordenarEventos([ev({ id: 'b', inicio: '2026-12-27T10:00' }), ev({ id: 'a', inicio: '2026-12-26T10:00' })]).map((x) => x.id), ['a', 'b']);
+});
+
+test('RF-03: avisos pendientes de eventos', () => {
+  const e = est({ eventos: [ev({})] });
+  assert.equal(avisosPendientes(e, '2026-12-24T09:59').length, 0);
+  assert.deepEqual(avisosPendientes(e, '2026-12-25T10:00').map((a) => a.clave), ['e|e1|1d']);
+  const dos = avisosPendientes(e, '2026-12-26T09:30').map((a) => a.clave);
+  assert.deepEqual(dos, ['e|e1|1d', 'e|e1|1h']);
+  assert.equal(avisosPendientes(e, '2026-12-25T10:00', ['e|e1|1d']).length, 0, 'no repite avisos ya dados');
+  assert.equal(avisosPendientes(e, '2026-12-26T10:01').length, 0, 'un evento ya empezado no avisa');
+  assert.match(avisosPendientes(e, '2026-12-26T09:30')[1].texto, /en 30 minutos/);
+});
+
+test('RF-03: evento importante avisa 3 días antes; cambiar avisos solo usa los elegidos', () => {
+  const imp = est({ eventos: [ev({ importante: true, avisos: ['3d', '1d', '1h'] })] });
+  assert.deepEqual(avisosPendientes(imp, '2026-12-23T10:00').map((a) => a.clave), ['e|e1|3d']);
+  const solo = est({ eventos: [ev({ avisos: ['1w'] })] });
+  assert.deepEqual(avisosPendientes(solo, '2026-12-25T10:00').map((a) => a.clave), ['e|e1|1w']);
+});
+
+test('RF-03: avisos de hábitos y ajuste de avisos apagado', () => {
+  const hab = h({ id: 'h1', nombre: 'Leer', hora: '20:00', aviso: true });
+  assert.deepEqual(avisosPendientes(est({ habitos: [hab] }), '2026-12-08T20:05').map((a) => a.clave), ['h|h1|2026-12-08']);
+  assert.equal(avisosPendientes(est({ habitos: [hab] }), '2026-12-08T19:59').length, 0);
+  assert.equal(avisosPendientes(est({ habitos: [{ ...hab, cumplidos: ['2026-12-08'] }] }), '2026-12-08T20:05').length, 0);
+  assert.equal(avisosPendientes(est({ habitos: [{ ...hab, aviso: false }] }), '2026-12-08T20:05').length, 0);
+  assert.equal(avisosPendientes({ ...est({ habitos: [hab] }), perfil: { ajustes: { avisos: false } } }, '2026-12-08T20:05').length, 0);
+});
+
+test('fechas y marcas de eventos', () => {
+  assert.equal(textoFecha('2026-12-08', HOY), 'Hoy');
+  assert.equal(textoFecha('2026-12-09', HOY), 'Mañana');
+  assert.equal(textoFecha('2026-12-07', HOY), 'Ayer');
+  assert.equal(textoFecha('2026-12-26', HOY), 'sáb 26 dic');
+  assert.deepEqual(marcasEventos([ev({})], 2026, 12), { '2026-12-26': { late: false } });
+  assert.equal(restarMinutos('2026-12-26T00:30', 60), '2026-12-25T23:30');
+  assert.equal(minutosEntre('2026-12-25T23:30', '2026-12-26T00:30'), 60);
+  assert.equal(ahoraClave(new Date(2026, 11, 8, 6, 5)), '2026-12-08T06:05');
+});

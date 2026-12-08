@@ -1,7 +1,8 @@
 import * as store from '../store.js';
 import { barra, petalos, itemTarea, enlazarTareas, ICONO } from './comun.js';
 import { MESES, clave, esc, partes } from '../util.js';
-import { agruparTareas, resumenTareas, marcasMes, semanasDelMes } from '../models.js';
+import { agruparTareas, resumenTareas, marcasMes } from '../models.js';
+import { htmlCalendario, enlazarCalendario } from './calendario.js';
 
 const vista_ = { a: null, m: null, sel: null }; // mes que se ve y día elegido
 
@@ -30,16 +31,6 @@ export function vista(ctx) {
   const h = partes(hoy);
   if (vista_.a === null) { vista_.a = h.a; vista_.m = h.m; }
   const marcas = marcasMes(e.tareas, vista_.a, vista_.m, hoy);
-  const celdas = semanasDelMes(vista_.a, vista_.m).map((c) => {
-    const mk = marcas[c.k];
-    const cl = ['d'];
-    if (c.fuera) cl.push('out');
-    if (c.k === hoy) cl.push('today');
-    if (c.k === vista_.sel) cl.push('sel');
-    if (mk) { cl.push('has'); if (mk.late) cl.push('late'); }
-    return `<button type="button" class="${cl.join(' ')}" data-dia="${c.k}" aria-label="${c.d} de ${MESES[Number(c.k.slice(5, 7)) - 1]}${mk ? ', con tareas' : ''}"${c.k === vista_.sel ? ' aria-pressed="true"' : ''}>${c.d}</button>`;
-  }).join('');
-
   const g = agruparTareas(e.tareas, hoy);
   let cuerpo;
   if (vista_.sel) {
@@ -59,33 +50,14 @@ export function vista(ctx) {
     html: `${petalos(e.perfil.ajustes.adornos)}
       ${barra('Tareas')}
       <button type="button" class="btn btn-primary btn-block" data-ir="/tareas/nueva">${ICONO.mas}Nueva tarea</button>
-      <section class="card" style="padding:12px 12px 10px" aria-label="Calendario">
-        <div class="row between" style="margin-bottom:4px">
-          <button type="button" class="iconbtn" style="width:40px;height:40px;border-radius:10px" data-mes="-1" aria-label="Mes anterior">${ICONO.izq}</button>
-          <div class="h2" aria-live="polite">${MESES[vista_.m - 1][0].toUpperCase() + MESES[vista_.m - 1].slice(1)} ${vista_.a}</div>
-          <button type="button" class="iconbtn" style="width:40px;height:40px;border-radius:10px" data-mes="1" aria-label="Mes siguiente">${ICONO.der}</button>
-        </div>
-        <div class="cal"><span class="w" aria-hidden="true">D</span><span class="w" aria-hidden="true">L</span><span class="w" aria-hidden="true">M</span><span class="w" aria-hidden="true">M</span><span class="w" aria-hidden="true">J</span><span class="w" aria-hidden="true">V</span><span class="w" aria-hidden="true">S</span>${celdas}</div>
-      </section>
+      ${htmlCalendario(vista_, marcas, hoy)}
       ${cuerpo}
       <section class="card"><div class="label-up" style="margin-bottom:8px">Resumen</div>${pastel(resumenTareas(e.tareas, hoy))}</section>
       <section class="card"><label class="label-up" for="notas-rapidas" style="display:block;margin-bottom:8px">Notas rápidas</label>
         <textarea id="notas-rapidas" class="textarea" maxlength="2000" placeholder="Escribe algo para no olvidarlo">${esc(e.notas)}</textarea></section>`,
     montar(raiz) {
       enlazarTareas(raiz, ctx);
-      raiz.querySelectorAll('[data-mes]').forEach((b) => b.addEventListener('click', () => {
-        vista_.m += Number(b.dataset.mes);
-        if (vista_.m < 1) { vista_.m = 12; vista_.a--; }
-        if (vista_.m > 12) { vista_.m = 1; vista_.a++; }
-        ctx.repintar();
-      }));
-      raiz.querySelectorAll('[data-dia]').forEach((b) => b.addEventListener('click', () => {
-        const k = b.dataset.dia;
-        vista_.sel = vista_.sel === k ? null : k;
-        const p = partes(k);
-        vista_.a = p.a; vista_.m = p.m;
-        ctx.repintar();
-      }));
+      enlazarCalendario(raiz, vista_, ctx);
       const notas = raiz.querySelector('#notas-rapidas');
       notas.addEventListener('input', () => {
         if (!store.actualizar((s) => { s.notas = notas.value; })) ctx.avisar('No se pudo guardar en este dispositivo.');

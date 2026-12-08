@@ -1,5 +1,5 @@
 // Reglas de negocio puras (sin pantalla). Ver docs/Analisis-Requerimientos.md, sección 5.
-import { diasEntre, diasDelMes, partes, clave, sumarDias, MESES_CORTOS } from './util.js';
+import { diasEntre, diasDelMes, partes, clave, sumarDias, restarMinutos, minutosEntre, MESES_CORTOS } from './util.js';
 
 export const PRIORIDADES = ['baja', 'media', 'alta'];
 export const DIAS_POR_VENCER = 2; // RN-14
@@ -205,4 +205,93 @@ export function validarHabito(d) {
   if (!d.inicio) e.inicio = 'Elige la fecha de inicio.';
   if (d.inicio && d.fin && d.fin < d.inicio) e.fin = 'El fin no puede ser anterior al inicio.'; // RN-13
   return e;
+}
+
+// ---------------------------------------------------------------- Eventos y avisos (RF-02, RF-03)
+
+export const AVISOS = {
+  '1h': { min: 60, texto: '1 hora' },
+  '1d': { min: 1440, texto: '1 día' },
+  '3d': { min: 4320, texto: '3 días' },
+  '1w': { min: 10080, texto: '1 semana' }
+};
+
+/** RN-08: predeterminados 1 día y 1 hora; importante suma 3 días. */
+export const avisosPorDefecto = (importante) => (importante ? ['3d', '1d', '1h'] : ['1d', '1h']);
+
+export function validarEvento(d) {
+  const e = {};
+  const titulo = (d.titulo || '').trim();
+  if (!titulo) e.titulo = 'Escribe un título.';
+  else if (titulo.length > 100) e.titulo = 'Máximo 100 caracteres.';
+  if (!d.fechaInicio || !d.horaInicio) e.inicio = 'Elige la fecha y la hora de inicio.'; // RN-05
+  const finParcial = (d.fechaFin && !d.horaFin) || (!d.fechaFin && d.horaFin);
+  if (finParcial) e.fin = 'Completa la fecha y la hora del fin, o déjalas vacías.';
+  else if (d.fechaFin && d.fechaInicio && d.horaInicio && `${d.fechaFin}T${d.horaFin}` < `${d.fechaInicio}T${d.horaInicio}`) e.fin = 'El fin no puede ser anterior al inicio.'; // RN-13
+  return e;
+}
+
+/** 'pasado' | 'pronto' (hoy o en los próximos 2 días) | 'proximo'. */
+export function estadoEvento(ev, ahora) {
+  const fin = ev.fin || ev.inicio;
+  if (fin < ahora) return 'pasado';
+  const dias = diasEntre(ahora.slice(0, 10), ev.inicio.slice(0, 10));
+  return dias <= DIAS_POR_VENCER ? 'pronto' : 'proximo';
+}
+
+export const ordenarEventos = (lista) => [...lista].sort((a, b) => (a.inicio < b.inicio ? -1 : a.inicio > b.inicio ? 1 : 0));
+
+export function marcasEventos(eventos, a, m) {
+  const marcas = {};
+  const pref = `${a}-${String(m).padStart(2, '0')}-`;
+  for (const ev of eventos) if (ev.inicio.startsWith(pref)) marcas[ev.inicio.slice(0, 10)] = { late: false };
+  return marcas;
+}
+
+const DIAS_CORTO = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+/** "Hoy", "Mañana", "Ayer" o "sáb 26 dic". */
+export function textoFecha(k, hoy) {
+  const d = diasEntre(hoy, k);
+  if (d === 0) return 'Hoy';
+  if (d === 1) return 'Mañana';
+  if (d === -1) return 'Ayer';
+  const p = partes(k);
+  return `${DIAS_CORTO[new Date(p.a, p.m - 1, p.d).getDay()]} ${p.d} ${MESES_CORTOS[p.m - 1]}`;
+}
+
+function cuando(min) {
+  if (min < 1) return 'ahora';
+  if (min < 60) return `en ${min} ${min === 1 ? 'minuto' : 'minutos'}`;
+  if (min < 1440) { const h = Math.round(min / 60); return `en ${h} ${h === 1 ? 'hora' : 'horas'}`; }
+  const d = Math.round(min / 1440);
+  return `en ${d} ${d === 1 ? 'día' : 'días'}`;
+}
+
+/**
+ * Avisos que ya tocan y todavía no se han mostrado (RF-03).
+ * Devuelve [{ clave, titulo, texto }]. Los avisos de eventos ya empezados no se muestran.
+ */
+export function avisosPendientes(estado, ahora, dados = []) {
+  if (!estado.perfil.ajustes.avisos) return [];
+  const yaDados = new Set(dados);
+  const salida = [];
+  for (const ev of estado.eventos) {
+    if (ev.inicio <= ahora) continue;
+    for (const tipo of ev.avisos || []) {
+      const def = AVISOS[tipo];
+      const k = `e|${ev.id}|${tipo}`;
+      if (!def || yaDados.has(k)) continue;
+      if (restarMinutos(ev.inicio, def.min) <= ahora) {
+        salida.push({ clave: k, titulo: 'Evento próximo', texto: `${ev.titulo} empieza ${cuando(minutosEntre(ahora, ev.inicio))}.` });
+      }
+    }
+  }
+  const hoyK = ahora.slice(0, 10);
+  for (const h of estado.habitos) {
+    if (!h.aviso || !h.hora) continue;
+    const k = `h|${h.id}|${hoyK}`;
+    if (yaDados.has(k) || !tocaEn(h, hoyK) || cumplidoEn(h, hoyK)) continue;
+    if (`${hoyK}T${h.hora}` <= ahora) salida.push({ clave: k, titulo: 'Es hora de tu hábito', texto: `${h.nombre}${h.minutos ? ` · ${h.minutos} min` : ''}` });
+  }
+  return salida;
 }

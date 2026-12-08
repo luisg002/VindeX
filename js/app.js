@@ -9,7 +9,10 @@ import * as ajustes from './ui/ajustes.js';
 import * as info from './ui/info.js';
 import * as habitos from './ui/habitos.js';
 import * as habitoForm from './ui/habito-form.js';
+import * as eventos from './ui/eventos.js';
+import * as eventoForm from './ui/evento-form.js';
 import * as pronto from './ui/pronto.js';
+import * as avisos from './avisos.js';
 
 const app = document.getElementById('app');
 const capa = document.getElementById('capa');
@@ -28,7 +31,10 @@ const RUTAS = [
   { re: /^\/habitos\/agregar$/, mod: { vista: habitos.vistaElegir } },
   { re: /^\/habitos\/nuevo(?:\/([\w-]+))?$/, mod: { vista: habitoForm.vistaNuevo } },
   { re: /^\/habitos\/editar\/([\w-]+)$/, mod: { vista: habitoForm.vistaEditar } },
-  { re: /^\/(eventos|reportes)$/, mod: pronto }
+  { re: /^\/eventos$/, mod: eventos },
+  { re: /^\/eventos\/nuevo$/, mod: { vista: eventoForm.vistaNuevo } },
+  { re: /^\/eventos\/editar\/([\w-]+)$/, mod: { vista: eventoForm.vistaEditar } },
+  { re: /^\/reportes$/, mod: pronto }
 ];
 
 const MENU = [
@@ -150,6 +156,7 @@ function pintar(conservar = false) {
 window.addEventListener('hashchange', () => pintar());
 if (!store.seGuardo()) avisar('Tu navegador no permite guardar datos.');
 pintar();
+avisos.iniciar(avisar);
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));

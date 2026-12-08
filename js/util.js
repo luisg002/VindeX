@@ -46,3 +46,24 @@ export function uid() {
   if (globalThis.crypto && crypto.randomUUID) return crypto.randomUUID().slice(0, 8);
   return Math.random().toString(36).slice(2, 10);
 }
+
+export const DIAS_CORTOS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+
+/** Fecha y hora local como "AAAA-MM-DDTHH:MM". */
+export function ahoraClave(fecha = new Date()) {
+  return `${clave(fecha)}T${pad(fecha.getHours())}:${pad(fecha.getMinutes())}`;
+}
+
+/** Resta minutos a una fecha-hora local "AAAA-MM-DDTHH:MM". */
+export function restarMinutos(iso, minutos) {
+  const [f, h] = iso.split('T');
+  const { a, m, d } = partes(f);
+  const [hh, mm] = h.split(':').map(Number);
+  return ahoraClave(new Date(a, m - 1, d, hh, mm - minutos));
+}
+
+/** Minutos entre dos fecha-hora locales (b - a). */
+export function minutosEntre(a, b) {
+  const t = (iso) => { const [f, h] = iso.split('T'); const p = partes(f); const [hh, mm] = h.split(':').map(Number); return Date.UTC(p.a, p.m - 1, p.d, hh, mm); };
+  return Math.round((t(b) - t(a)) / 60000);
+}

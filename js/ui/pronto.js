@@ -1,7 +1,7 @@
 import { barra } from './comun.js';
 import { esc } from '../util.js';
 
-const NOMBRES = { eventos: 'Eventos', habitos: 'Hábitos', reportes: 'Reportes' };
+const NOMBRES = { reportes: 'Reportes' };
 
 export function vista(ctx) {
   const nombre = NOMBRES[ctx.params[0]] || 'Sección';

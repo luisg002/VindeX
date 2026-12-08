@@ -8,7 +8,8 @@ export function estadoInicial() {
     tareas: [],
     eventos: [],
     habitos: [],
-    notas: ''
+    notas: '',
+    avisosDados: []
   };
 }
 

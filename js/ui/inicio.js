@@ -1,6 +1,7 @@
 import { barra, petalos, itemTarea, enlazarTareas } from './comun.js';
-import { esc, clave } from '../util.js';
-import { agruparTareas, cumpleHoy, habitosDeHoy, cumplidoEn, rachaEnPeligro, textoRacha, avanceHoy } from '../models.js';
+import { esc, clave, ahoraClave } from '../util.js';
+import { itemEvento } from './eventos.js';
+import { agruparTareas, cumpleHoy, estadoEvento, ordenarEventos, habitosDeHoy, cumplidoEn, rachaEnPeligro, textoRacha, avanceHoy } from '../models.js';
 
 export function vista(ctx) {
   const e = ctx.estado;
@@ -8,7 +9,9 @@ export function vista(ctx) {
   const g = agruparTareas(e.tareas, hoy);
   const urgentes = [...g.vencidas, ...g.porVencer.filter((t) => t.limite === hoy)];
   const proximas = g.porVencer.filter((t) => t.limite !== hoy);
-  const sinDatos = e.tareas.length === 0 && e.habitos.length === 0;
+  const ahora = ahoraClave();
+  const eventosProx = ordenarEventos(e.eventos).filter((x) => estadoEvento(x, ahora) === 'pronto');
+  const sinDatos = e.tareas.length === 0 && e.habitos.length === 0 && e.eventos.length === 0;
   const pendientesH = habitosDeHoy(e.habitos, hoy).filter((h) => !cumplidoEn(h, hoy));
   const av = avanceHoy(e.habitos, hoy);
 
@@ -19,9 +22,10 @@ export function vista(ctx) {
   let tareas;
   if (sinDatos) {
     tareas = `<section class="card vacio">
-      <div class="h2" style="margin-bottom:6px">Empieza por tu primera tarea o hábito</div>
+      <div class="h2" style="margin-bottom:6px">Empieza con tu primera tarea, evento o hábito</div>
       <p class="body muted" style="margin:0 0 12px">Aquí verás lo que vence hoy y lo que sigue.</p>
-      <div class="grid2"><button type="button" class="btn btn-primary" data-ir="/tareas/nueva">Nueva tarea</button>
+      <div class="col" style="gap:8px"><button type="button" class="btn btn-primary" data-ir="/tareas/nueva">Nueva tarea</button>
+      <button type="button" class="btn btn-secondary" data-ir="/eventos/nuevo">Nuevo evento</button>
       <button type="button" class="btn btn-secondary" data-ir="/habitos/agregar">Nuevo hábito</button></div>
     </section>`;
   } else {
@@ -47,11 +51,11 @@ export function vista(ctx) {
       ${barra('Hola, ' + e.perfil.nombre)}
       ${felicitacion}
       ${tareas}
-      ${habitos}
-      <section class="card card-soft"><div class="label-up" style="margin-bottom:4px">Próximamente</div>
-        <p class="body" style="margin:0">Aquí también aparecerán tus eventos.</p></section>`,
+      ${eventosProx.length ? `<h2 class="h2">Eventos próximos</h2>${eventosProx.map((x) => itemEvento(x, ahora)).join('')}` : ''}
+      ${habitos}`,
     montar(raiz) {
       enlazarTareas(raiz, ctx);
+      raiz.querySelectorAll('[data-editar-evento]').forEach((b) => b.addEventListener('click', () => ctx.ir(`/eventos/editar/${b.dataset.editarEvento}`)));
     }
   };
 }
