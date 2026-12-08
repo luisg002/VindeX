@@ -51,6 +51,9 @@ Registro cronológico de lo que se ha hecho en el proyecto, para redactar el rep
 | 8 dic 2026 | 03:31 | Diseño | Se aprueba el rediseño con los colores del kitsune. Decisión: se sigue diseñando con la gama de colores actual y, al final, se aplica la paleta del kitsune (morado, lila y rosa). | Conversación con Claude |
 | 8 dic 2026 | 03:32 | Diseño | Se explica la licencia de uso de imágenes: la hoja de zorros parece de un banco de imágenes de pago. Se proponen alternativas (imágenes libres o generar el propio kitsune). | Conversación con Claude |
 | 8 dic 2026 | 03:45 a 03:50 | Diseño | Se generan seis hojas de bocetos del zorro con una herramienta de imágenes (escena bajo el cerezo, nueve colas, poses sentado, acciones, despertar y salto). Se separan los cuadros (54) y se arma una vista previa animada cuadro por cuadro con siete estados: contento, atento, celebrando, dormido, despertar, bajo el cerezo y colas por racha. Se detecta que las hojas tienen dos estilos de dibujo distintos. | Archivo `VindeX-kitsune-animado.html` (fuera del repositorio) |
+| 8 dic 2026 | 06:06 | Diseño | Se comparte el tablero de Excalidraw con 11 pantallas hechas por el estudiante (Tareas, Nueva tarea, Eventos, Nuevo evento, Hábitos, Nuevo hábito, cuatro reportes, Info y Ajustes). Se pide pasarlas al diseño final con los colores del kitsune, crear plantillas y pantallas que falten y mejorar lo necesario. Se confirma que la hoja de zorros de la versión anterior tiene marca de agua de un banco de imágenes: no se usa. | Tablero de Excalidraw del estudiante |
+| 8 dic 2026 | 06:10 a 09:15 | Diseño | Se arma la hoja de estilos compartida `vindex.css` (colores en variables, botones, campos, chips, días, interruptores, tarjetas, insignias, calendario, diálogo, aviso y menú). Se rediseñan Tareas y se suman estados de color para vencido (frambuesa) y por vencer (ámbar). | Lienzo de diseño en Claude |
+| 8 dic 2026 | 09:15 a 12:15 | Diseño | Lienzo completo con 21 pantallas y una hoja de componentes: Bienvenida, Inicio, Menú, Mascota, Tareas, Nueva tarea, Eventos, Nuevo evento, Hábitos, Escoger o crear hábito, Nuevo hábito, Reportes (índice, general, tareas, eventos, hábitos), Info, Ajustes y Borrar mis datos. Se reemplazan las imágenes del zorro de banco de imágenes por los cuadros propios. Mejoras: botones de regreso, etiquetas de accesibilidad, mensajes de ánimo en el reporte de hábitos según el porcentaje y diálogo de confirmación para borrar los datos. | Lienzo de diseño en Claude |
 
 ## Cómo usar esta bitácora en el reporte final
 
@@ -60,7 +63,7 @@ Registro cronológico de lo que se ha hecho en el proyecto, para redactar el rep
 | Alcance, riesgos y cronograma | `docs/Project-Charter.md`, secciones 4, 6 y 9 |
 | Análisis de requerimientos | `docs/Analisis-Requerimientos.md` |
 | Privacidad y términos de uso | `docs/Terminos-y-Privacidad.md` |
-| Diseño | `docs/Diseno.md` (pendiente) |
+| Diseño | `docs/Diseno.md` (borrador) |
 | Implementación | Código fuente y el historial de commits en GitHub |
 | Pruebas | Plan y resultados de pruebas (pendiente) |
 | Proceso seguido y decisiones | Esta bitácora |
