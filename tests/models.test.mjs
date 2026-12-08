@@ -203,3 +203,58 @@ test('fechas y marcas de eventos', () => {
   assert.equal(minutosEntre('2026-12-25T23:30', '2026-12-26T00:30'), 60);
   assert.equal(ahoraClave(new Date(2026, 11, 8, 6, 5)), '2026-12-08T06:05');
 });
+
+// ------------------------------------------------------------ Reportes
+import { mensajeCumplimiento, cumplimientoMes, reporteTareasMes, reporteEventosMes, primerMesConDatos } from '../js/models.js';
+
+test('RN-07: mensaje según el cumplimiento', () => {
+  assert.match(mensajeCumplimiento(80), /constancia/);
+  assert.match(mensajeCumplimiento(100), /constancia/);
+  assert.match(mensajeCumplimiento(79), /buen camino/);
+  assert.match(mensajeCumplimiento(50), /buen camino/);
+  assert.match(mensajeCumplimiento(49), /retomar/);
+  assert.match(mensajeCumplimiento(0), /retomar/);
+  assert.match(mensajeCumplimiento(null), /Todavía no hay/);
+});
+
+test('RN-06: cumplimiento mensual cuenta días programados hasta hoy', () => {
+  // Del 1 al 8 de diciembre hay 8 días; cumplió 6 de ellos
+  const a = h({ id: 'a', nombre: 'Leer', inicio: '2026-11-01', cumplidos: ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06'] });
+  const r = cumplimientoMes([a], 2026, 12, HOY);
+  assert.deepEqual([r.hechos, r.posibles, r.pct], [6, 8, 75]);
+  assert.equal(r.mejorRacha.dias, 6);
+  // Hábito de lunes, miércoles y viernes: 1(mar),2(mié),3(jue),4(vie),7(lun) -> programados: 2, 4, 7
+  const e = h({ id: 'b', nombre: 'Ejercicio', dias: [1, 3, 5], cumplidos: ['2026-12-02', '2026-12-04'] });
+  const r2 = cumplimientoMes([e], 2026, 12, HOY);
+  assert.deepEqual([r2.hechos, r2.posibles, r2.pct], [2, 3, 67]);
+  // El inicio recorta los días posibles
+  const nuevo = h({ id: 'c', inicio: '2026-12-08', cumplidos: [] });
+  assert.equal(cumplimientoMes([nuevo], 2026, 12, HOY).posibles, 1);
+  // Meses pasados cuentan el mes completo y los futuros no cuentan
+  assert.equal(cumplimientoMes([h({ inicio: '2026-11-01' })], 2026, 11, HOY).posibles, 30);
+  assert.equal(cumplimientoMes([h({ inicio: '2026-11-01' })], 2027, 1, HOY).pct, null);
+  assert.equal(cumplimientoMes([], 2026, 12, HOY).pct, null);
+});
+
+test('reporte de hábitos: orden, mejor racha y totales de varios hábitos', () => {
+  const x = h({ id: 'x', nombre: 'X', inicio: '2026-12-01', cumplidos: ['2026-12-01', '2026-12-02', '2026-12-04'] });
+  const y = h({ id: 'y', nombre: 'Y', inicio: '2026-12-01', cumplidos: ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-05'] });
+  const r = cumplimientoMes([x, y], 2026, 12, HOY);
+  assert.deepEqual(r.porHabito.map((p) => p.habito.id), ['y', 'x']);
+  assert.deepEqual(r.mejorRacha, { dias: 5, nombre: 'Y' });
+  assert.equal(r.pct, Math.round(((3 + 5) / 16) * 100));
+});
+
+test('reporte de tareas y eventos del mes', () => {
+  const ts = [t({ id: '1', limite: '2026-12-02', hecha: true }), t({ id: '2', limite: '2026-12-05' }), t({ id: '3', limite: '2026-12-20' }), t({ id: '4', limite: '2026-11-05' })];
+  const r = reporteTareasMes(ts, 2026, 12, HOY);
+  assert.deepEqual([r.total, r.hechas, r.vencidas.map((x) => x.id), r.proximas], [3, 1, ['2'], 1]);
+  const es = [ev({ id: 'a', inicio: '2026-12-03T10:00' }), ev({ id: 'b', inicio: '2026-12-26T10:00' }), ev({ id: 'c', inicio: '2026-11-26T10:00' })];
+  const re = reporteEventosMes(es, 2026, 12, '2026-12-08T09:00');
+  assert.deepEqual([re.total, re.pasaron.map((x) => x.id), re.porVenir.map((x) => x.id)], [2, ['a'], ['b']]);
+});
+
+test('primer mes con datos', () => {
+  assert.deepEqual(primerMesConDatos({ tareas: [t({ limite: '2026-10-05' })], eventos: [ev({ inicio: '2026-12-26T10:00' })], habitos: [] }, HOY), { a: 2026, m: 10 });
+  assert.deepEqual(primerMesConDatos({ tareas: [], eventos: [], habitos: [] }, HOY), { a: 2026, m: 12 });
+});

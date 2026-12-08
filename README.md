@@ -4,14 +4,14 @@ Organizador personal multiplataforma (PWA) que reúne **tareas pendientes**, **e
 
 ## Estado del proyecto
 
-Versión **1.0** de la documentación · fase actual: **implementación** (diciembre de 2026). La app ya corre: Bienvenida, Tareas con calendario, Hábitos con rachas, Eventos con avisos, Ajustes, Info y uso sin conexión. Falta Reportes.
+Versión **1.0** de la documentación · fase actual: **implementación** (diciembre de 2026). La app ya corre: Bienvenida, Tareas con calendario, Hábitos con rachas, Eventos con avisos, Reportes, Ajustes, Info y uso sin conexión. Falta el extra de cierre y probar en celular.
 
 | Fase | Estado |
 | --- | --- |
 | Inicio (Project Charter) | Hecho |
 | Análisis de requerimientos | Hecho |
 | Diseño | Hecho |
-| Implementación | En curso (etapa 3: base, Bienvenida, Tareas, Hábitos, Eventos con avisos, Ajustes) |
+| Implementación | En curso (etapa 4: base, Bienvenida, Tareas, Hábitos, Eventos con avisos, Reportes, Ajustes) |
 | Pruebas | Pendiente |
 | Entrega y publicación | Pendiente |
 

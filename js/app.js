@@ -11,7 +11,7 @@ import * as habitos from './ui/habitos.js';
 import * as habitoForm from './ui/habito-form.js';
 import * as eventos from './ui/eventos.js';
 import * as eventoForm from './ui/evento-form.js';
-import * as pronto from './ui/pronto.js';
+import * as reportes from './ui/reportes.js';
 import * as avisos from './avisos.js';
 
 const app = document.getElementById('app');
@@ -34,7 +34,11 @@ const RUTAS = [
   { re: /^\/eventos$/, mod: eventos },
   { re: /^\/eventos\/nuevo$/, mod: { vista: eventoForm.vistaNuevo } },
   { re: /^\/eventos\/editar\/([\w-]+)$/, mod: { vista: eventoForm.vistaEditar } },
-  { re: /^\/reportes$/, mod: pronto }
+  { re: /^\/reportes$/, mod: reportes },
+  { re: /^\/reportes\/general$/, mod: { vista: reportes.vistaGeneral } },
+  { re: /^\/reportes\/tareas$/, mod: { vista: reportes.vistaTareas } },
+  { re: /^\/reportes\/eventos$/, mod: { vista: reportes.vistaEventos } },
+  { re: /^\/reportes\/habitos$/, mod: { vista: reportes.vistaHabitos } }
 ];
 
 const MENU = [

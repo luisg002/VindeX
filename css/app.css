@@ -40,3 +40,4 @@ textarea.textarea{font-family:'Nunito',system-ui,sans-serif;resize:vertical;min-
 .legal h2{margin:18px 0 6px}
 .legal ul{margin:0 0 10px;padding-left:20px}
 [hidden]{display:none!important}
+.iconbtn[disabled]{opacity:.4;cursor:not-allowed}

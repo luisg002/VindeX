@@ -295,3 +295,74 @@ export function avisosPendientes(estado, ahora, dados = []) {
   }
   return salida;
 }
+
+// ---------------------------------------------------------------- Reportes (RF-06)
+
+const claveMes = (a, m) => `${a}-${String(m).padStart(2, '0')}`;
+
+/** RN-07: felicitación, ánimo o apoyo según el porcentaje de cumplimiento. */
+export function mensajeCumplimiento(pct) {
+  if (pct === null) return 'Todavía no hay hábitos que medir este mes.';
+  if (pct >= 80) return '¡Qué constancia! Vas muy bien, sigue así.';
+  if (pct >= 50) return 'Vas por buen camino. Un pequeño empujón y lo logras.';
+  return 'No pasa nada: cada día es una nueva oportunidad para retomar el ritmo.';
+}
+
+/** Cumplimiento de hábitos de un mes (RN-06): días cumplidos entre días programados. */
+export function cumplimientoMes(habitos, a, m, hoy) {
+  const primero = `${claveMes(a, m)}-01`;
+  const ultimo = `${claveMes(a, m)}-${String(diasDelMes(a, m)).padStart(2, '0')}`;
+  const tope = hoy < ultimo ? hoy : ultimo;
+  let hechosT = 0;
+  let posiblesT = 0;
+  const porHabito = [];
+  let mejor = { dias: 0, nombre: '' };
+  for (const h of habitos) {
+    let hechos = 0;
+    let posibles = 0;
+    let corrida = 0;
+    let mejorH = 0;
+    for (let k = primero; k <= tope; k = sumarDias(k, 1)) {
+      if (!tocaEn(h, k)) continue;
+      posibles++;
+      if (cumplidoEn(h, k)) { hechos++; corrida++; mejorH = Math.max(mejorH, corrida); } else corrida = 0;
+    }
+    if (posibles === 0) continue;
+    hechosT += hechos;
+    posiblesT += posibles;
+    if (mejorH > mejor.dias) mejor = { dias: mejorH, nombre: h.nombre };
+    porHabito.push({ habito: h, hechos, posibles, pct: Math.round((hechos / posibles) * 100), mejorRacha: mejorH });
+  }
+  porHabito.sort((x, y) => y.pct - x.pct);
+  const pct = posiblesT ? Math.round((hechosT / posiblesT) * 100) : null;
+  return { pct, hechos: hechosT, posibles: posiblesT, porHabito, mejorRacha: mejor };
+}
+
+/** Tareas del mes (por fecha límite): hechas, vencidas y próximas. */
+export function reporteTareasMes(tareas, a, m, hoy) {
+  const del = tareas.filter((t) => t.limite && t.limite.startsWith(claveMes(a, m) + '-'));
+  const hechas = del.filter((t) => t.hecha);
+  const vencidas = ordenarTareas(del.filter((t) => !t.hecha && t.limite < hoy));
+  const proximas = del.filter((t) => !t.hecha && t.limite >= hoy);
+  return { total: del.length, hechas: hechas.length, vencidas, proximas: proximas.length };
+}
+
+/** Eventos del mes (por fecha de inicio): ya pasaron y por venir. */
+export function reporteEventosMes(eventos, a, m, ahora) {
+  const del = ordenarEventos(eventos.filter((e) => e.inicio.startsWith(claveMes(a, m) + '-')));
+  const pasaron = del.filter((e) => (e.fin || e.inicio) < ahora).reverse();
+  const porVenir = del.filter((e) => (e.fin || e.inicio) >= ahora);
+  return { total: del.length, pasaron, porVenir };
+}
+
+/** Primer mes con datos (para limitar el selector). Si no hay datos, el mes actual. */
+export function primerMesConDatos(estado, hoy) {
+  const fechas = [
+    ...estado.tareas.map((t) => t.limite || t.inicio),
+    ...estado.eventos.map((e) => e.inicio),
+    ...estado.habitos.map((h) => h.inicio)
+  ].filter(Boolean).map((f) => f.slice(0, 7));
+  const menor = fechas.length ? fechas.sort()[0] : hoy.slice(0, 7);
+  const [a, m] = menor.split('-').map(Number);
+  return { a, m };
+}
