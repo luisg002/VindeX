@@ -1,6 +1,6 @@
 # Términos de uso y aviso de privacidad - VindeX
 
-Versión 0.1 (borrador) · 7 de diciembre de 2026
+Versión 1.0 · 8 de diciembre de 2026
 
 VindeX es un proyecto académico de la Universidad Multitécnica Profesional de Manzanillo, hecho por Luis Gerardo Bañuelos Hurtado. Este documento no es asesoría legal. Es una explicación sencilla de qué hace la app con tu información.
 
@@ -17,9 +17,9 @@ VindeX es un proyecto académico de la Universidad Multitécnica Profesional de 
 | --- | --- | --- |
 | Tu nombre (o como quieras que te llamemos) | Para que la app te hable por tu nombre, por ejemplo "Hola, Luis". | Sí |
 | Tu cumpleaños (día y mes; el año no hace falta) | Para felicitarte ese día. | No |
-| El nombre de tu kitsune | Para que la mascota se llame como tú quieras. | Sí (puede dejarse el nombre sugerido) |
-| Tus tareas, eventos y hábitos, y los días en que cumpliste cada hábito | Para que la app funcione: listas, avisos, rachas y reporte mensual. | Lo que tú decidas crear |
-| Tus ajustes (por ejemplo, si quieres ver los pétalos de sakura) | Para recordar tus preferencias. | No |
+| Un nombre opcional para el detalle extra de la app | Para personalizar ese detalle. | No |
+| Tus tareas, eventos (con su lugar, si lo escribes), hábitos, notas rápidas y los días en que cumpliste cada hábito | Para que la app funcione: listas, calendario, avisos, rachas y reportes mensuales. | Lo que tú decidas crear |
+| Tus ajustes (por ejemplo, si quieres avisos o los adornos de fondo) | Para recordar tus preferencias. | No |
 
 Lo que escribas en los títulos, notas y descripciones lo decides tú. Te recomendamos no guardar ahí contraseñas, números de tarjeta ni información delicada.
 
@@ -33,7 +33,7 @@ Lo que escribas en los títulos, notas y descripciones lo decides tú. Te recome
 ## 4. Lo que la app no hace
 
 - No crea cuentas ni te pide iniciar sesión.
-- No usa tu cámara, micrófono, ubicación ni contactos.
+- No usa tu cámara, micrófono, ubicación del dispositivo ni contactos. El "lugar" de un evento es solo un texto que tú escribes.
 - No comparte, vende ni envía tus datos a terceros.
 - No usa cookies de publicidad ni herramientas de análisis.
 
@@ -63,14 +63,14 @@ Luis Gerardo Bañuelos Hurtado · [github.com/luisg002/VindeX](https://github.co
 
 ---
 
-## Texto corto para la pantalla de Bienvenida (propuesta)
+## Texto corto para la pantalla de Bienvenida
 
-> Tus datos se quedan en tu dispositivo. VindeX no pide correo ni contraseña, y no envía nada a ningún servidor. Usamos tu nombre para hablarte, tu cumpleaños (si lo agregas) para felicitarte y el nombre de tu kitsune para llamarlo como quieras. Puedes borrarlo todo cuando quieras desde Ajustes.
+> Tus datos se quedan en tu dispositivo. VindeX no pide correo ni contraseña, y no envía nada a ningún servidor. Usamos tu nombre para hablarte, tu cumpleaños (si lo agregas) para felicitarte y, si lo agregas, el nombre opcional del detalle extra de la app. Puedes borrarlo todo cuando quieras desde Ajustes ("Borrar mis datos").
 >
 > [ ] Acepto los términos de uso y el aviso de privacidad. *(el texto "términos de uso" abre este documento completo)*
 
-## Notas para el diseño y la implementación
+## Notas para la implementación
 
-- La pantalla de Bienvenida lleva: nombre, cumpleaños (opcional), nombre del kitsune, casilla de aceptación y botón Comenzar. El botón se activa solo si la casilla está marcada y hay nombre.
-- Ajustes debe incluir una opción "Borrar todos mis datos" con confirmación. Sin ella, la promesa de la sección 3 no se cumple.
+- La pantalla de Bienvenida lleva: nombre, cumpleaños (opcional), un campo opcional extra, casilla de aceptación y botón Empezar. El botón se activa solo si la casilla está marcada y hay nombre.
+- Ajustes incluye "Borrar mis datos" con un diálogo de confirmación que avisa que no se puede deshacer. Sin ella, la promesa de la sección 3 no se cumple.
 - El cumpleaños se guarda como día y mes. La felicitación aparece en Inicio ese día, con tono natural, sin un aviso llamativo.

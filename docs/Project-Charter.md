@@ -1,5 +1,7 @@
 # Project Charter - VindeX (Tareas, Eventos y Hábitos)
 
+Versión 1.0 · 8 de diciembre de 2026
+
 ## 1. Información general
 
 VindeX es una aplicación multiplataforma, desarrollada de forma individual en 3 semanas, que reúne tareas pendientes, eventos con recordatorio y registro de hábitos en un solo lugar.
@@ -31,8 +33,8 @@ El proyecto también cumple un fin académico: aplicar de principio a fin el cic
 **Objetivos específicos:**
 
 1. Documentar los requerimientos funcionales y no funcionales de la aplicación al final de la semana 1.
-2. Diseñar la estructura de datos y las pantallas principales (celular y escritorio) antes de iniciar la codificación.
-3. Implementar los módulos de tareas, eventos con avisos y hábitos con rachas y reporte mensual, guardando los datos en el dispositivo.
+2. Diseñar la estructura de datos y las pantallas (celular y escritorio) antes de iniciar la codificación. *Cumplido el 8 de diciembre: ver [Diseno.md](Diseno.md).*
+3. Implementar los módulos de tareas, eventos con avisos y hábitos con rachas y reportes mensuales, guardando los datos en el dispositivo.
 4. Permitir la instalación de la app en al menos un celular y una computadora, y que funcione sin conexión.
 5. Probar cada módulo con casos de prueba documentados y corregir los errores encontrados.
 6. Publicar la aplicación en GitHub Pages y entregar un README, la documentación y una demostración en vivo.
@@ -43,10 +45,13 @@ El proyecto cubre una aplicación de uso personal, sin cuentas de usuario ni ser
 
 **Incluido en el alcance:**
 
-- Módulo de tareas: crear, editar, completar y eliminar, con fecha límite y prioridad.
-- Módulo de eventos: crear eventos con fecha, hora y notas, marcarlos como importantes y recibir varios avisos antes del evento.
-- Módulo de hábitos: registro diario, cálculo de rachas y reporte mensual con un mensaje según el rendimiento.
+- Módulo de tareas: crear, editar, completar y eliminar, con fecha de inicio, fecha límite, prioridad y notas, y un calendario mensual.
+- Módulo de eventos: crear eventos con inicio, fin, lugar y notas, marcarlos como importantes y recibir varios avisos antes del evento.
+- Módulo de hábitos: plantillas, días de la semana, hora, registro, cálculo de rachas y aviso opcional.
+- Reportes mensuales: general, de tareas, de eventos y de hábitos (con un mensaje según el rendimiento).
+- Pantalla de Bienvenida (nombre, cumpleaños opcional y aceptación de términos), Ajustes, Información y borrado de todos los datos.
 - Pantalla de inicio con el resumen del día.
+- Un extra de cierre opcional, que se presenta el día de la entrega.
 - Instalación como app (PWA) y funcionamiento sin conexión.
 - Publicación en GitHub Pages y documentación del ciclo de vida.
 
@@ -64,12 +69,16 @@ Los requerimientos se detallarán en el documento de análisis de requerimientos
 
 | ID | Tipo | Requerimiento |
 | --- | --- | --- |
-| RF-01 | Funcional | El usuario puede crear, editar, completar y eliminar tareas con fecha límite y prioridad. |
-| RF-02 | Funcional | El usuario puede programar eventos con fecha, hora y notas, y marcarlos como importantes. |
+| RF-01 | Funcional | El usuario puede crear, editar, completar y eliminar tareas con fechas, prioridad y notas, y verlas en un calendario. |
+| RF-02 | Funcional | El usuario puede programar eventos con inicio, fin, lugar y notas, y marcarlos como importantes. |
 | RF-03 | Funcional | La app avisa varias veces antes de cada evento y destaca las tareas que vencen. |
-| RF-04 | Funcional | El usuario puede registrar hábitos a diario y ver su racha de días seguidos. |
+| RF-04 | Funcional | El usuario puede registrar hábitos en los días que elija, con plantillas, y ver su racha. |
 | RF-05 | Funcional | La pantalla de inicio resume tareas del día, eventos próximos y hábitos pendientes. |
-| RF-06 | Funcional | El usuario consulta un reporte mensual de hábitos con un mensaje según su rendimiento (prioridad baja). |
+| RF-06 | Funcional | El usuario consulta reportes mensuales (general, tareas, eventos y hábitos), el de hábitos con un mensaje según su rendimiento (prioridad baja). |
+| RF-07 | Funcional | Pantalla de Bienvenida con nombre, cumpleaños opcional y aceptación de términos. |
+| RF-08 | Funcional | Ajustes del perfil y de los avisos, e instalación de la app y borrado de todos los datos. |
+| RF-09 | Funcional | Pantalla de información con términos, privacidad y créditos. |
+| RF-10 | Funcional | Extra de cierre opcional (prioridad más baja). |
 | RNF-01 | No funcional | La app funciona en Android, iOS y navegadores de escritorio. |
 | RNF-02 | No funcional | La app se puede instalar y usar sin conexión. |
 | RNF-03 | No funcional | La interfaz es sencilla y se adapta a pantallas de celular y de computadora. |
@@ -81,7 +90,7 @@ Los requerimientos se detallarán en el documento de análisis de requerimientos
 | --- | --- |
 | Project Charter (este documento) | Inicio |
 | Documento de análisis de requerimientos | Análisis |
-| Diseño de datos y bocetos de pantallas | Diseño |
+| Diseño de datos, pantallas y componentes ([Diseno.md](Diseno.md)) | Diseño |
 | Código fuente en GitHub | Implementación |
 | Plan y resultados de pruebas | Pruebas |
 | App publicada en GitHub Pages, README y presentación | Entrega |
@@ -93,7 +102,7 @@ El proyecto recorre las cinco fases del ciclo de vida del software en 3 semanas 
 | Fase | Inicio | Fin |
 | --- | --- | --- |
 | Análisis | 5 de diciembre | 8 de diciembre |
-| Diseño | 8 de diciembre | 11 de diciembre |
+| Diseño | 8 de diciembre | 11 de diciembre (las pantallas quedaron listas el 8 de diciembre) |
 | Implementación | 11 de diciembre | 19 de diciembre |
 | Pruebas | 19 de diciembre | 22 de diciembre |
 | Entrega y publicación | 22 de diciembre | 25 de diciembre |
@@ -134,7 +143,7 @@ Al ser un proyecto individual, la misma persona cubre varios roles durante el de
 | Riesgo | Probabilidad | Impacto | Mitigación |
 | --- | --- | --- | --- |
 | Falta de experiencia técnica retrasa el desarrollo | Alta | Alto | Construir primero el módulo de tareas, aprender con ejemplos pequeños y pedir ayuda a tiempo |
-| El alcance crece más de lo previsto | Media | Alto | Priorizar tareas, hábitos, eventos y recordatorios, en ese orden; el reporte mensual de hábitos es lo primero que se recorta si falta tiempo |
+| El alcance crece más de lo previsto (ya creció en el diseño: de 6 a 10 requerimientos funcionales) | Alta | Alto | Priorizar tareas, hábitos, eventos y recordatorios, en ese orden; los reportes de eventos y general, y el extra de cierre, son lo primero que se recorta si falta tiempo (ver RF-06 y RF-10) |
 | Los recordatorios no suenan con la app cerrada en algunos dispositivos | Alta | Medio | Mostrar el resumen al abrir la app y usar notificaciones del navegador como mejora |
 | Pérdida de código o de avances | Baja | Alto | Hacer commits pequeños y frecuentes en GitHub |
 | Errores descubiertos tarde en las pruebas | Media | Medio | Probar cada módulo al terminarlo y reservar la semana 3 para correcciones |

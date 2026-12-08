@@ -4,24 +4,27 @@ Organizador personal multiplataforma (PWA) que reúne **tareas pendientes**, **e
 
 ## Estado del proyecto
 
-Fase actual: **diseño** (diciembre de 2026).
+Versión **1.0** de la documentación · fase actual: **implementación** (diciembre de 2026).
 
 | Fase | Estado |
 | --- | --- |
 | Inicio (Project Charter) | Hecho |
 | Análisis de requerimientos | Hecho |
-| Diseño | En curso |
-| Implementación | Pendiente |
+| Diseño | Hecho |
+| Implementación | Siguiente |
 | Pruebas | Pendiente |
 | Entrega y publicación | Pendiente |
 
 ## Funciones planeadas
 
-- **Tareas:** crear, editar, completar y eliminar, con fecha límite y prioridad.
-- **Eventos:** programar eventos con fecha, hora y notas, con varios avisos antes y opción de marcarlos como importantes.
-- **Hábitos:** registro diario, cálculo de rachas y reporte mensual con un mensaje según el rendimiento.
-- **Inicio:** resumen del día con tareas, eventos y hábitos pendientes.
+- **Tareas:** crear, editar, completar y eliminar, con fechas, prioridad y notas, y un calendario mensual.
+- **Eventos:** inicio, fin, lugar y notas, varios avisos antes y opción de marcarlos como importantes.
+- **Hábitos:** plantillas, días de la semana, registro, rachas y aviso opcional.
+- **Reportes mensuales:** general, de tareas, de eventos y de hábitos, con un mensaje según el rendimiento.
+- **Inicio:** resumen del día con tareas, eventos, hábitos pendientes y rachas en peligro.
+- **Perfil y privacidad:** pantalla de bienvenida, ajustes y borrado de todos los datos.
 - **Multiplataforma:** instalable en Android, iOS y escritorio, y con funcionamiento sin conexión.
+- **Extra de cierre:** un detalle sorpresa que se presenta el día de la entrega.
 
 ## Tecnologías
 
@@ -31,6 +34,7 @@ HTML, CSS y JavaScript, con los datos guardados en el navegador (`localStorage`)
 
 - [Project Charter](docs/Project-Charter.md)
 - [Análisis de requerimientos](docs/Analisis-Requerimientos.md)
+- [Diseño: pantallas, componentes y datos](docs/Diseno.md) (hoja de estilos en [`docs/diseno/vindex.css`](docs/diseno/vindex.css))
 - [Términos de uso y aviso de privacidad](docs/Terminos-y-Privacidad.md)
 - [Bitácora del proyecto](BITACORA.md)
 
