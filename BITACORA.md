@@ -4,7 +4,7 @@ Registro cronológico del proyecto, para redactar el reporte final. Horas en hor
 
 ## Estado actual
 
-Última actualización: 12 de diciembre de 2026, 10:30 · documentación **v1.2** · implementación **completa**.
+Última actualización: 12 de diciembre de 2026, 10:43 · documentación **v1.2** · implementación **completa**.
 
 - **Hecho:** análisis, diseño, implementación (tareas, eventos con avisos, hábitos con rachas, reportes, ajustes, extra de cierre) y publicación en GitHub Pages. 30 pruebas de reglas y 67 comprobaciones de interfaz correctas.
 - **Pendiente:** pruebas manuales en dispositivos reales (M-01 a M-09 del [plan de pruebas](docs/Plan-de-Pruebas.md)), tipografía incluida en el proyecto, área táctil de selectores pequeños, revisión en escritorio y confirmación del alcance con el profesor.
@@ -31,7 +31,8 @@ Registro cronológico del proyecto, para redactar el reporte final. Horas en hor
 | 8 dic 2026 | 07:09 | Implementación | Etapa 5: extra de cierre (mascota animada con estados, colas por racha, escena de bienvenida, ajustes) y pétalos que caen. | Commit `f195e47` |
 | 8 dic 2026 | 07:23 | Implementación | La mascota comenta también en Tareas, Eventos y reportes de cumplimiento. | Commit `24a53a0` |
 | 8 dic 2026 | 07:37 | Documentación | Revisión de toda la documentación (v1.1). | Commit `a8dc612` |
-| 12 dic 2026 | 10:30 | Documentación | Se agrega la justificación al charter (necesidad, razones del proyecto, por qué una PWA y propósito) y un resumen en el README (v1.2). | Este commit |
+| 12 dic 2026 | 10:30 | Documentación | Se agrega la justificación al charter (necesidad, razones del proyecto, por qué una PWA y propósito) y un resumen en el README (v1.2). | Commit `a193f38` |
+| 12 dic 2026 | 10:43 | Documentación | Objetivo y alcance de la aplicación en el análisis de requerimientos (v1.2) y resumen en el README. | Este commit |
 
 ## Uso de esta bitácora en el reporte final
 

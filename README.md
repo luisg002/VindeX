@@ -12,6 +12,14 @@ Organizador personal multiplataforma (PWA) que reúne **tareas**, **eventos con 
 
 **Por qué esta forma:** como PWA sin cuentas ni servidor funciona en celular y computadora, se instala sin tienda, sirve sin conexión y deja los datos en el dispositivo del usuario. Además permite aplicar el ciclo de vida del software a un producto real. El detalle está en el [Project Charter](docs/Project-Charter.md#2-justificación).
 
+## Objetivo y alcance
+
+**Objetivo:** que una persona organice su día y mantenga su constancia desde un solo lugar, sin cuentas ni internet.
+
+**Incluye:** tareas con calendario, eventos con varios avisos, hábitos con rachas, resumen del día, reportes mensuales, perfil y borrado de datos, instalación como app y uso sin conexión.
+
+**No incluye:** cuentas ni sincronización entre dispositivos, servidor o nube, exportar o importar datos, compartir con otras personas, tiendas de aplicaciones y alarmas garantizadas con la app cerrada. El detalle está en el [análisis de requerimientos](docs/Analisis-Requerimientos.md#1-objetivo-y-alcance-de-vindex).
+
 ## Estado
 
 Versión **1.1** · implementación completa · pruebas automáticas correctas (30 de reglas de negocio y 67 comprobaciones de interfaz) · pruebas manuales en dispositivos reales pendientes. Presentación: 26 de diciembre de 2026.

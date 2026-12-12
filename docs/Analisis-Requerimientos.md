@@ -1,14 +1,54 @@
 # Análisis de requerimientos - VindeX
 
-Versión 1.1 · 8 de diciembre de 2026
+Versión 1.2 · 12 de diciembre de 2026
 
 Este documento desarrolla los requerimientos resumidos en el [Project Charter](Project-Charter.md). Los identificadores RF y RNF son los mismos del charter. Los valores marcados como **propuesta** son decisiones iniciales que se pueden cambiar.
 
-## 1. Propósito y alcance
+## 1. Objetivo y alcance de VindeX
 
-VindeX es una aplicación personal e instalable (PWA) para gestionar tareas, eventos con avisos y hábitos con rachas, con reportes mensuales. Funciona en celular y computadora, sin cuentas de usuario ni servidor: los datos se guardan en el propio dispositivo.
+VindeX es una aplicación personal e instalable (PWA) para gestionar tareas, eventos con avisos y hábitos con rachas, con reportes mensuales. Funciona en celular y computadora, sin cuentas de usuario ni servidor: los datos se guardan en el propio dispositivo. La necesidad que atiende y las razones del proyecto están en la [justificación del charter](Project-Charter.md#2-justificación).
 
-La necesidad que atiende y las razones del proyecto están en la [justificación del charter](Project-Charter.md#2-justificación).
+### 1.1 Objetivo de la aplicación
+
+**Objetivo general:** que una persona organice su día y mantenga su constancia desde un solo lugar, viendo lo que tiene pendiente, recibiendo avisos a tiempo y consultando su avance, sin crear cuentas ni depender de internet.
+
+**Objetivos específicos:**
+
+1. Registrar y consultar tareas con fecha límite y prioridad, separadas en vencidas, por vencer y completadas, y verlas en un calendario mensual (RF-01).
+2. Programar eventos y avisar varias veces antes de que ocurran, con más anticipación si son importantes (RF-02 y RF-03).
+3. Dar seguimiento a hábitos en los días elegidos, con rachas y aviso cuando una racha está en peligro (RF-04).
+4. Mostrar al abrir la app un resumen del día y, al cerrar el mes, reportes de cumplimiento (RF-05 y RF-06).
+5. Funcionar en Android, iOS y escritorio, instalarse como app y usarse sin conexión (RNF-01 y RNF-02).
+6. Conservar los datos solo en el dispositivo y permitir borrarlos por completo (RF-08 y RNF-04).
+
+### 1.2 Alcance de la aplicación
+
+**Incluye:**
+
+| Área | Qué permite hacer | Requerimiento |
+| --- | --- | --- |
+| Tareas | Crear, editar, completar y eliminar, con fecha de inicio y límite, prioridad y notas; calendario mensual y notas rápidas | RF-01 |
+| Eventos | Crear, editar y eliminar eventos con inicio, fin, lugar y notas; marcarlos como importantes | RF-02 |
+| Avisos | Varios avisos antes de cada evento, aviso de racha en peligro y notificaciones del navegador si el usuario las permite | RF-03 |
+| Hábitos | Plantillas, días de la semana, hora, registro diario, rachas y aviso opcional | RF-04 |
+| Inicio | Resumen del día: tareas, eventos próximos, hábitos pendientes y cumpleaños | RF-05 |
+| Reportes | Mensuales: general, de tareas, de eventos y de hábitos, con un mensaje según el cumplimiento | RF-06 |
+| Perfil | Bienvenida con nombre, cumpleaños opcional y aceptación de términos; Ajustes; información y privacidad; borrado de todos los datos | RF-07 a RF-09 |
+| Extra de cierre | Mascota animada y pétalos de fondo, que se pueden desactivar | RF-10 |
+| Plataforma | Instalación como app, uso sin conexión, interfaz adaptable a celular y computadora | RNF-01 a RNF-03 |
+
+**Condiciones de uso:** una persona por dispositivo, interfaz en español y datos guardados en el navegador del dispositivo.
+
+**No incluye:**
+
+- Cuentas de usuario, inicio de sesión ni sincronización entre dispositivos.
+- Servidor, base de datos externa ni copias de seguridad en la nube.
+- Exportar o importar los datos.
+- Compartir tareas, eventos o hábitos con otras personas.
+- Publicación en tiendas de aplicaciones.
+- Alarmas garantizadas con la app completamente cerrada: los avisos funcionan mientras la app está abierta o en segundo plano.
+
+Como los datos viven en el navegador, borrar los datos del sitio o cambiar de dispositivo implica perderlos. Por eso la app avisa antes de borrar y lo explica en los [términos](Terminos-y-Privacidad.md).
 
 Este análisis describe qué debe hacer la aplicación y bajo qué condiciones. El cómo (pantallas, estructura de código) se resuelve en la fase de diseño, documentada en [Diseno.md](Diseno.md). Esta versión incorpora lo que el diseño de pantallas agregó o precisó y refleja lo implementado.
 
