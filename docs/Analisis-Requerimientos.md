@@ -8,6 +8,8 @@ Este documento desarrolla los requerimientos resumidos en el [Project Charter](P
 
 VindeX es una aplicación personal e instalable (PWA) para gestionar tareas, eventos con avisos y hábitos con rachas, con reportes mensuales. Funciona en celular y computadora, sin cuentas de usuario ni servidor: los datos se guardan en el propio dispositivo.
 
+La necesidad que atiende y las razones del proyecto están en la [justificación del charter](Project-Charter.md#2-justificación).
+
 Este análisis describe qué debe hacer la aplicación y bajo qué condiciones. El cómo (pantallas, estructura de código) se resuelve en la fase de diseño, documentada en [Diseno.md](Diseno.md). Esta versión incorpora lo que el diseño de pantallas agregó o precisó y refleja lo implementado.
 
 ## 2. Usuarios y contexto de uso

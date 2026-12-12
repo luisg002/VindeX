@@ -1,6 +1,6 @@
 # Project Charter - VindeX (Tareas, Eventos y Hábitos)
 
-Versión 1.1 · 8 de diciembre de 2026
+Versión 1.2 · 12 de diciembre de 2026
 
 ## 1. Información general
 
@@ -18,11 +18,39 @@ VindeX es una aplicación multiplataforma, desarrollada de forma individual en 3
 | Repositorio | [luisg002/VindeX](https://github.com/luisg002/VindeX) |
 | Modelo de proceso | Ciclo de vida de software (análisis, diseño, implementación, pruebas, entrega) |
 
-## 2. Justificación y antecedentes
+## 2. Justificación
 
-Muchas personas llevan sus pendientes, citas y hábitos en herramientas separadas (notas, calendario, alarmas), lo que provoca olvidos y pérdida de seguimiento. VindeX resuelve esto con una sola aplicación sencilla, disponible en celular y computadora, sin costo ni instalación desde una tienda.
+### 2.1 Necesidad
 
-El proyecto también cumple un fin académico: aplicar de principio a fin el ciclo de vida del software en una aplicación real, con control de versiones en GitHub y documentación de cada fase.
+Organizar la vida diaria exige llevar varias cosas a la vez: lo que hay que entregar, los compromisos con hora y las costumbres que se quieren mantener. Hoy eso suele repartirse en herramientas distintas: una libreta o app de notas para los pendientes, un calendario para las citas, alarmas sueltas para los recordatorios y, para los hábitos, casi siempre nada. Esa dispersión tiene consecuencias conocidas por cualquier estudiante:
+
+- **Olvidos:** una entrega o una cita queda en un lugar que no se revisó ese día.
+- **Falta de visión del día:** para saber qué toca hoy hay que abrir varias herramientas.
+- **Hábitos sin seguimiento:** sin un registro y sin ver la constancia, es fácil abandonarlos.
+- **Avisos insuficientes:** un único recordatorio se ignora o se pierde, y después ya no hay otro.
+
+La necesidad es contar con **un solo lugar, sencillo y gratuito**, donde se vea lo que hay que hacer hoy, lo que viene y qué tan constante se ha sido.
+
+### 2.2 Por qué se desarrolla VindeX
+
+- **Resuelve un problema real y cotidiano.** Quien lo desarrolla lo usa y lo entiende, por lo que los requerimientos salen de una necesidad propia y no de un ejemplo inventado.
+- **Reúne en una sola app lo que normalmente está separado:** tareas con fecha límite, eventos con varios avisos y hábitos con rachas, con un resumen diario y reportes mensuales.
+- **No pide nada al usuario:** no necesita cuenta, instalación desde una tienda ni conexión permanente. Sus datos se quedan en su dispositivo, lo que además protege su privacidad.
+- **Es un proyecto académico completo.** Permite aplicar de principio a fin el ciclo de vida del software (análisis, diseño, implementación, pruebas y entrega) sobre un producto real, con control de versiones en GitHub y documentación de cada fase.
+- **Es alcanzable con los conocimientos y el tiempo disponibles.** HTML, CSS y JavaScript bastan para construirlo en 3 semanas, de forma individual y sin costo.
+
+### 2.3 Por qué como aplicación web instalable (PWA)
+
+| Decisión | Razón |
+| --- | --- |
+| PWA en lugar de app nativa | Una sola base de código funciona en Android, iOS y escritorio, y se instala desde el navegador sin tienda de aplicaciones. |
+| Sin servidor ni cuentas | Reduce el costo a cero, simplifica el proyecto y mantiene los datos en el dispositivo del usuario. |
+| Funcionamiento sin conexión | Una agenda debe poder consultarse en cualquier lugar, incluso sin internet. |
+| Publicación en GitHub Pages | Es gratuita y permite compartir la app con una dirección web y mostrarla en la presentación. |
+
+### 2.4 Propósito de la aplicación
+
+Ayudar a una persona a **organizar su día y mantener su constancia** desde un solo lugar: que sepa qué tiene pendiente, que no se le pasen sus compromisos y que vea su avance en hábitos mes a mes. Los usuarios a quienes está dirigida son principalmente estudiantes y personas que gestionan por sí mismas su tiempo, sin necesidad de herramientas de trabajo en equipo.
 
 **Problema que atiende:** la información de organización personal está dispersa y no hay una herramienta simple que combine tareas, eventos y hábitos con recordatorios.
 

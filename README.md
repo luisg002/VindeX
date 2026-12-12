@@ -4,6 +4,14 @@ Organizador personal multiplataforma (PWA) que reúne **tareas**, **eventos con 
 
 **Aplicación:** <https://luisg002.github.io/VindeX/>
 
+## Justificación
+
+**Necesidad:** los pendientes, las citas y los hábitos suelen llevarse en herramientas separadas (notas, calendario, alarmas), lo que provoca olvidos y falta de seguimiento.
+
+**Propósito:** reunirlos en una sola app sencilla y gratuita que muestre qué toca hoy, avise varias veces antes de un evento y registre la constancia de los hábitos.
+
+**Por qué esta forma:** como PWA sin cuentas ni servidor funciona en celular y computadora, se instala sin tienda, sirve sin conexión y deja los datos en el dispositivo del usuario. Además permite aplicar el ciclo de vida del software a un producto real. El detalle está en el [Project Charter](docs/Project-Charter.md#2-justificación).
+
 ## Estado
 
 Versión **1.1** · implementación completa · pruebas automáticas correctas (30 de reglas de negocio y 67 comprobaciones de interfaz) · pruebas manuales en dispositivos reales pendientes. Presentación: 26 de diciembre de 2026.
